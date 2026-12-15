@@ -406,7 +406,7 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 ## 👤 Author
 
-**Vivek Bartwal** — [GitHub @Vivek492005](https://github.com/Vivek492005)
+**Tanmay Sah** — [GitHub @Tanmay4777](https://github.com/Tanmay4777)
 
 Built for students, by a student. 🦉
 
