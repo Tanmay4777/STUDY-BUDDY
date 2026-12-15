@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="{{ current_locale }}" class="no-js" data-theme="resume">
+<head>
+    <meta charset="UTF-8">
+    <script nonce="{{ csp_nonce() }}">document.documentElement.classList.replace('no-js', 'js');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered resume analyzer with ATS scoring, semantic job matching, skill gap detection, and interview preparation. Upload your resume and get instant career guidance.">
+    <title>AI Resume Analyser | Study-Buddy</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bento.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/resume_style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kinetic.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2310b981'/><path d='M30 52l12 12 28-30' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+    <style>
+    /* a11y: skip link (same rules as base.html) */
+    .skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:.75rem 1.25rem;z-index:9999;font-weight:700;border-radius:0 0 8px 0}
+    .skip-link:focus{left:0}
+    /* a11y: 390px overflow (2026-10-24 eval) — measured offenders only:
+       the 520px cursor glow always sticks past narrow viewports (and
+       touch screens have no cursor anyway), and native file inputs keep
+       an intrinsic min-width that flex parents cannot shrink. */
+    @media (max-width: 480px) {
+        .sb-cursor-glow { display: none !important; }
+        .jd-file { width: 100%; min-width: 0; box-sizing: border-box; }
+        #main-content { overflow-wrap: break-word; }
+        #main-content img, #main-content table { max-width: 100%; }
+        #main-content table { display: block; overflow-x: auto; }
+    }
+    </style>
+    <!-- UX-01 global mobile-overflow guard (audit fix, 2026-10-28):
+         same shared guard as templates/base.html -- this template does
+         not extend base, so it carries its own copy. -->
+    <style>img, table, video, iframe, embed, object{max-width:100%}pre{max-width:100%;overflow-x:auto}html, body{overflow-x:clip}</style>
+</head>
+<body class="sb-workspace">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Navigation -->
+    {% set nav_active = 'resume' %}
+    {% include "_site_nav.html" %}
+    <main id="main-content" tabindex="-1">
+
+    <!-- Mode A intro, separated from the Mode B workspace below. -->
+    <section class="sb-work-intro sb-work-intro--split" aria-label="Resume Studio introduction">
+        <div class="b-wrap">
+            <div class="sb-intro-grid">
+            <div class="sb-work-intro-text">
+            <p class="sb-work-meta">Resume Studio — 01 / Upload · 02 / JD match · 03 / Rewrite · 04 / Versions · 05 / Cover · 06 / LinkedIn</p>
+            <h1 class="sb-display" aria-label="Turn your resume into opportunities.">
+                <span class="sb-mask"><span>Turn your</span></span>
+                <span class="sb-mask"><span style="--sb-delay:90ms">resume into</span></span>
+                <span class="sb-mask"><span style="--sb-delay:180ms"><span class="sb-accent">opportunities.</span></span></span>
+            </h1>
+            <p class="sb-lede">Upload a resume and get readable, evidence-based feedback — what matches, what is missing, and what to fix first. No decorative scores, no mystery numbers.</p>
+            </div>
+            <figure class="sb-resume-visual">
+                <img class="sb-resume-photo" src="{{ url_for('static', filename='img/resume-annotated.jpg') }}" alt="A printed student resume reviewed by hand — key skills highlighted in blue, experience ticked in green, with sticky-note reminders for an interview and a submission deadline" width="1580" height="1220">
+            </figure>
+            </div>
+            <div class="sb-write" aria-hidden="true">
+                <span class="sb-write-text">Make every line count.</span>
+            </div>
+        </div>
+        <span class="sb-pen-wrap" aria-hidden="true"><img class="sb-write-pen" src="{{ url_for('static', filename='img/resume-pen.jpg') }}" alt="" width="325" height="555"></span>
+    </section>
+
+    <div class="sb-work">
+    <!-- Workspace — the functional upload form. All form IDs are unchanged. -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="sb-work-num">01 — Upload &amp; analyse</span>
+            <h2 class="hero-h">Start with your resume</h2>
+            <p>Upload a PDF or DOCX resume. The analyzer extracts its text and sections, scores it against transparent checks, and lists the fixes that matter most.</p>
+
+            <!-- Upload Card -->
+            <div class="upload-container">
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="upload-card b-card b-reveal" id="uploadCard">
+                        <div class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/></svg></div>
+                        <h3>Drop your resume here</h3>
+                        <p>or click to browse files</p>
+                        <div class="file-types">
+                            <span class="file-type-badge">PDF</span>
+                            <span class="file-type-badge">DOCX</span>
+                        </div>
+                        {# PERF-01: state the effective limit (5 MB parsing cap, stricter than the 16 MB web ceiling). #}
+                        <p style="font-size:.85rem;opacity:.75;margin-top:.4rem;">Max 5 MB per file.</p>
+                        <input type="file" class="file-input" id="fileInput" aria-label="Upload your resume" name="resume" accept=".pdf,.docx,.doc">
+                        
+                        <div class="file-selected" id="fileSelected">
+                            <span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a1.5 1.5 0 0 1-2.1-2.1L15 9"/></svg></span>
+                            <div class="file-info">
+                                <div class="file-name" id="fileName"></div>
+                                <div class="file-size" id="fileSize"></div>
+                            </div>
+                            <button type="button" class="remove-file" id="removeFile" title="Remove file" aria-label="Remove file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                        </div>
+
+                        <div class="error-message" id="errorMessage">
+                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 17H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></span>
+                            <span id="errorText"></span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-analyze b-magnet" id="analyzeBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 2 5 6 5 10l3 3-4 1c-1 2-2 3-4 4-2-1-3-2-4-4l-4-1 3-3c0-4 2-8 5-10z"/><circle cx="12" cy="9" r="1.6"/></svg><span>Analyze My Resume</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- JD-Matched ATS Scoring (Wave 1, feature #1) -->
+    <section class="jd-section b-reveal" id="jd-match">
+        <div class="jd-card b-card">
+            <span class="sb-work-num">02 — JD match</span>
+            <h2>Match My Resume <span class="b-grad">to a Job Description</span></h2>
+            <p>Paste any job posting and get a transparent 0&ndash;100 ATS-style match score: keyword coverage, required-skills hit rate, experience alignment, and formatting checks &mdash; plus exactly what's missing and how to fix it.</p>
+            {% if current_user.is_authenticated %}
+            <form id="jdMatchForm" enctype="multipart/form-data" novalidate>
+                <label class="jd-label" for="jdText">Job description</label>
+                <textarea class="jd-textarea" id="jdText" name="jd_text" maxlength="20000"
+                    placeholder="Paste the full job description here (role, responsibilities, required skills…)"></textarea>
+
+                <span class="jd-label">Resume to score</span>
+                <div class="jd-source-row">
+                    <label class="jd-radio"><input type="radio" name="resume_source" value="upload" checked> Upload a resume</label>
+                    {% if has_saved_resume %}
+                    <label class="jd-radio"><input type="radio" name="resume_source" value="latest"> Use my latest saved analysis</label>
+                    {% endif %}
+                    <label class="jd-radio"><input type="radio" name="resume_source" value="version"> Use a saved version</label>
+                </div>
+                <div id="jdVersionWrap" hidden>
+                    <select class="jd-textarea" style="min-height:0;" id="jdVersionSelect" name="version_id" aria-label="Saved resume version"></select>
+                </div>
+                <div id="jdFileWrap">
+                    <input class="jd-file" type="file" id="jdMatchFile" aria-label="Upload job description file" name="resume" accept=".pdf,.docx,.doc">
+                    {# PERF-01: JD uploads parse as kind="resume", so the same 5 MB cap applies. #}
+                    <p style="font-size:.85rem;opacity:.75;margin-top:.3rem;">Max 5 MB per file.</p>
+                </div>
+
+                <div class="jd-error" id="jdError" hidden></div>
+                <button type="submit" class="jd-submit" id="jdMatchBtn"><span>Check My Match</span></button>
+                <p class="jd-saved-link" id="jdSavedLink" hidden>Report saved &mdash; <a href="#">view it anytime</a></p>
+            </form>
+            <div id="jdMatchResult" aria-live="polite"></div>
+            {% else %}
+            <div class="jd-login-cta">
+                <p>Log in to score your resume against any job description. Your match reports are saved to your dashboard.</p>
+                <a href="{{ url_for('auth.login', next=url_for('resume_home')) }}">Log in to start matching</a>
+            </div>
+            {% endif %}
+        </div>
+<aside class="jd-demo jd-demo--match" data-demo="match" aria-hidden="true">
+                <div class="dm-group">
+                    <span class="dm-tag" data-dm-tag>Sample run</span>
+                    <div class="dm-ring-wrap">
+                        <svg class="dm-ring" viewBox="0 0 120 120">
+                            <circle class="dm-ring-bg" cx="60" cy="60" r="52"></circle>
+                            <circle class="dm-ring-fg" cx="60" cy="60" r="52"></circle>
+                        </svg>
+                        <div class="dm-score"><b data-dm-score>0</b><span>/ 100 match</span></div>
+                    </div>
+                    <div class="dm-chips">
+                        <span class="dm-chip is-hit">Python ✓</span>
+                        <span class="dm-chip is-hit">SQL ✓</span>
+                        <span class="dm-chip is-hit">Excel ✓</span>
+                        <span class="dm-chip is-hit">Communication ✓</span>
+                        <span class="dm-chip is-miss">Docker ✕</span>
+                        <span class="dm-chip is-miss">Tableau ✕</span>
+                    </div>
+                </div>
+                <div class="dm-group dm-meters">
+                    <p class="dm-sub">Where the score comes from</p>
+                    <div class="dm-meter"><span>Keywords</span><div class="dm-track"><i data-dm-meter="92"></i></div><b data-dm-meter-num>0%</b></div>
+                    <div class="dm-meter"><span>Skills hit-rate</span><div class="dm-track"><i data-dm-meter="78"></i></div><b data-dm-meter-num>0%</b></div>
+                    <div class="dm-meter"><span>Experience fit</span><div class="dm-track"><i data-dm-meter="85"></i></div><b data-dm-meter-num>0%</b></div>
+                </div>
+                <p class="dm-note">Missing from this resume: <b>Docker</b> and <b>Tableau</b> — the full report lists every gap, and how to fix it. Run a real match and this rail mirrors your score.</p>
+            </aside>
+    </section>
+
+    <!-- AI Bullet Rewriter (Wave 1, feature #2) -->
+    <section class="jd-section b-reveal" id="bullet-rewriter">
+        <div class="jd-card b-card">
+            <span class="sb-work-num">03 — Bullet rewriter</span>
+            <h2>Rewrite Any <span class="gradient-text">Resume Bullet</span></h2>
+            <p>Paste one bullet from your resume and get 2&ndash;3 stronger versions: punchier action verbs, quantified impact, and an ATS-friendly tightened line. Accept or edit any variant &mdash; every rewrite is saved to your dashboard.</p>
+            {% if current_user.is_authenticated %}
+            <form id="bulletForm" novalidate>
+                <div class="jd-source-row" style="margin-bottom:0.8rem;">
+                    <label class="jd-label" for="bulletVersionSelect" style="margin:0;">Or pick a bullet from a saved version:</label>
+                    <select class="jd-textarea" style="min-height:0;" id="bulletVersionSelect" aria-label="Saved resume version">
+                        <option value="">Choose a version…</option>
+                    </select>
+                </div>
+                <div id="bulletLinePicker" hidden></div>
+                <label class="jd-label" for="bulletText">Resume bullet</label>
+                <textarea class="jd-textarea" id="bulletText" name="bullet_text" maxlength="1000" rows="3"
+                    placeholder="e.g. Worked on the payments API and helped reduce errors"></textarea>
+                <div class="jd-error" id="bulletError" hidden></div>
+                <button type="submit" class="jd-submit" id="bulletBtn"><span>Rewrite My Bullet</span></button>
+            </form>
+            <div id="bulletResult" aria-live="polite"></div>
+            {% else %}
+            <div class="jd-login-cta">
+                <p>Log in to rewrite your resume bullets. Your rewrites are saved to your dashboard.</p>
+                <a href="{{ url_for('auth.login', next=url_for('resume_home')) }}">Log in to start rewriting</a>
+            </div>
+            {% endif %}
+        </div>
+<aside class="jd-demo jd-demo--bullet" data-demo="bullet" aria-hidden="true">
+                <div class="dm-group">
+                    <span class="dm-tag">Sample rewrites</span>
+                    <div class="dm-sheet" data-sheet>
+                        <p class="dm-line dm-line--weak"><span class="dm-cut">Responsible for making</span> weekly reports for the team</p>
+                        <p class="dm-line dm-line--strong"><span data-dm-strong>Built 12 automated weekly reports in Python — saved the team 6 hrs/week</span></p>
+                    </div>
+                    <div class="dm-sheet" data-sheet>
+                        <p class="dm-line dm-line--weak"><span class="dm-cut">Worked on the website</span> and fixed many bugs</p>
+                        <p class="dm-line dm-line--strong"><span data-dm-strong>Shipped 14 bug fixes and accessibility passes across 3 releases — zero regressions</span></p>
+                    </div>
+                </div>
+                <span class="dm-pen"><img src="{{ url_for('static', filename='img/resume-pen.jpg') }}" alt="" width="325" height="555"></span>
+                <div class="dm-badges">
+                    <span class="dm-badge">Strong verb</span>
+                    <span class="dm-badge">+ Numbers</span>
+                    <span class="dm-badge">ATS-ready</span>
+                </div>
+            </aside>
+    </section>
+
+    <!-- Saved Resume Versions (Wave 1, feature #3) -->
+    <section class="jd-section b-reveal" id="resume-versions">
+        <div class="jd-card b-card">
+            <span class="sb-work-num">04 — Saved versions</span>
+            <h2>Saved <span class="gradient-text">Resume Versions</span></h2>
+            <p>Keep named versions of your resume &mdash; one per target role. Set a default, compare any two versions line-by-line, and use a version directly in JD matching.</p>
+            {% if current_user.is_authenticated %}
+            <form id="versionForm" novalidate>
+                <div class="jd-source-row" style="margin-bottom:0.8rem;">
+                    <input class="jd-textarea" style="min-height:0;" id="versionName" name="name" maxlength="120"
+                        placeholder="Version name, e.g. Backend v1" aria-label="Version name">
+                </div>
+                <label class="jd-label" for="versionText">Resume text</label>
+                <textarea class="jd-textarea" id="versionText" name="resume_text" maxlength="50000" rows="5"
+                    placeholder="Paste the full text of this resume version…"></textarea>
+                <div class="jd-error" id="versionError" hidden></div>
+                <button type="submit" class="jd-submit" id="versionBtn"><span>Save Version</span></button>
+            </form>
+            <div id="versionList" aria-live="polite"></div>
+            <div id="versionDiff" aria-live="polite"></div>
+            {% else %}
+            <div class="jd-login-cta">
+                <p>Log in to save and compare resume versions.</p>
+                <a href="{{ url_for('auth.login', next=url_for('resume_home')) }}">Log in to manage versions</a>
+            </div>
+            {% endif %}
+        </div>
+<aside class="jd-demo jd-demo--versions" data-demo="versions" aria-hidden="true">
+                <div class="dm-group">
+                    <span class="dm-tag">Sample stack</span>
+                    <div class="dm-stack dm-timeline" data-dm-stack>
+                        <div class="dm-vs"><b>Data Analyst — v3</b><span>Updated today</span><em>86</em></div>
+                        <div class="dm-vs"><b>ML Intern — v2</b><span>Jan 2026</span><em>81</em></div>
+                        <div class="dm-vs"><b>Backend Dev — v2</b><span>Last week</span><em>78</em></div>
+                        <div class="dm-vs"><b>General Fresher — v1</b><span>Sep 2026</span><em>64</em></div>
+                        <div class="dm-vs"><b>Support — v1</b><span>Aug 2025</span><em>58</em></div>
+                    </div>
+                </div>
+                <p class="dm-note">One version per target role — the spotlight walks your stack. Pick any two and compare them line-by-line.</p>
+            </aside>
+    </section>
+
+    <!-- Cover Letter + Cold Outreach Generator (Wave 1, feature #4) -->
+    <section class="jd-section b-reveal" id="cover-generator">
+        <div class="jd-card b-card">
+            <span class="sb-work-num">05 — Cover letter</span>
+            <h2>Cover Letter <span class="b-grad">& Cold Outreach</span></h2>
+            <p>Pick a resume version, paste the job description (or describe the company and role), choose a tone — get a tailored cover letter plus a short LinkedIn/email outreach message. Both are saved to your dashboard.</p>
+            {% if current_user.is_authenticated %}
+            <form id="coverForm" novalidate>
+                <div class="jd-source-row" style="margin-bottom:0.8rem;">
+                    <label class="jd-label" for="coverVersionSelect" style="margin:0;">Resume version:</label>
+                    <select class="jd-textarea" style="min-height:0;" id="coverVersionSelect" aria-label="Saved resume version">
+                        <option value="">Use my latest saved analysis</option>
+                    </select>
+                </div>
+                <label class="jd-label" for="coverJdText">Job description / company & role</label>
+                <textarea class="jd-textarea" id="coverJdText" maxlength="20000" rows="5"
+                    placeholder="Paste the job posting, or describe the company and role…"></textarea>
+                <span class="jd-label">Tone</span>
+                <div class="jd-source-row">
+                    <label class="jd-radio"><input type="radio" name="tone" value="professional" checked> Professional</label>
+                    <label class="jd-radio"><input type="radio" name="tone" value="enthusiastic"> Enthusiastic</label>
+                    <label class="jd-radio"><input type="radio" name="tone" value="concise"> Concise</label>
+                </div>
+                <div class="jd-error" id="coverError" hidden></div>
+                <button type="submit" class="jd-submit" id="coverBtn"><span>Generate Documents</span></button>
+            </form>
+            <div id="coverResult" aria-live="polite"></div>
+            {% else %}
+            <div class="jd-login-cta">
+                <p>Log in to generate tailored cover letters and outreach messages.</p>
+                <a href="{{ url_for('auth.login', next=url_for('resume_home')) }}">Log in to generate</a>
+            </div>
+            {% endif %}
+        </div>
+<aside class="jd-demo jd-demo--cover" data-demo="cover" aria-hidden="true">
+                <div class="dm-group">
+                    <span class="dm-tag">Sample letter</span>
+                    <div class="dm-letter">
+                        <p class="dm-type"><span data-dm-type></span><span class="dm-caret" data-dm-caret></span></p>
+                    </div>
+                </div>
+                <div class="dm-group">
+                    <div class="dm-slip">
+                        <span class="dm-slip-tag">LinkedIn / email note</span>
+                        <p class="dm-type dm-type--sm"><span data-dm-type2></span><span class="dm-caret" data-dm-caret2></span></p>
+                    </div>
+                </div>
+                <p class="dm-note">Both documents are tailored to the JD, in the tone you pick — and saved to your dashboard.</p>
+            </aside>
+    </section>
+
+    <!-- LinkedIn Profile Grader (Wave 1, feature #5) -->
+    <section class="jd-section b-reveal" id="linkedin-grader">
+        <div class="jd-card b-card">
+            <span class="sb-work-num">06 — LinkedIn grader</span>
+            <h2>LinkedIn Profile <span class="b-grad">Grader</span></h2>
+            <p>Paste your LinkedIn profile sections as plain text (we never scrape LinkedIn) and get a transparent 0&ndash;100 grade: headline strength, About quality, experience quantification, skills relevance, and completeness &mdash; plus prioritized fixes. Reports are saved to your dashboard.</p>
+            {% if current_user.is_authenticated %}
+            <form id="linkedinForm" novalidate>
+                <label class="jd-label" for="liHeadline">Headline</label>
+                <input class="jd-textarea" style="min-height:0;" id="liHeadline" name="headline" maxlength="10000"
+                    placeholder="e.g. CS Undergrad @ GEHU | Python & ML | Built 5+ projects">
+                <label class="jd-label" for="liAbout">About</label>
+                <textarea class="jd-textarea" id="liAbout" name="about" maxlength="10000" rows="5"
+                    placeholder="Paste your About section…"></textarea>
+                <label class="jd-label" for="liExperience">Experience</label>
+                <textarea class="jd-textarea" id="liExperience" name="experience" maxlength="10000" rows="5"
+                    placeholder="Paste your experience entries (roles, internships, projects)…"></textarea>
+                <label class="jd-label" for="liSkills">Skills</label>
+                <textarea class="jd-textarea" id="liSkills" name="skills" maxlength="10000" rows="3"
+                    placeholder="Comma-separated skills, e.g. Python, Flask, SQL, Data Analysis…"></textarea>
+                <div class="jd-error" id="liError" hidden></div>
+                <button type="submit" class="jd-submit" id="liBtn"><span>Grade My Profile</span></button>
+                <p class="jd-saved-link" id="liSavedLink" hidden>Report saved &mdash; <a href="#">view it anytime</a></p>
+            </form>
+            <div id="liResult" aria-live="polite"></div>
+            {% else %}
+            <div class="jd-login-cta">
+                <p>Log in to grade your LinkedIn profile. Your grading reports are saved to your dashboard.</p>
+                <a href="{{ url_for('auth.login', next=url_for('resume_home')) }}">Log in to start grading</a>
+            </div>
+            {% endif %}
+        </div>
+<aside class="jd-demo jd-demo--linkedin" data-demo="linkedin" aria-hidden="true">
+                <div class="dm-group">
+                    <span class="dm-tag">Sample grade</span>
+                    <div class="dm-profile">
+                        <span class="dm-avatar">EC</span>
+                        <div class="dm-profile-main">
+                            <b class="dm-name">Eliza Chen</b>
+                            <p class="dm-headline"><span data-dm-headline>Student at University of Washington</span></p>
+                        </div>
+                        <span class="dm-grade" data-dm-grade>D</span>
+                    </div>
+                    <div class="dm-bar"><i data-dm-bar></i></div>
+                    <p class="dm-note"><b data-dm-pct>38%</b> profile strength — the fixes below push it to <b>92%</b>.</p>
+                </div>
+                <div class="dm-group dm-audit">
+                    <p class="dm-sub">The audit, line by line</p>
+                    <div class="dm-check"><span>Headline</span><div class="dm-track"><i data-dm-check="92"></i></div><em class="is-ok">Strong</em></div>
+                    <div class="dm-check"><span>About</span><div class="dm-track"><i data-dm-check="84"></i></div><em class="is-ok">Strong</em></div>
+                    <div class="dm-check"><span>Experience</span><div class="dm-track"><i data-dm-check="61"></i></div><em class="is-warn">Add metrics</em></div>
+                    <div class="dm-check"><span>Skills</span><div class="dm-track"><i data-dm-check="88"></i></div><em class="is-ok">Strong</em></div>
+                    <div class="dm-check"><span>Completeness</span><div class="dm-track"><i data-dm-check="95"></i></div><em class="is-ok">Strong</em></div>
+                </div>
+            </aside>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="b-wrap">
+        <div class="b-sec-head b-reveal">
+            <h2>Powerful <span class="b-grad">AI Features</span></h2>
+            <p>Everything you need to supercharge your career, powered by AI retrieval and transparent heuristics.</p>
+        </div>
+        <div class="b-bento">
+            <div class="b-card b-card--feature b-reveal">
+                <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg></span>
+                <h3>Resume Readiness Analysis</h3>
+                <p>Get a detailed ATS compatibility score with breakdown across sections, skills, content quality, and formatting.</p>
+            </div>
+            <div class="b-card b-card--feature b-reveal">
+                <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+                <h3>Smart Job Matching</h3>
+                <p>Retrieval-based job matching (TF-IDF/BM25 + skill overlap) to find roles that fit your experience — semantic embeddings used where available.</p>
+            </div>
+            <div class="b-card b-card--feature b-reveal">
+                <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+                <h3>Skill Gap Detection</h3>
+                <p>Instantly identify missing skills for your target roles, prioritized by demand across top matching jobs.</p>
+            </div>
+            <div class="b-card b-card--feature b-reveal">
+                <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>
+                <h3>Resume Improvement</h3>
+                <p>Receive AI-generated suggestions to enhance your resume's impact, from structure to content to keywords.</p>
+            </div>
+            <div class="b-card b-card--feature b-reveal">
+                <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span>
+                <h3>Career Path Guidance</h3>
+                <p>Discover career paths aligned with your skills, with progression roadmaps and growth recommendations.</p>
+            </div>
+            <div class="b-card b-card--feature b-reveal">
+                <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg></span>
+                <h3>Interview Preparation</h3>
+                <p>Practice with role-specific and company-specific interview questions plus curated coding challenges.</p>
+            </div>
+            <div class="b-card b-card--feature b-reveal">
+                <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span>
+                <h3><a href="/tracker" style="color:inherit;text-decoration:none;">Application Tracker</a></h3>
+                <p>Kanban board for every application: wishlist to offer, with response-rate stats and stage insights.</p>
+            </div>
+            <div class="b-card b-card--feature b-reveal">
+                <span class="b-icon" aria-hidden="true" style="margin-bottom:.4rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg></span>
+                <h3><a href="/assessment" style="color:inherit;text-decoration:none;">Career Discovery Quiz</a></h3>
+                <p>16 questions, 8 career paths: find where you fit with transparent match scores and next steps.</p>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    </div>
+
+    <!-- Footer -->
+    </main>
+    <footer class="b-footer">
+        <div class="b-wrap b-foot-in">
+            <span>&copy; 2026 Study-Buddy</span>
+            <span>
+                <a href="{{ url_for('privacy') }}">Privacy</a>
+                <a href="{{ url_for('terms') }}">Terms</a>
+                <a href="{{ url_for('index') }}">Home</a>
+            </span>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Analyzing your resume...</div>
+        <div class="loading-steps" id="loadingSteps">
+            <div class="loading-step" data-step="1">
+                <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2v4l5 5 5-5V2M7 22v-4l5-5 5 5v4"/></svg></span>
+                <span>Extracting text from document</span>
+            </div>
+            <div class="loading-step" data-step="2">
+                <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2v4l5 5 5-5V2M7 22v-4l5-5 5 5v4"/></svg></span>
+                <span>Identifying skills &amp; experience</span>
+            </div>
+            <div class="loading-step" data-step="3">
+                <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2v4l5 5 5-5V2M7 22v-4l5-5 5 5v4"/></svg></span>
+                <span>Scoring skills &amp; keyword match</span>
+            </div>
+            <div class="loading-step" data-step="4">
+                <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2v4l5 5 5-5V2M7 22v-4l5-5 5 5v4"/></svg></span>
+                <span>Calculating resume readiness</span>
+            </div>
+            <div class="loading-step" data-step="5">
+                <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2v4l5 5 5-5V2M7 22v-4l5-5 5 5v4"/></svg></span>
+                <span>Generating recommendations</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/resume_script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jd_match.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/bullet_rewriter.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/resume_versions.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/cover_generator.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/linkedin_grader.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/resume_demos.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/bento.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/kinetic.js') }}" defer></script>
+    {% include "_csp_beacon.html" %}
+    <script src="{{ url_for('static', filename='js/cursor.js') }}" defer></script>
+</body>
+</html>

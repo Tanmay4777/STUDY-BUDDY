@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="{{ current_locale }}" class="no-js" data-theme="resume">
+<head>
+    <meta charset="UTF-8">
+    <script nonce="{{ csp_nonce() }}">document.documentElement.classList.replace('no-js', 'js');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Application Tracker | Study-Buddy</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bento.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/resume_style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kinetic.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/career-polish.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2310b981'/><path d='M30 52l12 12 28-30' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+    <style>
+        .tk-wrap { max-width: 1400px; margin: 0 auto; padding: 6.5rem 1.2rem 4rem; }
+        .tk-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+        .tk-head h1 { font-size: 1.9rem; }
+        .tk-head h1 .gradient-text { background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .tk-head p { color: var(--text-muted, #94a3b8); margin-top: 0.3rem; }
+        .tk-btn { background: var(--gradient-primary); color: #fff; border: none; border-radius: 12px; padding: 0.7rem 1.3rem; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+        .tk-btn:hover { filter: brightness(1.1); }
+        .tk-btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.18); color: var(--text-main, #f8fafc); border-radius: 10px; padding: 0.45rem 0.8rem; cursor: pointer; font-size: 0.85rem; }
+        .tk-stats { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+        .tk-stat { background: var(--bg-card); border: 1px solid rgba(46,230,168,0.22); border-radius: 14px; padding: 0.7rem 1.1rem; min-width: 120px; }
+        .tk-stat strong { display: block; font-size: 1.4rem; color: var(--accent-primary); }
+        .tk-stat span { font-size: 0.8rem; color: var(--text-muted, #94a3b8); }
+        .tk-board { display: grid; grid-template-columns: repeat(6, minmax(230px, 1fr)); gap: 0.9rem; overflow-x: auto; padding-bottom: 1rem; align-items: start; }
+        .tk-col { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 0.8rem; min-height: 220px; }
+        .tk-col.tk-drop { border-color: var(--accent-primary); background: rgba(46,230,168,0.08); }
+        .tk-col-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.7rem; padding: 0 0.2rem; }
+        .tk-col-head h3 { font-size: 0.92rem; font-weight: 700; }
+        .tk-count { background: rgba(46,230,168,0.18); color: var(--accent-primary); border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.78rem; font-weight: 700; }
+        .tk-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 0.8rem; margin-bottom: 0.7rem; cursor: grab; }
+        .tk-card:active { cursor: grabbing; }
+        .tk-card.tk-dragging { opacity: 0.45; }
+        .tk-card h4 { font-size: 0.95rem; margin-bottom: 0.15rem; word-break: break-word; }
+        .tk-card .tk-role { font-size: 0.83rem; color: var(--text-muted, #94a3b8); margin-bottom: 0.4rem; word-break: break-word; }
+        .tk-card .tk-meta { font-size: 0.75rem; color: var(--text-muted, #94a3b8); margin-bottom: 0.5rem; }
+        .tk-card .tk-notes { font-size: 0.8rem; color: #cbd5e1; margin-bottom: 0.5rem; white-space: pre-wrap; word-break: break-word; max-height: 5.5em; overflow: hidden; }
+        .tk-card .tk-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+        .tk-card select { background: rgba(255,255,255,0.06); color: var(--text-main, #f8fafc); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 0.3rem 0.4rem; font-size: 0.78rem; max-width: 100%; }
+        .tk-card select option { color: #0f172a; }
+        .tk-mini { background: transparent; border: 1px solid rgba(255,255,255,0.14); color: var(--text-muted, #94a3b8); border-radius: 8px; padding: 0.28rem 0.55rem; font-size: 0.76rem; cursor: pointer; }
+        .tk-mini:hover { color: #fff; border-color: rgba(255,255,255,0.35); }
+        .tk-mini.danger:hover { color: var(--accent-danger); border-color: var(--accent-danger); }
+        .tk-empty { text-align: center; color: var(--text-muted, #94a3b8); font-size: 0.82rem; padding: 1.2rem 0.4rem; border: 1px dashed rgba(255,255,255,0.12); border-radius: 10px; }
+        .tk-modal-back { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; z-index: 60; padding: 1rem; }
+        .tk-modal { background: #0b1020; border: 1px solid rgba(46,230,168,0.3); border-radius: 18px; padding: 1.6rem; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; }
+        .tk-modal h3 { margin-bottom: 1rem; }
+        .tk-modal label { display: block; font-size: 0.85rem; font-weight: 600; margin: 0.8rem 0 0.3rem; }
+        .tk-modal input, .tk-modal textarea, .tk-modal select { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; color: var(--text-main, #f8fafc); padding: 0.6rem 0.7rem; font-size: 0.9rem; }
+        .tk-modal input:focus, .tk-modal textarea:focus, .tk-modal select:focus { outline: none; border-color: var(--accent-primary); }
+        .tk-modal select option { color: #0f172a; }
+        .tk-modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+        .tk-error { color: var(--accent-danger); font-size: 0.85rem; margin-top: 0.7rem; }
+        .tk-modal-foot { display: flex; gap: 0.7rem; justify-content: flex-end; margin-top: 1.2rem; }
+        @media (max-width: 700px) {
+            .tk-modal-row { grid-template-columns: 1fr; }
+            .tk-wrap { padding-top: 5.5rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .tk-card { transition: none; }
+        }
+        /* Phase 1 additions: borderless sections that melt into the page. */
+        .tk-digest { color: var(--text-muted, #94a3b8); margin-bottom: 1.2rem; }
+        .tk-digest strong { color: var(--text-main, #f8fafc); }
+        .tk-digest ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+        .tk-dl-row { display: flex; gap: 0.35rem; flex-wrap: wrap; margin: 0.45rem 0 0.2rem; }
+        .tk-dl-row input[type="date"] { background: rgba(255,255,255,0.06); color: var(--text-main, #f8fafc); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 0.3rem 0.4rem; font-size: 0.78rem; }
+        .tk-dl-line { font-size: 0.75rem; color: var(--text-muted, #94a3b8); margin-bottom: 0.3rem; }
+        .tk-timeline { margin-top: 0.5rem; font-size: 0.8rem; color: #cbd5e1; }
+        .tk-timeline ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+        .tk-timeline li { margin-bottom: 0.3rem; }
+        .tk-timeline .tk-tl-date { color: var(--text-muted, #94a3b8); font-size: 0.75rem; }
+        .tk-section { margin-top: 2.2rem; }
+        .tk-section h2 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+        .tk-section .tk-meta { font-size: 0.85rem; color: var(--text-muted, #94a3b8); margin-bottom: 0.8rem; }
+        .tk-form-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: end; margin-bottom: 0.7rem; }
+        .tk-form-row label { font-size: 0.82rem; font-weight: 600; }
+        .tk-form-row input, .tk-form-row select, .tk-form-row textarea { display: block; margin-top: 0.25rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; color: var(--text-main, #f8fafc); padding: 0.55rem 0.65rem; font-size: 0.9rem; }
+        .tk-form-row select option { color: #0f172a; }
+        .tk-offer { margin-bottom: 1rem; }
+        .tk-offer h3 { font-size: 0.95rem; margin-bottom: 0.4rem; }
+        .tk-offer-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.8rem 0; }
+        .tk-offer-table th, .tk-offer-table td { text-align: left; padding: 0.45rem 0.6rem; }
+        .tk-offer-table tr.tk-rank-1 td { color: var(--accent-primary); font-weight: 700; }
+        .tk-ref-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; padding: 0.5rem 0; }
+        .tk-pill { border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.76rem; font-weight: 700; background: rgba(46,230,168,0.15); color: var(--accent-primary); }
+        .tk-kit-list { margin: 0.4rem 0 0.9rem; padding-left: 1.2rem; }
+        .tk-kit-list li { margin-bottom: 0.35rem; }
+    </style>
+    <style>
+    /* a11y: skip link (same rules as base.html) */
+    .skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:.75rem 1.25rem;z-index:9999;font-weight:700;border-radius:0 0 8px 0}
+    .skip-link:focus{left:0}
+    </style>
+    <!-- UX-01 global mobile-overflow guard (audit fix, 2026-10-28):
+         same shared guard as templates/base.html -- this template does
+         not extend base, so it carries its own copy. -->
+    <style>img, table, video, iframe, embed, object{max-width:100%}pre{max-width:100%;overflow-x:auto}html, body{overflow-x:clip}</style>
+</head>
+<body class="sb-app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="b-scroll-progress" data-scroll-progress aria-hidden="true"></div>
+    <div class="b-ambient" aria-hidden="true">
+        <div class="b-blob b-b1"></div>
+        <div class="b-blob b-b2"></div>
+        <div class="b-blob b-b3"></div>
+        <div class="b-gridlines"></div>
+    </div>
+
+    {% set nav_active = 'career' %}
+    {% include "_site_nav.html" %}
+    <main id="main-content" tabindex="-1">
+
+    <div class="tk-wrap">
+        <div class="tk-head b-reveal">
+            <div>
+                <h1>Application <span class="b-grad">Tracker</span></h1>
+                <p>Drag cards between stages, or use the move dropdown on any card. Everything is private to you.</p>
+            </div>
+            <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;">
+                <button class="tk-btn b-magnet" id="tkAddBtn" type="button">+ Add application</button>
+            </div>
+        </div>
+
+        <section id="tkDigest" class="tk-digest" hidden aria-live="polite">
+            <div id="tkDigestSummary"></div>
+            <ul id="tkDigestActions"></ul>
+        </section>
+
+        <div class="tk-stats" id="tkStats" aria-live="polite">
+            <div class="tk-stat b-card--stat"><strong>{{ stats.total }}</strong><span>Total tracked</span></div>
+            <div class="tk-stat b-card--stat"><strong>{{ stats.response_rate }}%</strong><span>Response rate</span></div>
+            {% for sid, label in stages %}
+            <div class="tk-stat b-card--stat"><strong>{{ stats.counts.get(sid, 0) }}</strong><span>{{ label }}</span></div>
+            {% endfor %}
+        </div>
+
+        {% if stats.stale %}
+        <div class="tk-stale" role="status" style="border:1px solid rgba(251,191,36,.45);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:1.2rem;">
+            <strong>⏰ Follow up — {{ stats.stale|length }} application{{ 's' if stats.stale|length != 1 }} waiting 14+ days:</strong>
+            <ul style="margin:.5rem 0 0;padding-left:1.2rem;">
+                {% for s in stats.stale[:5] %}
+                <li>{{ s.company }} — {{ s.role }} · {{ s.days }} days in {{ s.stage|title }}</li>
+                {% endfor %}
+            </ul>
+            {% if stats.stale|length > 5 %}<p style="margin:.4rem 0 0;color:var(--b-muted);">…and {{ stats.stale|length - 5 }} more.</p>{% endif %}
+        </div>
+        {% endif %}
+
+        <div class="tk-error" id="tkError" hidden></div>
+
+        {% if deadlines is defined %}
+        <section class="tk-deadlines" aria-label="Upcoming deadlines">
+            <h2>Upcoming deadlines</h2>
+            {% if deadlines %}
+            <ul>
+                {% for d in deadlines %}
+                {% set dl = d.days_left|default(0, true) %}
+                <li><strong>{{ d.title|e }}</strong> <span class="tk-dl-meta">· {{ d.date|e }} · {{ d.kind|e }} · {% if dl == 0 %}today{% elif dl > 0 %}in {{ dl }} days{% else %}{{ -dl }} days ago{% endif %}</span></li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p>No upcoming deadlines.</p>
+            {% endif %}
+        </section>
+        {% endif %}
+
+        {# a11y (Eval 3, 2026-10-31): scrollable region must be keyboard-
+           reachable (axe scrollable-region-focusable). tabindex + region
+           role; cards inside are draggable via mouse, board scrolls via
+           keyboard when focused. #}
+        <div class="tk-board" id="tkBoard" tabindex="0" role="region" aria-label="Applications by stage">
+            {% for sid, label in stages %}
+            <div class="tk-col b-kcol" data-stage="{{ sid }}">
+                <div class="tk-col-head"><h3>{{ label }}</h3><span class="tk-count b-kcount">{{ by_stage.get(sid, [])|length }}</span></div>
+                <div class="tk-col-body">
+                    {% for a in by_stage.get(sid, []) %}
+                    <div class="tk-card b-kcard" draggable="true" data-id="{{ a.id }}" data-stage="{{ a.stage }}">
+                        <h4>{{ a.company }}</h4>
+                        <div class="tk-role">{{ a.role }}</div>
+                        {% if a.applied_date %}<div class="tk-meta">Applied {{ a.applied_date.strftime('%d %b %Y') }}</div>{% endif %}
+                        {% if a.notes %}<div class="tk-notes">{{ a.notes }}</div>{% endif %}
+                        <div class="tk-dl-line" {% if not a.deadline %}hidden{% endif %}>{% if a.deadline %}📅 Deadline {{ a.deadline.strftime('%d %b %Y') }}{% if a.deadline_kind %} · {{ a.deadline_kind|title }}{% endif %}{% endif %}</div>
+                        <div class="tk-dl-row">
+                            <input type="date" class="tk-dl-date" aria-label="Deadline date" {% if a.deadline %}value="{{ a.deadline.isoformat() }}"{% endif %}>
+                            <select class="tk-dl-kind" aria-label="Deadline kind">
+                                {% for kval, klabel in [('oa', 'OA'), ('interview', 'Interview'), ('followup', 'Follow-up'), ('offer', 'Offer'), ('other', 'Other')] %}
+                                <option value="{{ kval }}" {% if a.deadline_kind == kval %}selected{% endif %}>{{ klabel }}</option>
+                                {% endfor %}
+                            </select>
+                            <button class="tk-mini tk-dl-save" type="button">Save deadline</button>
+                        </div>
+                        <div class="tk-dl-error tk-error" hidden></div>
+                        <div class="tk-actions">
+                            {% if a.jd_url %}<a class="tk-mini" href="{{ a.jd_url }}" target="_blank" rel="noopener" style="text-decoration:none;">JD link</a>{% endif %}
+                            <select class="tk-move" aria-label="Move to stage">
+                                {% for osid, olabel in stages %}
+                                <option value="{{ osid }}" {% if osid == a.stage %}selected{% endif %}>{{ olabel }}</option>
+                                {% endfor %}
+                            </select>
+                            <button class="tk-mini tk-edit" type="button">Edit</button>
+                            <button class="tk-mini danger tk-del" type="button">Delete</button>
+                            <button class="tk-mini tk-kit-btn" type="button">Interview kit</button>
+                            <button class="tk-mini tk-timeline-btn" type="button" aria-expanded="false">Timeline</button>
+                            {% if a.stage == 'rejected' %}<a class="tk-mini" href="{{ url_for('retro_wizard', application_id=a.id) }}" style="text-decoration:none;">Reflect</a>{% endif %}
+                        </div>
+                        <div class="tk-timeline" hidden></div>
+                    </div>
+                    {% else %}
+                    <div class="tk-empty">No applications here yet.</div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <section id="tkKitPanel" class="tk-section" hidden aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;">
+                <h2 id="tkKitTitle">Interview kit</h2>
+                <button class="tk-mini" id="tkKitClose" type="button">Close</button>
+            </div>
+            <p id="tkKitSub" class="tk-meta"></p>
+            <div id="tkKitBody"></div>
+        </section>
+
+        <section id="tkCompare" class="tk-section" aria-label="Offer comparison">
+            <h2>Compare offers</h2>
+            <p class="tk-meta">Compare 2–3 offers against the salary band for a role. Totals include base + bonus + ESOP.</p>
+            <div class="tk-form-row">
+                <label>Role
+                    <select id="tkCmpRole">
+                        <option value="">Any role</option>
+                    </select>
+                </label>
+                <label id="tkCmpRoleOtherWrap" hidden>Other role
+                    <input id="tkCmpRoleOther" maxlength="200" placeholder="e.g. Backend Engineer">
+                </label>
+                <label>Tier
+                    <select id="tkCmpTier">
+                        <option value="">Any tier</option>
+                        <option value="tier1">Tier 1</option>
+                        <option value="tier2">Tier 2</option>
+                        <option value="tier3">Tier 3</option>
+                    </select>
+                </label>
+            </div>
+            <div class="tk-offer" id="tkCmpOffer1">
+                <h3>Offer 1</h3>
+                <div class="tk-form-row">
+                    <label>Title *<input id="tkCmp1Title" maxlength="200" placeholder="e.g. Acme — SDE"></label>
+                    <label>Base (LPA) *<input id="tkCmp1Base" type="number" min="0" step="0.01" placeholder="12"></label>
+                    <label>Bonus (LPA)<input id="tkCmp1Bonus" type="number" min="0" step="0.01"></label>
+                    <label>ESOP (LPA)<input id="tkCmp1Esop" type="number" min="0" step="0.01"></label>
+                    <label>Location<input id="tkCmp1Loc" maxlength="120" placeholder="Bengaluru"></label>
+                </div>
+            </div>
+            <div class="tk-offer" id="tkCmpOffer2">
+                <h3>Offer 2</h3>
+                <div class="tk-form-row">
+                    <label>Title *<input id="tkCmp2Title" maxlength="200" placeholder="e.g. Globex — SDE"></label>
+                    <label>Base (LPA) *<input id="tkCmp2Base" type="number" min="0" step="0.01" placeholder="14"></label>
+                    <label>Bonus (LPA)<input id="tkCmp2Bonus" type="number" min="0" step="0.01"></label>
+                    <label>ESOP (LPA)<input id="tkCmp2Esop" type="number" min="0" step="0.01"></label>
+                    <label>Location<input id="tkCmp2Loc" maxlength="120" placeholder="Hyderabad"></label>
+                </div>
+            </div>
+            <div class="tk-offer" id="tkCmpOffer3" hidden>
+                <h3>Offer 3</h3>
+                <div class="tk-form-row">
+                    <label>Title<input id="tkCmp3Title" maxlength="200"></label>
+                    <label>Base (LPA)<input id="tkCmp3Base" type="number" min="0" step="0.01"></label>
+                    <label>Bonus (LPA)<input id="tkCmp3Bonus" type="number" min="0" step="0.01"></label>
+                    <label>ESOP (LPA)<input id="tkCmp3Esop" type="number" min="0" step="0.01"></label>
+                    <label>Location<input id="tkCmp3Loc" maxlength="120"></label>
+                </div>
+            </div>
+            <div class="tk-form-row">
+                <button class="tk-btn-ghost" id="tkCmpAddThird" type="button">+ Add third offer</button>
+                <button class="tk-btn" id="tkCmpBtn" type="button">Compare</button>
+            </div>
+            <div class="tk-error" id="tkCmpError" hidden></div>
+            <div id="tkCmpResults"></div>
+        </section>
+
+        <section id="tkReferrals" class="tk-section" aria-label="Referrals">
+            <h2>Referrals</h2>
+            <p class="tk-meta">People who can refer you — track who you asked and where it stands.</p>
+            <div id="tkRefList"></div>
+            <form id="tkRefForm" novalidate>
+                <div class="tk-form-row">
+                    <label>Contact name *<input id="tkRefName" maxlength="200" required placeholder="e.g. Priya Sharma"></label>
+                    <label>Application
+                        <select id="tkRefApp">
+                            <option value="">No specific application</option>
+                        </select>
+                    </label>
+                    <label>Channel
+                        <select id="tkRefChannel">
+                            <option value="">Any channel</option>
+                            <option value="linkedin">LinkedIn</option>
+                            <option value="email">Email</option>
+                            <option value="portal">Referral portal</option>
+                            <option value="friend">Friend</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="tk-form-row">
+                    <label>Notes<input id="tkRefNotes" maxlength="1000" placeholder="Where they work, what you asked…"></label>
+                    <button type="submit" class="tk-btn">Add referral</button>
+                </div>
+            </form>
+            <div class="tk-error" id="tkRefError" hidden></div>
+        </section>
+
+        <section id="tkImport" class="tk-section" aria-label="Import applications from CSV">
+            <h2>Import from CSV</h2>
+            <p class="tk-meta">Upload a CSV of applications (header row with company, role, stage). Rows that fail are listed, not silently dropped.</p>
+            <div class="tk-form-row">
+                <label>CSV file<input type="file" id="tkCsvFile" accept=".csv,text/csv"></label>
+                <button class="tk-btn" id="tkCsvBtn" type="button">Import</button>
+            </div>
+            <div id="tkCsvResult"></div>
+        </section>
+    </div>
+
+    <div class="tk-modal-back" id="tkModalBack" hidden>
+        <div class="tk-modal b-card" role="dialog" aria-modal="true" aria-labelledby="tkModalTitle">
+            <h3 id="tkModalTitle">Add application</h3>
+            <form id="tkForm" novalidate>
+                <input type="hidden" id="tkId">
+                <label for="tkCompany">Company *</label>
+                <input id="tkCompany" maxlength="200" required placeholder="e.g. Acme Corp">
+                <label for="tkRole">Role / position *</label>
+                <input id="tkRole" maxlength="200" required placeholder="e.g. Backend Engineer Intern">
+                <div class="tk-modal-row">
+                    <div>
+                        <label for="tkStage">Stage</label>
+                        <select id="tkStage">
+                            {% for sid, label in stages %}
+                            <option value="{{ sid }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label for="tkDate">Applied date</label>
+                        <input id="tkDate" type="date">
+                    </div>
+                </div>
+                <label for="tkUrl">Job posting link</label>
+                <input id="tkUrl" maxlength="500" placeholder="https://…">
+                <label for="tkNotes">Notes</label>
+                <textarea id="tkNotes" rows="3" maxlength="5000" placeholder="Contacts, deadlines, interview prep…"></textarea>
+                <div class="tk-error" id="tkFormError" hidden></div>
+                <div class="tk-modal-foot">
+                    <button type="button" class="tk-btn-ghost" id="tkCancel">Cancel</button>
+                    <button type="submit" class="tk-btn" id="tkSave">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    </main>
+    <footer class="b-footer">
+        <div class="b-wrap b-foot-in">
+            <span>&copy; 2026 Study-Buddy</span>
+            <span>
+                <a href="{{ url_for('privacy') }}">Privacy</a>
+                <a href="{{ url_for('terms') }}">Terms</a>
+                <a href="{{ url_for('index') }}">Home</a>
+            </span>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/tracker.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/bento.js') }}" defer></script>
+    {% include "_csp_beacon.html" %}
+    <script src="{{ url_for('static', filename='js/cursor.js') }}" defer></script>
+</body>
+</html>

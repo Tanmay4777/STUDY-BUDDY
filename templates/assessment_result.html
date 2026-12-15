@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="{{ current_locale }}" class="no-js" data-theme="resume">
+<head>
+    <meta charset="UTF-8">
+    <script nonce="{{ csp_nonce() }}">document.documentElement.classList.replace('no-js', 'js');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Career Assessment Result | Study-Buddy</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bento.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/resume_style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kinetic.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/career-polish.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2310b981'/><path d='M30 52l12 12 28-30' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+    <style>
+        .as-wrap { max-width: 760px; margin: 0 auto; padding: 6.5rem 1.2rem 4rem; }
+        .as-head h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
+        .as-head h1 .gradient-text { background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .as-head p { color: var(--text-muted, #94a3b8); margin-bottom: 1.4rem; }
+        .as-result-card { background: var(--bg-card); border: 1px solid rgba(46,230,168,0.25); border-radius: 18px; padding: 1.6rem; margin-bottom: 1.1rem; }
+        .as-result-card h3 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+        .as-match { font-size: 2rem; font-weight: 800; color: var(--accent-primary); }
+        .as-tagline { color: var(--text-muted, #94a3b8); font-size: 0.92rem; margin-bottom: 0.8rem; }
+        .as-why { font-size: 0.94rem; color: #cbd5e1; margin-bottom: 0.8rem; }
+        .as-skills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.8rem; }
+        .as-chip { background: rgba(46,230,168,0.14); color: var(--accent-primary); border-radius: 999px; padding: 0.28rem 0.75rem; font-size: 0.8rem; font-weight: 600; }
+        .as-tools { font-size: 0.88rem; }
+        .as-tools a { color: var(--accent-secondary); margin-right: 0.9rem; }
+        .as-ai-badge { display: inline-block; font-size: 0.75rem; background: rgba(56,189,248,0.14); color: var(--accent-info); border-radius: 999px; padding: 0.2rem 0.7rem; margin-bottom: 1rem; font-weight: 600; }
+        /* Phase 2: role cards + handoffs (borderless, spacing + type only; cards reuse the site sweep). */
+        .as-role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.8rem; margin-bottom: 0.6rem; }
+        .as-role-card { padding: 1rem 1.1rem; }
+        .as-role-card h4 { font-size: 1rem; margin-bottom: 0.3rem; }
+        .as-role-card p { font-size: 0.88rem; color: var(--text-muted, #94a3b8); margin-bottom: 0.6rem; }
+        .as-role-link { color: var(--accent-secondary); font-size: 0.88rem; font-weight: 600; }
+        .as-handoffs { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; margin-top: 1rem; }
+        .as-track-btn { background: var(--gradient-primary); color: #fff; border: none; border-radius: 10px; padding: 0.55rem 1.1rem; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
+        .as-track-btn:disabled { opacity: 0.7; cursor: default; }
+        .as-track-msg { font-size: 0.85rem; color: var(--text-muted, #94a3b8); }
+        .as-handoff-link { color: var(--accent-secondary); font-size: 0.88rem; font-weight: 600; }
+        .as-history-row { font-size: 0.92rem; padding: 0.45rem 0; color: #cbd5e1; }
+        @media (max-width: 700px) { .as-wrap { padding-top: 5.5rem; } }
+    </style>
+    <style>
+    /* a11y: skip link (same rules as base.html) */
+    .skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:.75rem 1.25rem;z-index:9999;font-weight:700;border-radius:0 0 8px 0}
+    .skip-link:focus{left:0}
+    </style>
+    <!-- UX-01 global mobile-overflow guard (audit fix, 2026-10-28):
+         same shared guard as templates/base.html -- this template does
+         not extend base, so it carries its own copy. -->
+    <style>img, table, video, iframe, embed, object{max-width:100%}pre{max-width:100%;overflow-x:auto}html, body{overflow-x:clip}</style>
+</head>
+<body class="sb-app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="b-scroll-progress" data-scroll-progress aria-hidden="true"></div>
+    <div class="b-ambient" aria-hidden="true">
+        <div class="b-blob b-b1"></div>
+        <div class="b-blob b-b2"></div>
+        <div class="b-blob b-b3"></div>
+        <div class="b-gridlines"></div>
+    </div>
+
+    {% set nav_active = 'career' %}
+    {% include "_site_nav.html" %}
+    <main id="main-content" tabindex="-1">
+
+    <div class="as-wrap">
+        <p style="margin-bottom:1rem;color:var(--text-muted,#94a3b8);">Saved {{ created_at.strftime('%d %b %Y, %I:%M %p') if created_at else '' }} &middot; only visible to you.</p>
+        <div id="asSavedResult" aria-live="polite"></div>
+        <section id="asHistory" hidden aria-labelledby="asHistoryH" style="margin-top:2rem;">
+            <h2 id="asHistoryH" style="font-size:1.2rem;margin-bottom:0.2rem;">Your past attempts</h2>
+            <p id="asHistoryCount" style="color:var(--text-muted,#94a3b8);font-size:0.88rem;margin-bottom:0.6rem;"></p>
+            <div id="asHistoryList"></div>
+        </section>
+    </div>
+
+    </main>
+    <footer class="b-footer">
+        <div class="b-wrap b-foot-in">
+            <span>&copy; 2026 Study-Buddy</span>
+            <span>
+                <a href="{{ url_for('privacy') }}">Privacy</a>
+                <a href="{{ url_for('terms') }}">Terms</a>
+                <a href="{{ url_for('index') }}">Home</a>
+            </span>
+        </div>
+    </footer>
+
+    <script nonce="{{ csp_nonce() }}">
+        window.__ASSESSMENT_RESULT__ = {{ {'clusters': clusters, 'ai_powered': (clusters[0].ai_powered if clusters else False)}|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/assessment.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/bento.js') }}" defer></script>
+    {% include "_csp_beacon.html" %}
+    <script src="{{ url_for('static', filename='js/cursor.js') }}" defer></script>
+</body>
+</html>

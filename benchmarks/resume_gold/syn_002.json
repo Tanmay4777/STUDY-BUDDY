@@ -1,0 +1,27 @@
+{
+  "id": "syn_002",
+  "text": "Pooja Singh\n\npooja.singh2@example.com | +91 76155 37869 | linkedin.com/in/poojasingh\n\nSummary\nBackend Engineer with 3 years of experience working on web applications and internal tools. Looking to deepen technical skills and contribute to larger systems.\n\nEXPERIENCE\nBackend Engineer, PixelWorks, 2023 - Present\n- Developed REST APIs with Flask and FastAPI for a logistics platform used by 100000 clients\n- Designed a PostgreSQL schema migration that cut query latency by 30 percent\n- Led a team of 11 engineers through design reviews and on-call rotations\n- Built monitoring dashboards that resolved incidents 40 percent faster\nSoftware Engineering Intern, NexaTech, 2022 - 2023\n- Led a team of 4 engineers through design reviews and on-call rotations\n- Implemented Redis caching that reduced database load by 50 percent\n- Designed a PostgreSQL schema migration that cut query latency by 45 percent\n\nSKILLS\nJava, Flask, FastAPI, PostgreSQL, Git, Docker, Bash, MySQL, SQL, Kafka\n\nEDUCATION\nB.E. Computer Engineering, Mumbai University, 2023\n\nPROJECTS\n- Built a personal analytics dashboard tracking fitness data for 300 users.\n- Created a URL shortener service with rate limiting and analytics.\n- Open-source contributor to a task queue library used by 100000 developers.",
+  "labels": {
+    "name": "Pooja Singh",
+    "email": "pooja.singh2@example.com",
+    "phone": "+91 76155 37869",
+    "skills": [
+      "Java",
+      "Flask",
+      "FastAPI",
+      "PostgreSQL",
+      "Git",
+      "Docker",
+      "Bash",
+      "MySQL",
+      "SQL",
+      "Kafka"
+    ],
+    "role": "Backend Engineer",
+    "role_key": "backend"
+  },
+  "quality": "strong",
+  "level": "junior",
+  "experience_years": 3,
+  "expected_band": "strong"
+}

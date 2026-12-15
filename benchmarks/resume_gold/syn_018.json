@@ -1,0 +1,25 @@
+{
+  "id": "syn_018",
+  "text": "Aarav Trivedi\n\naarav.trivedi18@example.com | +91 67965 38683\n\nSummary\nRecent computer science graduate with strong project experience in frontend developer work. Eager to start a software engineering career and learn production practices.\n\nEXPERIENCE\nSoftware Engineering Intern, PixelWorks, 2024 - 2025\n- Optimized bundle sizes and raised Lighthouse scores by 15 points across flagship pages\n- Created Figma-to-code workflows that improved designer handoff speed\n\nSKILLS\nVue, Next.js, Jest, Figma, GraphQL, Git, HTML, Tailwind CSS\n\nEDUCATION\nMCA, IGNOU, 2025",
+  "labels": {
+    "name": "Aarav Trivedi",
+    "email": "aarav.trivedi18@example.com",
+    "phone": "+91 67965 38683",
+    "skills": [
+      "Vue",
+      "Next.js",
+      "Jest",
+      "Figma",
+      "GraphQL",
+      "Git",
+      "HTML",
+      "Tailwind CSS"
+    ],
+    "role": "Frontend Developer",
+    "role_key": "frontend"
+  },
+  "quality": "average",
+  "level": "fresher",
+  "experience_years": 0,
+  "expected_band": "average"
+}

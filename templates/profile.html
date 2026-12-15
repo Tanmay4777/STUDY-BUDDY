@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Connected Accounts | Study-Buddy{% endblock %}
+{% block content %}
+<div class="b-reveal" style="margin-top:2rem;margin-bottom:2rem;">
+    <h1 style="font-family:'Outfit',sans-serif;font-size:2.2rem;">Connected <span class="b-grad">Accounts</span></h1>
+    <p style="color:var(--b-muted);margin-top:.4rem;max-width:640px;">Sign in faster with Google, and plug in your GitHub and LeetCode profiles so the platform can analyze your real work — scores, suggestions and shareable stat cards.</p>
+</div>
+
+<div class="b-bento">
+    <!-- GOOGLE -->
+    <div class="b-card b-card--feature b-reveal">
+        <div style="display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem;">
+            <span class="b-icon" style="background:#ffffff;" aria-hidden="true"><span style="color:#4285F4;font-weight:800;font-size:1.3rem;font-family:'Outfit',sans-serif;">G</span></span>
+            <div><h3>Google</h3><p style="color:var(--b-muted);font-size:.85rem;">One-click sign-in</p></div>
+        </div>
+        {% if google_connected %}
+            <span class="b-tag" style="color:#6ee7b7;border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.12);">Connected</span>
+            {% if current_user.avatar_url %}<div style="margin-top:1rem;"><img src="{{ current_user.avatar_url }}" alt="Google profile photo" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--b-border);"></div>{% endif %}
+            <p style="color:var(--b-muted);font-size:.85rem;margin-top:1rem;">You're signed in with Google as {{ current_user.email }}.</p>
+        {% elif google_configured %}
+            <span class="b-tag">Not connected</span>
+            <div style="margin-top:1rem;">
+                <a href="{{ url_for('google_login') }}" class="b-btn" style="display:inline-flex;align-items:center;gap:.6rem;background:#ffffff;color:#1f2937;text-decoration:none;font-weight:600;">
+                    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
+                    Connect Google
+                </a>
+            </div>
+        {% else %}
+            <span class="b-tag">Unavailable</span>
+            <p style="color:var(--b-muted);font-size:.85rem;margin-top:1rem;">Google sign-in isn't configured on this deployment yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- GITHUB -->
+    <div class="b-card b-card--feature b-reveal b-d1">
+        <div style="display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem;">
+            <span class="b-icon b-icon--violet" aria-hidden="true"><span style="font-weight:800;font-size:1rem;font-family:'Outfit',sans-serif;">GH</span></span>
+            <div><h3>GitHub</h3><p style="color:var(--b-muted);font-size:.85rem;">Profile analyzer</p></div>
+        </div>
+        {% if github_username and github_snapshot %}
+            <span class="b-tag" style="color:#6ee7b7;border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.12);">Connected · @{{ github_username }}</span>
+            <div style="display:flex;align-items:center;gap:1rem;margin:1.2rem 0;">
+                <div class="b-score-ring" style="--b-score:{{ github_snapshot.score }};" role="img" aria-label="GitHub profile score {{ github_snapshot.score }} out of 100"><span>{{ github_snapshot.score }}</span></div>
+                <div style="color:var(--b-muted);font-size:.85rem;">/ 100<br>profile score</div>
+            </div>
+            <div class="b-kv">
+                {% set maxes = {"Profile completeness": 25, "Repositories": 20, "Community stars": 20, "Language diversity": 15, "README quality": 10, "Recent activity": 10} %}
+                {% for label, pts in github_snapshot.breakdown.items() %}
+                <div style="margin-bottom:.6rem;">
+                    <div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.25rem;"><span>{{ label }}</span><span style="color:var(--b-muted);">{{ pts }} pts</span></div>
+                    <div class="b-bar"><i style="width:{{ (pts / maxes.get(label, 25) * 100) | round(0) }}%"></i></div>
+                </div>
+                {% endfor %}
+            </div>
+            {% if github_snapshot.snapshot.top_repos %}
+            <div style="margin-top:1rem;display:flex;flex-direction:column;gap:.6rem;">
+                {% for r in github_snapshot.snapshot.top_repos %}
+                <div style="border:1px solid var(--b-border);border-radius:10px;padding:.7rem 1rem;font-size:.88rem;">
+                    <a href="{{ r.url }}" target="_blank" rel="noopener" style="color:var(--b-a3);font-weight:700;">{{ r.name }}</a>
+                    <div style="color:var(--b-muted);font-size:.8rem;margin-top:.2rem;">{{ r.stars }} stars{% if r.language %} · {{ r.language }}{% endif %}{% if r.description %} · {{ r.description }}{% endif %}</div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <ul style="margin:1rem 0 0;padding-left:1.1rem;color:var(--b-muted);font-size:.88rem;">
+                {% for s in github_snapshot.suggestions %}
+                <li style="margin-bottom:.45rem;">{{ s }}</li>
+                {% endfor %}
+            </ul>
+            <form method="POST" action="{{ url_for('profile_unlink_github') }}" style="margin-top:1.2rem;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="b-btn b-btn--danger b-btn--sm" type="submit">Unlink GitHub</button>
+            </form>
+        {% else %}
+            <span class="b-tag">Not connected</span>
+            <p style="color:var(--b-muted);font-size:.85rem;margin-top:1rem;">Enter your GitHub username to get a 0–100 profile score with concrete improvement suggestions.</p>
+            <form method="POST" action="{{ url_for('profile_connect_github') }}" style="display:flex;gap:.7rem;margin-top:1rem;flex-wrap:wrap;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input class="b-input" type="text" name="username" placeholder="octocat" maxlength="39" required aria-label="GitHub username" style="flex:1;min-width:160px;">
+                <button class="b-btn b-btn--primary" type="submit">Analyze</button>
+            </form>
+        {% endif %}
+    </div>
+
+    <!-- LEETCODE -->
+    <div class="b-card b-card--feature b-reveal b-d2">
+        <div style="display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem;">
+            <span class="b-icon b-icon--amber" aria-hidden="true"><span style="font-weight:800;font-size:1rem;font-family:'Outfit',sans-serif;">LC</span></span>
+            <div><h3>LeetCode</h3><p style="color:var(--b-muted);font-size:.85rem;">Stats &amp; share card</p></div>
+        </div>
+        {% if leetcode_username and leetcode_snapshot %}
+            <span class="b-tag" style="color:#6ee7b7;border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.12);">Connected · {{ leetcode_username }}</span>
+            <div class="b-bento" style="margin:1rem 0;grid-template-columns:repeat(3,1fr);">
+                <div class="b-card b-card--stat" style="padding:.8rem;"><div class="b-stat-num" style="font-size:1.3rem;">{{ leetcode_snapshot.solved.total }}</div><div class="b-stat-label">solved</div></div>
+                <div class="b-card b-card--stat" style="padding:.8rem;"><div class="b-stat-num" style="font-size:1.3rem;">{{ leetcode_snapshot.rating or '—' }}</div><div class="b-stat-label">rating</div></div>
+                <div class="b-card b-card--stat" style="padding:.8rem;"><div class="b-stat-num" style="font-size:1.3rem;">{{ leetcode_snapshot.contests }}</div><div class="b-stat-label">contests</div></div>
+            </div>
+            <img src="{{ url_for('leetcode_card', username=leetcode_username) }}" alt="LeetCode stat card for {{ leetcode_username }}" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--b-border);margin-top:1rem;">
+            <p style="color:var(--b-muted);font-size:.85rem;margin-top:1rem;">Embed this card anywhere: <code style="font-size:.75rem;word-break:break-all;">/cards/leetcode/{{ leetcode_username }}.svg</code></p>
+            <form method="POST" action="{{ url_for('profile_unlink_leetcode') }}" style="margin-top:1.2rem;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="b-btn b-btn--danger b-btn--sm" type="submit">Unlink LeetCode</button>
+            </form>
+        {% else %}
+            <span class="b-tag">Not connected</span>
+            <p style="color:var(--b-muted);font-size:.85rem;margin-top:1rem;">Enter your LeetCode username for live stats and an embeddable SVG stat card.</p>
+            <form method="POST" action="{{ url_for('profile_connect_leetcode') }}" style="display:flex;gap:.7rem;margin-top:1rem;flex-wrap:wrap;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input class="b-input" type="text" name="username" placeholder="your_username" maxlength="39" required aria-label="LeetCode username" style="flex:1;min-width:160px;">
+                <button class="b-btn b-btn--primary" type="submit">Connect</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

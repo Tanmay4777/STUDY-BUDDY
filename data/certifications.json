@@ -1,0 +1,3856 @@
+[
+ {
+  "id": "aws-clf",
+  "name": "AWS Certified Cloud Practitioner",
+  "provider": "Amazon Web Services",
+  "domain": "Cloud",
+  "cost_inr": 8300,
+  "cost_note": "Approximate; exam priced at USD 100",
+  "validity_years": 3,
+  "difficulty": "Beginner",
+  "prerequisites": "No prerequisites. Basic IT concepts and 6 months of general cloud exposure recommended.",
+  "exam_format": "65 multiple-choice/multiple-response questions, 90 minutes, online or test center.",
+  "official_url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+  "prep_resources": [
+   {
+    "title": "AWS Skill Builder Cloud Practitioner learning plan (free tier)",
+    "kind": "free",
+    "url": "https://skillbuilder.aws/"
+   },
+   {
+    "title": "AWS Certified Cloud Practitioner course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "AWS Certified Cloud Practitioner - full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@SimplilearnOfficial"
+   }
+  ],
+  "career_value": "Unlocks cloud support associate, cloud operations trainee and junior cloud engineer roles; signals cloud literacy that fresher IT-services interviews in India (₹4-8 LPA range) increasingly expect.",
+  "roles": [
+   "backend-dev",
+   "devops-engineer",
+   "data-engineer"
+  ]
+ },
+ {
+  "id": "aws-saa",
+  "name": "AWS Certified Solutions Architect - Associate",
+  "provider": "Amazon Web Services",
+  "domain": "Cloud",
+  "cost_inr": 12500,
+  "cost_note": "Approximate; exam priced at USD 150",
+  "validity_years": 3,
+  "difficulty": "Intermediate",
+  "prerequisites": "6+ months hands-on AWS experience recommended; basic networking knowledge helps.",
+  "exam_format": "65 multiple-choice/multiple-response questions, 130 minutes, online or test center.",
+  "official_url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+  "prep_resources": [
+   {
+    "title": "AWS Skill Builder Solutions Architect learning plan (free tier)",
+    "kind": "free",
+    "url": "https://skillbuilder.aws/"
+   },
+   {
+    "title": "AWS Solutions Architect full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "AWS documentation",
+    "kind": "free",
+    "url": "https://docs.aws.amazon.com/"
+   },
+   {
+    "title": "Ultimate AWS Certified Solutions Architect Associate course (Stephane Maarek)",
+    "kind": "paid",
+    "url": "https://www.udemy.com/"
+   }
+  ],
+  "career_value": "Unlocks solutions architect, cloud engineer and backend/devops roles; one of the most salary-bumping Associate certs in India (₹8-20 LPA for architect-track roles).",
+  "roles": [
+   "backend-dev",
+   "devops-engineer",
+   "data-engineer"
+  ]
+ },
+ {
+  "id": "aws-dva",
+  "name": "AWS Certified Developer - Associate",
+  "provider": "Amazon Web Services",
+  "domain": "Cloud",
+  "cost_inr": 12500,
+  "cost_note": "Approximate; exam priced at USD 150",
+  "validity_years": 3,
+  "difficulty": "Intermediate",
+  "prerequisites": "1+ year of experience developing and maintaining AWS-based applications; proficiency in a high-level programming language.",
+  "exam_format": "65 multiple-choice/multiple-response questions, 130 minutes, online or test center.",
+  "official_url": "https://aws.amazon.com/certification/certified-developer-associate/",
+  "prep_resources": [
+   {
+    "title": "AWS Skill Builder Developer learning plan (free tier)",
+    "kind": "free",
+    "url": "https://skillbuilder.aws/"
+   },
+   {
+    "title": "AWS Certified Developer Associate course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "AWS documentation",
+    "kind": "free",
+    "url": "https://docs.aws.amazon.com/"
+   }
+  ],
+  "career_value": "Unlocks backend and cloud-native developer roles (Lambda, API Gateway, DynamoDB stacks); helps fresher-to-mid developers stand out for India product and services roles (₹6-16 LPA).",
+  "roles": [
+   "backend-dev",
+   "fullstack-dev",
+   "devops-engineer"
+  ]
+ },
+ {
+  "id": "az-900",
+  "name": "Microsoft Certified: Azure Fundamentals (AZ-900)",
+  "provider": "Microsoft",
+  "domain": "Cloud",
+  "cost_inr": 3699,
+  "cost_note": "Approximate; INR 3,699 in India (USD 99 in the US)",
+  "validity_years": 1,
+  "difficulty": "Beginner",
+  "prerequisites": "No prerequisites. General technology concepts familiarity helps.",
+  "exam_format": "40-60 multiple-choice questions, 45 minutes, online or test center.",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
+  "prep_resources": [
+   {
+    "title": "Microsoft Learn AZ-900 learning path",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/credentials/"
+   },
+   {
+    "title": "AZ-900 full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "AZ-900 exam prep videos",
+    "kind": "free",
+    "url": "https://www.youtube.com/@SimplilearnOfficial"
+   }
+  ],
+  "career_value": "Entry ticket to Azure-ecosystem roles (many Indian enterprises and GCCs run on Azure); pairs well with AZ-104 for administrator roles (₹5-12 LPA).",
+  "roles": [
+   "backend-dev",
+   "devops-engineer",
+   "data-engineer"
+  ]
+ },
+ {
+  "id": "az-104",
+  "name": "Microsoft Certified: Azure Administrator Associate (AZ-104)",
+  "provider": "Microsoft",
+  "domain": "Cloud",
+  "cost_inr": 3699,
+  "cost_note": "Approximate; INR 3,699 in India (USD 165 in the US)",
+  "validity_years": 1,
+  "difficulty": "Intermediate",
+  "prerequisites": "AZ-900 recommended; 6+ months hands-on experience administering Azure resources.",
+  "exam_format": "40-60 multiple-choice/case-study questions, 45 minutes, online or test center.",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/",
+  "prep_resources": [
+   {
+    "title": "Microsoft Learn AZ-104 learning path",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/credentials/"
+   },
+   {
+    "title": "AZ-104 full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "Microsoft Learn sandbox labs",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/training/"
+   }
+  ],
+  "career_value": "Unlocks Azure administrator and cloud support engineer roles across Indian IT services and enterprises (₹6-14 LPA); renewable free via Microsoft's annual renewal assessment.",
+  "roles": [
+   "devops-engineer",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "gcp-ace",
+  "name": "Google Associate Cloud Engineer",
+  "provider": "Google Cloud",
+  "domain": "Cloud",
+  "cost_inr": 10400,
+  "cost_note": "Approximate; exam priced at USD 125",
+  "validity_years": 2,
+  "difficulty": "Intermediate",
+  "prerequisites": "6+ months hands-on experience with Google Cloud recommended; basic Linux and networking knowledge.",
+  "exam_format": "50-60 multiple-choice/multiple-select questions, 2 hours, online proctored or test center.",
+  "official_url": "https://cloud.google.com/learn/certification/cloud-engineer",
+  "prep_resources": [
+   {
+    "title": "Google Cloud certification learning paths",
+    "kind": "free",
+    "url": "https://cloud.google.com/learn/certification"
+   },
+   {
+    "title": "Google Cloud documentation",
+    "kind": "free",
+    "url": "https://cloud.google.com/docs"
+   },
+   {
+    "title": "Associate Cloud Engineer course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   }
+  ],
+  "career_value": "Unlocks GCP cloud engineer and platform engineer roles, including at Google partner firms and startups in India (₹8-18 LPA); a strong differentiator since GCP skills are rarer than AWS/Azure.",
+  "roles": [
+   "devops-engineer",
+   "backend-dev",
+   "data-engineer"
+  ]
+ },
+ {
+  "id": "gcp-pde",
+  "name": "Google Professional Data Engineer",
+  "provider": "Google Cloud",
+  "domain": "Cloud",
+  "cost_inr": 16600,
+  "cost_note": "Approximate; exam priced at USD 200",
+  "validity_years": 2,
+  "difficulty": "Advanced",
+  "prerequisites": "3+ years of industry experience including 1+ year designing and managing data solutions on Google Cloud recommended.",
+  "exam_format": "50-60 multiple-choice/multiple-select questions, 2 hours, online proctored or test center.",
+  "official_url": "https://cloud.google.com/learn/certification/data-engineer",
+  "prep_resources": [
+   {
+    "title": "Google Cloud certification learning paths",
+    "kind": "free",
+    "url": "https://cloud.google.com/learn/certification"
+   },
+   {
+    "title": "Google Cloud documentation",
+    "kind": "free",
+    "url": "https://cloud.google.com/docs"
+   },
+   {
+    "title": "Professional Data Engineer exam guide and practice",
+    "kind": "free",
+    "url": "https://cloud.google.com/learn/certification/data-engineer"
+   }
+  ],
+  "career_value": "Unlocks senior data engineer and data platform roles; consistently ranks among the highest-paying cloud certs in India (₹15-35 LPA for experienced engineers).",
+  "roles": [
+   "data-engineer",
+   "ml-engineer"
+  ]
+ },
+ {
+  "id": "oci-foundations",
+  "name": "Oracle Cloud Infrastructure Foundations Associate",
+  "provider": "Oracle",
+  "domain": "Cloud",
+  "cost_inr": 7900,
+  "cost_note": "Approximate; exam priced at USD 95",
+  "validity_years": 2,
+  "difficulty": "Beginner",
+  "prerequisites": "No prerequisites. Basic cloud concepts familiarity helps.",
+  "exam_format": "40 multiple-choice questions, 90 minutes, online proctored.",
+  "official_url": "https://education.oracle.com/oracle-cloud-infrastructure-foundations",
+  "prep_resources": [
+   {
+    "title": "Oracle University OCI Foundations learning path",
+    "kind": "free",
+    "url": "https://education.oracle.com/"
+   },
+   {
+    "title": "OCI Foundations full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "NPTEL cloud computing courses",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   }
+  ],
+  "career_value": "Useful for Oracle-shop roles and ERP/database-adjacent cloud jobs in India (₹5-12 LPA); cheap, quick first cloud credential before attempting AWS/Azure associate exams.",
+  "roles": [
+   "devops-engineer",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "google-data-analytics",
+  "name": "Google Data Analytics Professional Certificate",
+  "provider": "Google (via Coursera)",
+  "domain": "Data",
+  "cost_inr": 24400,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~6 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "No prerequisites. No prior experience required.",
+  "exam_format": "7 courses plus a capstone case study, self-paced (~6 months at 10 hrs/week); graded quizzes and peer-reviewed projects.",
+  "official_url": "https://www.coursera.org/professional-certificates/google-data-analytics",
+  "prep_resources": [
+   {
+    "title": "Google Data Analytics Professional Certificate",
+    "kind": "paid",
+    "url": "https://www.coursera.org/professional-certificates/google-data-analytics"
+   },
+   {
+    "title": "SQL and spreadsheets tutorials",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "NPTEL data analytics courses",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   }
+  ],
+  "career_value": "One of the most recognized entry-level data analytics credentials; unlocks data analyst and business analyst roles in India (₹5-10 LPA for freshers).",
+  "roles": [
+   "data-analyst"
+  ]
+ },
+ {
+  "id": "ibm-data-science",
+  "name": "IBM Data Science Professional Certificate",
+  "provider": "IBM (via Coursera)",
+  "domain": "Data",
+  "cost_inr": 24400,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~5 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Basic computer literacy; no prior programming required (Python taught from scratch).",
+  "exam_format": "10 courses plus a capstone project, self-paced (~5 months); hands-on labs with Python, SQL and machine learning.",
+  "official_url": "https://www.coursera.org/professional-certificates/ibm-data-science",
+  "prep_resources": [
+   {
+    "title": "IBM Data Science Professional Certificate",
+    "kind": "paid",
+    "url": "https://www.coursera.org/professional-certificates/ibm-data-science"
+   },
+   {
+    "title": "Python for data science tutorials",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "IBM developer resources",
+    "kind": "free",
+    "url": "https://developer.ibm.com/"
+   }
+  ],
+  "career_value": "Unlocks junior data scientist and data analyst roles; the Python + SQL + ML capstone portfolio directly supports India analytics hiring (₹6-12 LPA).",
+  "roles": [
+   "data-scientist",
+   "data-analyst"
+  ]
+ },
+ {
+  "id": "ms-dp-900",
+  "name": "Microsoft Certified: Azure Data Fundamentals (DP-900)",
+  "provider": "Microsoft",
+  "domain": "Data",
+  "cost_inr": 3699,
+  "cost_note": "Approximate; INR 3,699 in India (USD 99 in the US)",
+  "validity_years": 1,
+  "difficulty": "Beginner",
+  "prerequisites": "No prerequisites. Basic familiarity with data concepts helps.",
+  "exam_format": "40-60 multiple-choice questions, 45 minutes, online or test center.",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/",
+  "prep_resources": [
+   {
+    "title": "Microsoft Learn DP-900 learning path",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/credentials/"
+   },
+   {
+    "title": "DP-900 full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "NPTEL database courses",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   }
+  ],
+  "career_value": "Cheap first credential for Azure data roles; a stepping stone to DP-203 data engineer jobs in Indian IT services (₹5-11 LPA).",
+  "roles": [
+   "data-analyst",
+   "data-engineer"
+  ]
+ },
+ {
+  "id": "ms-pl-300",
+  "name": "Microsoft Certified: Power BI Data Analyst Associate (PL-300)",
+  "provider": "Microsoft",
+  "domain": "Data",
+  "cost_inr": 3699,
+  "cost_note": "Approximate; INR 3,699 in India (USD 165 in the US)",
+  "validity_years": 1,
+  "difficulty": "Intermediate",
+  "prerequisites": "DP-900 recommended; experience with Power BI, DAX and data modelling.",
+  "exam_format": "40-60 multiple-choice/case-study questions, 100 minutes, online or test center.",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/power-bi-data-analyst-associate/",
+  "prep_resources": [
+   {
+    "title": "Microsoft Learn PL-300 learning path",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/credentials/"
+   },
+   {
+    "title": "Power BI full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "Power BI exam prep videos",
+    "kind": "free",
+    "url": "https://www.youtube.com/@SimplilearnOfficial"
+   }
+  ],
+  "career_value": "Unlocks Power BI developer and BI analyst roles, heavily hired by Indian GCCs, consulting firms and banks (₹7-15 LPA); the single most in-demand BI tool certification in India.",
+  "roles": [
+   "data-analyst"
+  ]
+ },
+ {
+  "id": "tableau-desktop-associate",
+  "name": "Tableau Desktop Certified Associate",
+  "provider": "Salesforce (Tableau)",
+  "domain": "Data",
+  "cost_inr": 20800,
+  "cost_note": "Approximate; exam priced at USD 250",
+  "validity_years": 2,
+  "difficulty": "Intermediate",
+  "prerequisites": "5+ months hands-on Tableau Desktop experience recommended.",
+  "exam_format": "30 knowledge-based and hands-on lab questions, 120 minutes, online proctored.",
+  "official_url": "https://www.tableau.com/learn/training/certification",
+  "prep_resources": [
+   {
+    "title": "Tableau certification and training resources",
+    "kind": "free",
+    "url": "https://www.tableau.com/learn/training/certification"
+   },
+   {
+    "title": "Tableau full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "Tableau Desktop Certified Associate practice labs",
+    "kind": "paid",
+    "url": "https://www.udemy.com/"
+   }
+  ],
+  "career_value": "Unlocks Tableau developer and BI analyst roles at analytics-first companies in India (₹7-16 LPA); pairs well with PL-300 for BI specialists.",
+  "roles": [
+   "data-analyst"
+  ]
+ },
+ {
+  "id": "aws-dea",
+  "name": "AWS Certified Data Engineer - Associate",
+  "provider": "Amazon Web Services",
+  "domain": "Data",
+  "cost_inr": 12500,
+  "cost_note": "Approximate; exam priced at USD 150",
+  "validity_years": 3,
+  "difficulty": "Intermediate",
+  "prerequisites": "2-3 years of experience with AWS services and data engineering workloads recommended.",
+  "exam_format": "65 multiple-choice/multiple-response questions, 130 minutes, online or test center.",
+  "official_url": "https://aws.amazon.com/certification/certified-data-engineer-associate/",
+  "prep_resources": [
+   {
+    "title": "AWS Skill Builder Data Engineer learning plan (free tier)",
+    "kind": "free",
+    "url": "https://skillbuilder.aws/"
+   },
+   {
+    "title": "AWS Certified Data Engineer course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "AWS documentation",
+    "kind": "free",
+    "url": "https://docs.aws.amazon.com/"
+   }
+  ],
+  "career_value": "Unlocks data engineer roles building pipelines on AWS (Glue, Redshift, EMR); data engineers in India command ₹10-25 LPA at mid level.",
+  "roles": [
+   "data-engineer"
+  ]
+ },
+ {
+  "id": "snowpro-core",
+  "name": "SnowPro Core Certification",
+  "provider": "Snowflake",
+  "domain": "Data",
+  "cost_inr": 14500,
+  "cost_note": "Approximate; exam priced at USD 175",
+  "validity_years": 2,
+  "difficulty": "Intermediate",
+  "prerequisites": "6+ months hands-on Snowflake experience recommended.",
+  "exam_format": "100 multiple-choice/multiple-select questions, 115 minutes, online proctored.",
+  "official_url": "https://learn.snowflake.com/en/certifications/snowpro-core-certification",
+  "prep_resources": [
+   {
+    "title": "Snowflake University (free on-demand courses)",
+    "kind": "free",
+    "url": "https://learn.snowflake.com/"
+   },
+   {
+    "title": "SnowPro Core exam prep videos",
+    "kind": "free",
+    "url": "https://www.youtube.com/@SimplilearnOfficial"
+   },
+   {
+    "title": "Snowflake documentation",
+    "kind": "free",
+    "url": "https://docs.snowflake.com/"
+   }
+  ],
+  "career_value": "Unlocks Snowflake developer and cloud data warehouse roles; Snowflake skills carry a premium in India consulting and product companies (₹10-22 LPA).",
+  "roles": [
+   "data-engineer",
+   "data-analyst"
+  ]
+ },
+ {
+  "id": "oca-java-se",
+  "name": "Oracle Certified Associate: Java SE",
+  "provider": "Oracle",
+  "domain": "Programming",
+  "cost_inr": 20400,
+  "cost_note": "Approximate; exam priced at USD 245",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Working knowledge of Java syntax and OOP concepts; no formal prerequisites.",
+  "exam_format": "56 multiple-choice questions, 130 minutes, online proctored or test center; 65% to pass.",
+  "official_url": "https://education.oracle.com/oracle-certified-associate-java-se-8-programmer/trackp_333",
+  "prep_resources": [
+   {
+    "title": "Oracle University Java learning paths",
+    "kind": "free",
+    "url": "https://education.oracle.com/"
+   },
+   {
+    "title": "Java full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "NPTEL Programming in Java course",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   }
+  ],
+  "career_value": "Signals solid Java fundamentals for backend SDE roles at banks, enterprises and IT services in India (₹5-14 LPA); pairs with Spring Boot projects for interviews.",
+  "roles": [
+   "sde",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "pcep-python",
+  "name": "PCEP - Certified Entry-Level Python Programmer",
+  "provider": "OpenEDG Python Institute",
+  "domain": "Programming",
+  "cost_inr": 4900,
+  "cost_note": "Approximate; exam priced at USD 59",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "No prerequisites. Basic computer literacy suffices.",
+  "exam_format": "30 single/multiple-choice questions, 45 minutes, online proctored.",
+  "official_url": "https://pythoninstitute.org/pcep",
+  "prep_resources": [
+   {
+    "title": "Python Institute free study resources",
+    "kind": "free",
+    "url": "https://pythoninstitute.org/"
+   },
+   {
+    "title": "Learn Python full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "NPTEL Joy of Computing using Python",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   }
+  ],
+  "career_value": "A cheap, lifetime first programming credential proving Python basics; useful for students targeting Python backend, data or scripting roles (₹4-9 LPA entry).",
+  "roles": [
+   "sde",
+   "backend-dev",
+   "data-analyst"
+  ]
+ },
+ {
+  "id": "pcap-python",
+  "name": "PCAP - Certified Associate in Python Programming",
+  "provider": "OpenEDG Python Institute",
+  "domain": "Programming",
+  "cost_inr": 24500,
+  "cost_note": "Approximate; exam priced at USD 295",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "PCEP recommended; solid Python fundamentals including OOP, modules and exception handling.",
+  "exam_format": "40 single/multiple-choice questions, 65 minutes, online proctored.",
+  "official_url": "https://pythoninstitute.org/pcap",
+  "prep_resources": [
+   {
+    "title": "Python Institute free study resources",
+    "kind": "free",
+    "url": "https://pythoninstitute.org/"
+   },
+   {
+    "title": "Python OOP and advanced tutorials",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "NPTEL Python for Data Science",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   }
+  ],
+  "career_value": "Validates professional-grade Python for backend SDE, automation and data roles; a lifetime credential that strengthens resumes for Python-heavy India hiring (₹6-14 LPA).",
+  "roles": [
+   "sde",
+   "backend-dev",
+   "data-scientist"
+  ]
+ },
+ {
+  "id": "meta-frontend-dev",
+  "name": "Meta Front-End Developer Professional Certificate",
+  "provider": "Meta (via Coursera)",
+  "domain": "Programming",
+  "cost_inr": 28500,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~7 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "No prerequisites. Basic computer literacy; HTML/CSS taught from scratch.",
+  "exam_format": "9 courses plus a capstone project, self-paced (~7 months); builds React portfolio projects with peer review.",
+  "official_url": "https://www.coursera.org/professional-certificates/meta-front-end-developer",
+  "prep_resources": [
+   {
+    "title": "Meta Front-End Developer Professional Certificate",
+    "kind": "paid",
+    "url": "https://www.coursera.org/professional-certificates/meta-front-end-developer"
+   },
+   {
+    "title": "React and JavaScript tutorials",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "MDN Web Docs",
+    "kind": "free",
+    "url": "https://developer.mozilla.org/"
+   }
+  ],
+  "career_value": "Unlocks front-end and React developer roles; the portfolio of React projects directly supports India frontend hiring (₹5-15 LPA), and the Meta brand carries weight with recruiters.",
+  "roles": [
+   "frontend-dev",
+   "fullstack-dev"
+  ]
+ },
+ {
+  "id": "meta-backend-dev",
+  "name": "Meta Back-End Developer Professional Certificate",
+  "provider": "Meta (via Coursera)",
+  "domain": "Programming",
+  "cost_inr": 28500,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~7 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Basic programming knowledge helpful; Python and Linux taught within the program.",
+  "exam_format": "10 courses plus a capstone project, self-paced (~7 months); Django/REST API projects with peer review.",
+  "official_url": "https://www.coursera.org/professional-certificates/meta-back-end-developer",
+  "prep_resources": [
+   {
+    "title": "Meta Back-End Developer Professional Certificate",
+    "kind": "paid",
+    "url": "https://www.coursera.org/professional-certificates/meta-back-end-developer"
+   },
+   {
+    "title": "Django and API tutorials",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "NPTEL database and web courses",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   }
+  ],
+  "career_value": "Unlocks Python/Django backend roles; the capstone API projects help freshers clear backend interviews in India (₹5-14 LPA).",
+  "roles": [
+   "backend-dev",
+   "fullstack-dev"
+  ]
+ },
+ {
+  "id": "istqb-ctfl",
+  "name": "ISTQB Certified Tester Foundation Level (CTFL)",
+  "provider": "ISTQB (via Indian Testing Board)",
+  "domain": "Programming",
+  "cost_inr": 8850,
+  "cost_note": "Approximate; Indian Testing Board exam fee ~INR 8,850 including taxes",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "No formal prerequisites. Basic software concepts and 6 months of testing exposure recommended.",
+  "exam_format": "40 multiple-choice questions, 60 minutes, online or test center; 65% to pass.",
+  "official_url": "https://www.istqb.org/certifications/certified-tester-foundation-level",
+  "prep_resources": [
+   {
+    "title": "ISTQB official syllabus and sample papers",
+    "kind": "free",
+    "url": "https://www.istqb.org/"
+   },
+   {
+    "title": "ISTQB CTFL full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "NPTEL software testing course",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   }
+  ],
+  "career_value": "The standard QA entry credential in India; unlocks manual/automation tester roles at IT services companies (₹4-9 LPA) and is often listed as required in QA job postings.",
+  "roles": [
+   "qa-automation"
+  ]
+ },
+ {
+  "id": "comptia-security-plus",
+  "name": "CompTIA Security+",
+  "provider": "CompTIA",
+  "domain": "Cybersecurity",
+  "cost_inr": 33500,
+  "cost_note": "Approximate; exam priced at USD 404",
+  "validity_years": 3,
+  "difficulty": "Intermediate",
+  "prerequisites": "CompTIA Network+ and 2 years of IT admin experience recommended (not mandatory).",
+  "exam_format": "Maximum 90 multiple-choice/performance-based questions, 90 minutes, online or test center.",
+  "official_url": "https://www.comptia.org/certifications/security",
+  "prep_resources": [
+   {
+    "title": "CompTIA Security+ exam objectives and resources",
+    "kind": "free",
+    "url": "https://www.comptia.org/certifications/security"
+   },
+   {
+    "title": "Security+ full course (SY0-701)",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "Security+ exam prep videos",
+    "kind": "free",
+    "url": "https://www.youtube.com/@SimplilearnOfficial"
+   }
+  ],
+  "career_value": "The global baseline infosec credential; unlocks SOC analyst, security engineer and IT auditor roles in India (₹6-15 LPA) and is a DoD-approved baseline.",
+  "roles": [
+   "cybersecurity-analyst",
+   "qa-automation"
+  ]
+ },
+ {
+  "id": "google-cybersecurity",
+  "name": "Google Cybersecurity Professional Certificate",
+  "provider": "Google (via Coursera)",
+  "domain": "Cybersecurity",
+  "cost_inr": 24400,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~6 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "No prerequisites. No prior cybersecurity experience required.",
+  "exam_format": "8 courses, self-paced (~6 months); hands-on labs with Linux, SQL and SIEM tools plus assessments.",
+  "official_url": "https://www.coursera.org/professional-certificates/google-cybersecurity",
+  "prep_resources": [
+   {
+    "title": "Google Cybersecurity Professional Certificate",
+    "kind": "paid",
+    "url": "https://www.coursera.org/professional-certificates/google-cybersecurity"
+   },
+   {
+    "title": "Cybersecurity fundamentals tutorials",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "NPTEL information security courses",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   }
+  ],
+  "career_value": "Entry path into SOC analyst and security operations roles; pairs well with Security+ for India security hiring (₹5-12 LPA).",
+  "roles": [
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "id": "ceh",
+  "name": "Certified Ethical Hacker (CEH)",
+  "provider": "EC-Council",
+  "domain": "Cybersecurity",
+  "cost_inr": 78900,
+  "cost_note": "Approximate; exam priced at USD 950",
+  "validity_years": 3,
+  "difficulty": "Advanced",
+  "prerequisites": "Official training or 2 years of infosec experience required for exam eligibility.",
+  "exam_format": "125 multiple-choice questions, 4 hours, online proctored or test center.",
+  "official_url": "https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/",
+  "prep_resources": [
+   {
+    "title": "EC-Council official CEH page and resources",
+    "kind": "paid",
+    "url": "https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/"
+   },
+   {
+    "title": "CEH full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "TryHackMe labs (hands-on practice)",
+    "kind": "free",
+    "url": "https://tryhackme.com/"
+   }
+  ],
+  "career_value": "Unlocks penetration tester, ethical hacker and VAPT consultant roles in India (₹8-20 LPA); one of the most recognized offensive-security brands on resumes.",
+  "roles": [
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "id": "cissp",
+  "name": "CISSP - Certified Information Systems Security Professional",
+  "provider": "ISC2",
+  "domain": "Cybersecurity",
+  "cost_inr": 62200,
+  "cost_note": "Approximate; exam priced at USD 749",
+  "validity_years": 3,
+  "difficulty": "Advanced",
+  "prerequisites": "5 years of cumulative paid infosec work experience in 2+ domains (1-year waiver with degree or approved cert).",
+  "exam_format": "100-150 adaptive multiple-choice questions, 3 hours (English), computer-based testing.",
+  "official_url": "https://www.isc2.org/certifications/cissp",
+  "prep_resources": [
+   {
+    "title": "ISC2 official CISSP resources",
+    "kind": "free",
+    "url": "https://www.isc2.org/certifications/cissp"
+   },
+   {
+    "title": "CISSP full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "CISSP study groups and practice questions",
+    "kind": "free",
+    "url": "https://www.isc2.org/"
+   }
+  ],
+  "career_value": "The gold-standard senior security credential; unlocks security architect, CISO-track and consultant roles in India (₹20-50+ LPA); often mandatory in enterprise job postings.",
+  "roles": [
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "id": "comptia-cysa-plus",
+  "name": "CompTIA CySA+",
+  "provider": "CompTIA",
+  "domain": "Cybersecurity",
+  "cost_inr": 33500,
+  "cost_note": "Approximate; exam priced at USD 404",
+  "validity_years": 3,
+  "difficulty": "Intermediate",
+  "prerequisites": "CompTIA Security+ (or equivalent) and 3-4 years of hands-on infosec experience recommended.",
+  "exam_format": "Maximum 85 multiple-choice/performance-based questions, 165 minutes, online or test center.",
+  "official_url": "https://www.comptia.org/certifications/cybersecurity-analyst",
+  "prep_resources": [
+   {
+    "title": "CompTIA CySA+ exam objectives and resources",
+    "kind": "free",
+    "url": "https://www.comptia.org/certifications/cybersecurity-analyst"
+   },
+   {
+    "title": "CySA+ full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "TryHackMe labs (hands-on practice)",
+    "kind": "free",
+    "url": "https://tryhackme.com/"
+   }
+  ],
+  "career_value": "Unlocks security analyst and threat-hunting roles focused on defense and incident response in India (₹8-18 LPA); the natural step after Security+.",
+  "roles": [
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "id": "ms-sc-900",
+  "name": "Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900)",
+  "provider": "Microsoft",
+  "domain": "Cybersecurity",
+  "cost_inr": 3699,
+  "cost_note": "Approximate; INR 3,699 in India (USD 99 in the US)",
+  "validity_years": 1,
+  "difficulty": "Beginner",
+  "prerequisites": "No prerequisites. General familiarity with Microsoft 365/Azure helps.",
+  "exam_format": "40-60 multiple-choice questions, 45 minutes, online or test center.",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/",
+  "prep_resources": [
+   {
+    "title": "Microsoft Learn SC-900 learning path",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/credentials/"
+   },
+   {
+    "title": "SC-900 full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "Microsoft security documentation",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/security/"
+   }
+  ],
+  "career_value": "Cheap first security credential for Microsoft-ecosystem shops; stepping stone to SC-200/SC-300 security engineer roles in Indian enterprises (₹6-13 LPA).",
+  "roles": [
+   "cybersecurity-analyst",
+   "devops-engineer"
+  ]
+ },
+ {
+  "id": "aws-scs",
+  "name": "AWS Certified Security - Specialty",
+  "provider": "Amazon Web Services",
+  "domain": "Cybersecurity",
+  "cost_inr": 24900,
+  "cost_note": "Approximate; exam priced at USD 300",
+  "validity_years": 3,
+  "difficulty": "Advanced",
+  "prerequisites": "2+ years securing AWS workloads; 5+ years IT security experience recommended.",
+  "exam_format": "65 multiple-choice/multiple-response questions, 170 minutes, online or test center.",
+  "official_url": "https://aws.amazon.com/certification/certified-security-specialty/",
+  "prep_resources": [
+   {
+    "title": "AWS Skill Builder Security learning plan (free tier)",
+    "kind": "free",
+    "url": "https://skillbuilder.aws/"
+   },
+   {
+    "title": "AWS Certified Security Specialty course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "AWS security documentation",
+    "kind": "free",
+    "url": "https://docs.aws.amazon.com/security/"
+   }
+  ],
+  "career_value": "Unlocks cloud security engineer and DevSecOps roles; cloud security is one of India's highest-paid security tracks (₹15-30 LPA).",
+  "roles": [
+   "cybersecurity-analyst",
+   "devops-engineer"
+  ]
+ },
+ {
+  "id": "google-project-management",
+  "name": "Google Project Management Professional Certificate",
+  "provider": "Google (via Coursera)",
+  "domain": "Project Management",
+  "cost_inr": 24400,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~6 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "No prerequisites. No prior project management experience required.",
+  "exam_format": "6 courses plus a capstone, self-paced (~6 months); real-world project artifacts and peer-reviewed assignments.",
+  "official_url": "https://www.coursera.org/professional-certificates/google-project-management",
+  "prep_resources": [
+   {
+    "title": "Google Project Management Professional Certificate",
+    "kind": "paid",
+    "url": "https://www.coursera.org/professional-certificates/google-project-management"
+   },
+   {
+    "title": "Project management fundamentals",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "NPTEL project management courses",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   }
+  ],
+  "career_value": "Unlocks associate project manager, program coordinator and scrum-adjacent roles; helps tech leads in India move into delivery management (₹8-16 LPA).",
+  "roles": [
+   "fullstack-dev",
+   "sde",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "capm",
+  "name": "Certified Associate in Project Management (CAPM)",
+  "provider": "PMI",
+  "domain": "Project Management",
+  "cost_inr": 24900,
+  "cost_note": "Approximate; exam priced at USD 300 for PMI members, USD 400 for non-members",
+  "validity_years": 3,
+  "difficulty": "Beginner",
+  "prerequisites": "Secondary degree plus 23 hours of project management education (or CAPM bundle course).",
+  "exam_format": "150 multiple-choice questions, 3 hours, online proctored or test center.",
+  "official_url": "https://www.pmi.org/certifications/certified-associate-capm",
+  "prep_resources": [
+   {
+    "title": "PMI official CAPM page and resources",
+    "kind": "free",
+    "url": "https://www.pmi.org/certifications/certified-associate-capm"
+   },
+   {
+    "title": "CAPM exam prep videos",
+    "kind": "free",
+    "url": "https://www.youtube.com/@SimplilearnOfficial"
+   },
+   {
+    "title": "CAPM practice exams",
+    "kind": "paid",
+    "url": "https://www.udemy.com/"
+   }
+  ],
+  "career_value": "The recognized entry-level PMI credential; unlocks project coordinator and junior PM roles in India IT services (₹6-12 LPA) and is a stepping stone to PMP.",
+  "roles": [
+   "fullstack-dev",
+   "sde",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "pmp",
+  "name": "Project Management Professional (PMP)",
+  "provider": "PMI",
+  "domain": "Project Management",
+  "cost_inr": 33600,
+  "cost_note": "Approximate; exam priced at USD 405 for PMI members, USD 575 for non-members",
+  "validity_years": 3,
+  "difficulty": "Advanced",
+  "prerequisites": "4-year degree + 36 months leading projects + 35 hours PM education (or CAPM); alternate path with secondary degree.",
+  "exam_format": "180 multiple-choice/matching questions, 230 minutes, online proctored or test center.",
+  "official_url": "https://www.pmi.org/certifications/project-management-pmp",
+  "prep_resources": [
+   {
+    "title": "PMI official PMP page and resources",
+    "kind": "free",
+    "url": "https://www.pmi.org/certifications/project-management-pmp"
+   },
+   {
+    "title": "PMP exam prep videos",
+    "kind": "free",
+    "url": "https://www.youtube.com/@SimplilearnOfficial"
+   },
+   {
+    "title": "PMP practice exams",
+    "kind": "paid",
+    "url": "https://www.udemy.com/"
+   }
+  ],
+  "career_value": "The global standard PM credential; unlocks senior project/program manager roles in India (₹15-30 LPA) and is frequently listed as required in enterprise delivery hiring.",
+  "roles": [
+   "fullstack-dev",
+   "sde",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "prince2-foundation",
+  "name": "PRINCE2 Foundation",
+  "provider": "PeopleCert (AXELOS)",
+  "domain": "Project Management",
+  "cost_inr": 38700,
+  "cost_note": "Approximate; online exam ~GBP 358 via PeopleCert",
+  "validity_years": 3,
+  "difficulty": "Beginner",
+  "prerequisites": "No prerequisites. Familiarity with project environments helps.",
+  "exam_format": "60 multiple-choice questions, 60 minutes, online proctored; 55% to pass.",
+  "official_url": "https://www.prince2.com/",
+  "prep_resources": [
+   {
+    "title": "PRINCE2 official site and syllabus",
+    "kind": "paid",
+    "url": "https://www.prince2.com/"
+   },
+   {
+    "title": "PRINCE2 Foundation exam prep",
+    "kind": "free",
+    "url": "https://www.youtube.com/@SimplilearnOfficial"
+   },
+   {
+    "title": "PRINCE2 practice papers",
+    "kind": "paid",
+    "url": "https://www.udemy.com/"
+   }
+  ],
+  "career_value": "Preferred PM methodology credential in UK/Europe-facing India outsourcing and government projects; unlocks PM roles in consulting firms (₹8-18 LPA).",
+  "roles": [
+   "fullstack-dev",
+   "sde",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "csm",
+  "name": "Certified ScrumMaster (CSM)",
+  "provider": "Scrum Alliance",
+  "domain": "Project Management",
+  "cost_inr": 28000,
+  "cost_note": "Approximate; mandatory 2-day course in India ~INR 25,000-30,000 includes exam",
+  "validity_years": 2,
+  "difficulty": "Beginner",
+  "prerequisites": "Attendance at an official 2-day CSM course (exam included in the course).",
+  "exam_format": "50 multiple-choice questions, 60 minutes, online; 74% to pass.",
+  "official_url": "https://www.scrumalliance.org/get-certified/scrum-master-track/certified-scrummaster",
+  "prep_resources": [
+   {
+    "title": "Scrum Alliance CSM track",
+    "kind": "paid",
+    "url": "https://www.scrumalliance.org/get-certified/scrum-master-track/certified-scrummaster"
+   },
+   {
+    "title": "Scrum and Agile tutorials",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "Scrum Guide (official, free)",
+    "kind": "free",
+    "url": "https://scrumguides.org/"
+   }
+  ],
+  "career_value": "Unlocks scrum master and agile delivery roles across India product and services companies (₹8-18 LPA); the most recognized agile certification for tech leads.",
+  "roles": [
+   "fullstack-dev",
+   "sde",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "ccna",
+  "name": "Cisco Certified Network Associate (CCNA)",
+  "provider": "Cisco",
+  "domain": "Networking",
+  "cost_inr": 24900,
+  "cost_note": "Approximate; exam priced at USD 300",
+  "validity_years": 3,
+  "difficulty": "Intermediate",
+  "prerequisites": "No formal prerequisites; 1 year of networking experience and basic IP addressing knowledge recommended.",
+  "exam_format": "Around 100 multiple-choice/simulation questions, 120 minutes, test center or online.",
+  "official_url": "https://www.cisco.com/c/en/us/training-events/training-certifications/certifications/associate/ccna.html",
+  "prep_resources": [
+   {
+    "title": "Cisco Learning Network (free study resources)",
+    "kind": "free",
+    "url": "https://learningnetwork.cisco.com/"
+   },
+   {
+    "title": "Cisco Networking Academy courses",
+    "kind": "free",
+    "url": "https://www.netacad.com/"
+   },
+   {
+    "title": "CCNA full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   }
+  ],
+  "career_value": "The foundational networking credential; unlocks network engineer, NOC engineer and network admin roles in India (₹5-12 LPA); often required for telecom and ISP jobs.",
+  "roles": [
+   "devops-engineer",
+   "cybersecurity-analyst",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "comptia-network-plus",
+  "name": "CompTIA Network+",
+  "provider": "CompTIA",
+  "domain": "Networking",
+  "cost_inr": 33500,
+  "cost_note": "Approximate; exam priced at USD 404",
+  "validity_years": 3,
+  "difficulty": "Beginner",
+  "prerequisites": "CompTIA A+ and 9-12 months of networking experience recommended (not mandatory).",
+  "exam_format": "Maximum 90 multiple-choice/performance-based questions, 90 minutes, online or test center.",
+  "official_url": "https://www.comptia.org/certifications/network",
+  "prep_resources": [
+   {
+    "title": "CompTIA Network+ exam objectives and resources",
+    "kind": "free",
+    "url": "https://www.comptia.org/certifications/network"
+   },
+   {
+    "title": "Network+ full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "NPTEL computer networks course",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   }
+  ],
+  "career_value": "Vendor-neutral networking baseline; unlocks network support, NOC and infrastructure roles in India (₹4-10 LPA); good pairing with Security+.",
+  "roles": [
+   "devops-engineer",
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "id": "jncia-junos",
+  "name": "Juniper JNCIA-Junos",
+  "provider": "Juniper Networks",
+  "domain": "Networking",
+  "cost_inr": 16600,
+  "cost_note": "Approximate; exam priced at USD 200",
+  "validity_years": 3,
+  "difficulty": "Beginner",
+  "prerequisites": "No prerequisites. Basic networking concepts familiarity helps.",
+  "exam_format": "65 multiple-choice questions, 90 minutes, online proctored or test center.",
+  "official_url": "https://www.juniper.net/us/en/training/certification/certification-tracks/jncia-junos.html",
+  "prep_resources": [
+   {
+    "title": "Juniper Open Learning (free courses)",
+    "kind": "free",
+    "url": "https://learningportal.juniper.net/"
+   },
+   {
+    "title": "JNCIA-Junos exam prep",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "Juniper documentation",
+    "kind": "free",
+    "url": "https://www.juniper.net/documentation/"
+   }
+  ],
+  "career_value": "Entry into Juniper-based enterprise and service-provider networks; valued by telecom and large-network employers in India (₹5-12 LPA).",
+  "roles": [
+   "devops-engineer"
+  ]
+ },
+ {
+  "id": "aws-ans",
+  "name": "AWS Certified Advanced Networking - Specialty",
+  "provider": "Amazon Web Services",
+  "domain": "Networking",
+  "cost_inr": 24900,
+  "cost_note": "Approximate; exam priced at USD 300",
+  "validity_years": 3,
+  "difficulty": "Advanced",
+  "prerequisites": "5+ years of networking experience with 2+ years on AWS; an Associate-level AWS cert recommended.",
+  "exam_format": "65 multiple-choice/multiple-response questions, 170 minutes, online or test center.",
+  "official_url": "https://aws.amazon.com/certification/certified-advanced-networking-specialty/",
+  "prep_resources": [
+   {
+    "title": "AWS Skill Builder networking learning plan (free tier)",
+    "kind": "free",
+    "url": "https://skillbuilder.aws/"
+   },
+   {
+    "title": "AWS Advanced Networking course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "AWS networking documentation",
+    "kind": "free",
+    "url": "https://docs.aws.amazon.com/vpc/"
+   }
+  ],
+  "career_value": "Unlocks cloud network architect and senior DevOps roles designing hybrid/VPN/Direct Connect topologies in India (₹15-30 LPA).",
+  "roles": [
+   "devops-engineer",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "cka",
+  "name": "Certified Kubernetes Administrator (CKA)",
+  "provider": "CNCF / Linux Foundation",
+  "domain": "DevOps",
+  "cost_inr": 36900,
+  "cost_note": "Approximate; exam priced at USD 445",
+  "validity_years": 2,
+  "difficulty": "Advanced",
+  "prerequisites": "Strong Kubernetes hands-on experience; no formal prerequisites.",
+  "exam_format": "2-hour hands-on performance-based exam: solve real tasks in live clusters, online proctored.",
+  "official_url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+  "prep_resources": [
+   {
+    "title": "CNCF CKA certification page and exam guide",
+    "kind": "paid",
+    "url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/"
+   },
+   {
+    "title": "Kubernetes documentation",
+    "kind": "free",
+    "url": "https://kubernetes.io/docs/home/"
+   },
+   {
+    "title": "CKA full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   }
+  ],
+  "career_value": "The most respected hands-on DevOps credential; unlocks Kubernetes/platform engineer and SRE roles in India (₹12-28 LPA).",
+  "roles": [
+   "devops-engineer"
+  ]
+ },
+ {
+  "id": "terraform-associate",
+  "name": "HashiCorp Certified: Terraform Associate",
+  "provider": "HashiCorp",
+  "domain": "DevOps",
+  "cost_inr": 5900,
+  "cost_note": "Approximate; exam priced at USD 70.50",
+  "validity_years": 2,
+  "difficulty": "Beginner",
+  "prerequisites": "Basic terminal skills and understanding of cloud/infrastructure concepts; no formal prerequisites.",
+  "exam_format": "57 multiple-choice questions, 60 minutes, online proctored.",
+  "official_url": "https://www.hashicorp.com/certification/terraform-associate",
+  "prep_resources": [
+   {
+    "title": "HashiCorp official Terraform Associate study guide",
+    "kind": "free",
+    "url": "https://developer.hashicorp.com/terraform/tutorials/certification-003/associate-study-003"
+   },
+   {
+    "title": "Terraform documentation",
+    "kind": "free",
+    "url": "https://developer.hashicorp.com/terraform/docs"
+   },
+   {
+    "title": "Terraform full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   }
+  ],
+  "career_value": "Unlocks infrastructure-as-code and platform roles; Terraform is near-mandatory for DevOps hiring in India (₹8-18 LPA); cheapest high-signal DevOps cert.",
+  "roles": [
+   "devops-engineer",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "docker-dca",
+  "name": "Docker Certified Associate (DCA)",
+  "provider": "Mirantis (Docker)",
+  "domain": "DevOps",
+  "cost_inr": 16200,
+  "cost_note": "Approximate; exam priced at USD 195",
+  "validity_years": 2,
+  "difficulty": "Intermediate",
+  "prerequisites": "6-12 months of Docker experience recommended; no formal prerequisites.",
+  "exam_format": "55 multiple-choice/DOMC questions, 80 minutes, online proctored.",
+  "official_url": "https://www.mirantis.com/training/dca-certification/",
+  "prep_resources": [
+   {
+    "title": "Mirantis DCA certification training",
+    "kind": "paid",
+    "url": "https://www.mirantis.com/training/dca-certification/"
+   },
+   {
+    "title": "Docker documentation",
+    "kind": "free",
+    "url": "https://docs.docker.com/"
+   },
+   {
+    "title": "Docker full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   }
+  ],
+  "career_value": "Validates container fundamentals and orchestration basics; supports DevOps and backend roles in containerized shops in India (₹7-16 LPA).",
+  "roles": [
+   "devops-engineer",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "az-400",
+  "name": "Microsoft Certified: DevOps Engineer Expert (AZ-400)",
+  "provider": "Microsoft",
+  "domain": "DevOps",
+  "cost_inr": 3699,
+  "cost_note": "Approximate; INR 3,699 in India (USD 165 in the US)",
+  "validity_years": 1,
+  "difficulty": "Advanced",
+  "prerequisites": "AZ-104 or AZ-204 Associate-level certification required before earning Expert.",
+  "exam_format": "40-60 multiple-choice/case-study questions, 45 minutes, online or test center.",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/devops-engineer-expert/",
+  "prep_resources": [
+   {
+    "title": "Microsoft Learn AZ-400 learning path",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/credentials/"
+   },
+   {
+    "title": "AZ-400 full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "Azure DevOps documentation",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/devops/"
+   }
+  ],
+  "career_value": "Unlocks DevOps engineer and release manager roles in Azure-heavy enterprises and GCCs in India (₹10-22 LPA); Expert-level badge stands out strongly.",
+  "roles": [
+   "devops-engineer",
+   "fullstack-dev"
+  ]
+ },
+ {
+  "id": "aws-mls",
+  "name": "AWS Certified Machine Learning - Specialty",
+  "provider": "Amazon Web Services",
+  "domain": "AI/ML",
+  "cost_inr": 24900,
+  "cost_note": "Approximate; exam priced at USD 300",
+  "validity_years": 3,
+  "difficulty": "Advanced",
+  "prerequisites": "2+ years of ML/deep learning experience on AWS; Associate-level AWS knowledge recommended.",
+  "exam_format": "65 multiple-choice/multiple-response questions, 170 minutes, online or test center.",
+  "official_url": "https://aws.amazon.com/certification/certified-machine-learning-specialty/",
+  "prep_resources": [
+   {
+    "title": "AWS Skill Builder ML learning plan (free tier)",
+    "kind": "free",
+    "url": "https://skillbuilder.aws/"
+   },
+   {
+    "title": "AWS Machine Learning Specialty course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "NPTEL machine learning courses",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   }
+  ],
+  "career_value": "Unlocks ML engineer and MLOps roles building on SageMaker; cloud-ML hybrid skills command ₹15-35 LPA in India product companies.",
+  "roles": [
+   "ml-engineer",
+   "data-scientist"
+  ]
+ },
+ {
+  "id": "gcp-pmle",
+  "name": "Google Professional Machine Learning Engineer",
+  "provider": "Google Cloud",
+  "domain": "AI/ML",
+  "cost_inr": 16600,
+  "cost_note": "Approximate; exam priced at USD 200",
+  "validity_years": 2,
+  "difficulty": "Advanced",
+  "prerequisites": "3+ years of industry experience including 1+ year designing ML solutions on Google Cloud recommended.",
+  "exam_format": "50-60 multiple-choice/multiple-select questions, 2 hours, online proctored or test center.",
+  "official_url": "https://cloud.google.com/learn/certification/machine-learning-engineer",
+  "prep_resources": [
+   {
+    "title": "Google Cloud certification learning paths",
+    "kind": "free",
+    "url": "https://cloud.google.com/learn/certification"
+   },
+   {
+    "title": "Google Cloud ML documentation",
+    "kind": "free",
+    "url": "https://cloud.google.com/docs"
+   },
+   {
+    "title": "NPTEL deep learning courses",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   }
+  ],
+  "career_value": "Unlocks senior ML engineer roles; Vertex AI and production-ML focus appeals to AI startups and labs in India (₹18-40 LPA).",
+  "roles": [
+   "ml-engineer",
+   "data-scientist"
+  ]
+ },
+ {
+  "id": "tensorflow-developer",
+  "name": "TensorFlow Developer Certificate",
+  "provider": "Google (TensorFlow)",
+  "domain": "AI/ML",
+  "cost_inr": 8300,
+  "cost_note": "Approximate; exam priced at USD 100",
+  "validity_years": 3,
+  "difficulty": "Intermediate",
+  "prerequisites": "Working knowledge of Python and basic ML concepts; no formal prerequisites.",
+  "exam_format": "5-hour practical coding exam in PyCharm via TrueAbility: build and train models on real datasets.",
+  "official_url": "https://www.tensorflow.org/certificate",
+  "prep_resources": [
+   {
+    "title": "TensorFlow certificate program resources",
+    "kind": "free",
+    "url": "https://www.tensorflow.org/certificate"
+   },
+   {
+    "title": "TensorFlow full course",
+    "kind": "free",
+    "url": "https://www.youtube.com/@freecodecamp"
+   },
+   {
+    "title": "NPTEL deep learning courses",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   }
+  ],
+  "career_value": "Hands-on proof of deep-learning building skills; helps freshers break into ML engineer and AI developer roles in India (₹8-18 LPA).",
+  "roles": [
+   "ml-engineer",
+   "data-scientist"
+  ]
+ },
+ {
+  "id": "ai-900",
+  "name": "Microsoft Certified: Azure AI Fundamentals",
+  "provider": "Microsoft",
+  "domain": "AI/ML",
+  "cost_inr": 8200,
+  "cost_note": "Approximate; exam priced at USD 99",
+  "validity_years": 1,
+  "difficulty": "Beginner",
+  "prerequisites": "No prerequisites. Basic familiarity with Azure and ML concepts helps.",
+  "exam_format": "45–60 questions, 45 minutes, online or test center.",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/",
+  "prep_resources": [
+   {
+    "title": "Azure AI services product overview",
+    "kind": "free",
+    "url": "https://azure.microsoft.com/en-us/products/ai-services"
+   },
+   {
+    "title": "Azure AI services documentation",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/ai-services/"
+   },
+   {
+    "title": "Microsoft Learn training catalog",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/training/"
+   }
+  ],
+  "career_value": "Entry ticket into AI roles on Azure; pairs with the AI-102 associate cert for a full junior AI-engineer story.",
+  "roles": [
+   "ai-engineer",
+   "ml-engineer",
+   "data-scientist"
+  ]
+ },
+ {
+  "id": "ai-102",
+  "name": "Microsoft Certified: Azure AI Engineer Associate",
+  "provider": "Microsoft",
+  "domain": "AI/ML",
+  "cost_inr": 13700,
+  "cost_note": "Approximate; exam priced at USD 165",
+  "validity_years": 1,
+  "difficulty": "Intermediate",
+  "prerequisites": "Working knowledge of Azure AI services; programming in Python or C# recommended.",
+  "exam_format": "40–60 questions, 120 minutes, online or test center.",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/",
+  "prep_resources": [
+   {
+    "title": "Azure AI services documentation",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/ai-services/"
+   },
+   {
+    "title": "Azure OpenAI Service documentation",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/ai-services/openai/"
+   },
+   {
+    "title": "Microsoft Learn training catalog",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/training/"
+   }
+  ],
+  "career_value": "The associate-level Azure AI cert employers ask for in AI-engineer job posts; proves you can ship AI solutions, not just describe them.",
+  "roles": [
+   "ai-engineer",
+   "ml-engineer"
+  ]
+ },
+ {
+  "id": "aws-aif",
+  "name": "AWS Certified AI Practitioner",
+  "provider": "Amazon Web Services",
+  "domain": "AI/ML",
+  "cost_inr": 8300,
+  "cost_note": "Approximate; exam priced at USD 100",
+  "validity_years": 3,
+  "difficulty": "Beginner",
+  "prerequisites": "No prerequisites. General familiarity with AI/ML concepts and AWS services helps.",
+  "exam_format": "65 questions, 90 minutes, online or test center.",
+  "official_url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+  "prep_resources": [
+   {
+    "title": "AWS Skill Builder learning plans",
+    "kind": "free",
+    "url": "https://skillbuilder.aws/"
+   },
+   {
+    "title": "AWS AI/ML services overview",
+    "kind": "free",
+    "url": "https://aws.amazon.com/machine-learning/"
+   },
+   {
+    "title": "Amazon Bedrock user guide",
+    "kind": "free",
+    "url": "https://docs.aws.amazon.com/bedrock/"
+   }
+  ],
+  "career_value": "AWS's 2024 foundational AI cert — the fastest way to signal AI fluency on the cloud most Indian IT-services firms run on.",
+  "roles": [
+   "ai-engineer",
+   "ml-engineer"
+  ]
+ },
+ {
+  "id": "gcp-genai-leader",
+  "name": "Google Cloud Certified: Generative AI Leader",
+  "provider": "Google Cloud",
+  "domain": "AI/ML",
+  "cost_inr": 8200,
+  "cost_note": "Approximate; exam priced at USD 99",
+  "validity_years": 3,
+  "difficulty": "Beginner",
+  "prerequisites": "No technical prerequisites. Business familiarity with generative AI concepts helps.",
+  "exam_format": "50–60 questions, 90 minutes, online.",
+  "official_url": "https://cloud.google.com/learn/certification/generative-ai-leader",
+  "prep_resources": [
+   {
+    "title": "Google Cloud Skills Boost",
+    "kind": "free",
+    "url": "https://www.cloudskillsboost.google/"
+   },
+   {
+    "title": "Google Cloud generative AI documentation",
+    "kind": "free",
+    "url": "https://cloud.google.com/ai/generative-ai"
+   },
+   {
+    "title": "Google Cloud AI overview",
+    "kind": "free",
+    "url": "https://cloud.google.com/ai/"
+   }
+  ],
+  "career_value": "Google's non-technical GenAI cert — built for product, sales and ops roles that need credible GenAI literacy, not code.",
+  "roles": [
+   "genai-engineer",
+   "ai-engineer"
+  ]
+ },
+ {
+  "id": "databricks-ml-assoc",
+  "name": "Databricks Certified Machine Learning Associate",
+  "provider": "Databricks",
+  "domain": "AI/ML",
+  "cost_inr": 16600,
+  "cost_note": "Approximate; exam priced at USD 200",
+  "validity_years": 2,
+  "difficulty": "Intermediate",
+  "prerequisites": "Familiarity with Databricks, MLflow and basic ML workflows recommended.",
+  "exam_format": "45 questions, 90 minutes, online proctored.",
+  "official_url": "https://www.databricks.com/learn/certification/machine-learning-associate",
+  "prep_resources": [
+   {
+    "title": "Databricks Academy",
+    "kind": "free",
+    "url": "https://www.databricks.com/learn"
+   },
+   {
+    "title": "Databricks ML documentation",
+    "kind": "free",
+    "url": "https://docs.databricks.com/en/machine-learning/"
+   },
+   {
+    "title": "MLflow documentation",
+    "kind": "free",
+    "url": "https://mlflow.org/docs/latest/index.html"
+   }
+  ],
+  "career_value": "Databricks runs the lakehouse behind many enterprise ML platforms; this associate cert is the standard proof you can build on it.",
+  "roles": [
+   "ml-engineer",
+   "mlops-engineer"
+  ]
+ },
+ {
+  "id": "databricks-genai-assoc",
+  "name": "Databricks Certified Generative AI Engineer Associate",
+  "provider": "Databricks",
+  "domain": "AI/ML",
+  "cost_inr": 16600,
+  "cost_note": "Approximate; exam priced at USD 200",
+  "validity_years": 2,
+  "difficulty": "Intermediate",
+  "prerequisites": "Familiarity with LLMs, RAG and Databricks workflows recommended.",
+  "exam_format": "45 questions, 90 minutes, online proctored.",
+  "official_url": "https://www.databricks.com/learn/certification/genai-engineer-associate",
+  "prep_resources": [
+   {
+    "title": "Databricks Academy",
+    "kind": "free",
+    "url": "https://www.databricks.com/learn"
+   },
+   {
+    "title": "Databricks documentation",
+    "kind": "free",
+    "url": "https://docs.databricks.com/"
+   },
+   {
+    "title": "MLflow documentation",
+    "kind": "free",
+    "url": "https://mlflow.org/docs/latest/index.html"
+   }
+  ],
+  "career_value": "GenAI-engineer hiring now asks for RAG and agent deployment proof; this is the vendor cert that matches that job description.",
+  "roles": [
+   "genai-engineer",
+   "ai-engineer"
+  ]
+ },
+ {
+  "id": "google-ai-essentials",
+  "name": "Google AI Essentials",
+  "provider": "Google (via Coursera)",
+  "domain": "AI/ML",
+  "cost_inr": 4100,
+  "cost_note": "Approximate; Coursera course ~USD 49 (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "None. No programming experience needed.",
+  "exam_format": "No proctored exam — certificate on course completion (graded assignments/projects).",
+  "official_url": "https://www.coursera.org/learn/google-ai-essentials",
+  "prep_resources": [
+   {
+    "title": "Google AI resources",
+    "kind": "free",
+    "url": "https://ai.google/"
+   },
+   {
+    "title": "Gemini API prompting guide",
+    "kind": "free",
+    "url": "https://ai.google.dev/gemini-api/docs/prompting-intro"
+   },
+   {
+    "title": "Kaggle Learn micro-courses",
+    "kind": "free",
+    "url": "https://www.kaggle.com/learn"
+   }
+  ],
+  "career_value": "Google's flagship AI-literacy course — one of the fastest-enrolled AI courses ever; the credible 'I can actually use AI at work' line on a fresher resume.",
+  "roles": [
+   "ai-engineer",
+   "genai-engineer",
+   "sde"
+  ]
+ },
+ {
+  "id": "ibm-ai-engineering",
+  "name": "IBM AI Engineering Professional Certificate",
+  "provider": "IBM (via Coursera)",
+  "domain": "AI/ML",
+  "cost_inr": 24400,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~6 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Python and basic ML knowledge recommended; the program starts with ML fundamentals.",
+  "exam_format": "No proctored exam — certificate on course completion (graded assignments/projects).",
+  "official_url": "https://www.coursera.org/professional-certificates/ai-engineer",
+  "prep_resources": [
+   {
+    "title": "IBM SkillsBuild",
+    "kind": "free",
+    "url": "https://skillsbuild.org/"
+   },
+   {
+    "title": "TensorFlow documentation",
+    "kind": "free",
+    "url": "https://www.tensorflow.org/learn"
+   },
+   {
+    "title": "Keras documentation",
+    "kind": "free",
+    "url": "https://keras.io/"
+   }
+  ],
+  "career_value": "IBM's end-to-end AI engineering path (ML, deep learning, deployment) with a portfolio of graded projects — strong for AI-engineer roles.",
+  "roles": [
+   "ai-engineer",
+   "ml-engineer"
+  ]
+ },
+ {
+  "id": "dlai-ml-spec",
+  "name": "Machine Learning Specialization (DeepLearning.AI + Stanford)",
+  "provider": "DeepLearning.AI (via Coursera)",
+  "domain": "AI/ML",
+  "cost_inr": 12200,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~3 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "Basic Python and high-school maths; no ML background needed.",
+  "exam_format": "No proctored exam — certificate on course completion (graded assignments/projects).",
+  "official_url": "https://www.coursera.org/specializations/machine-learning-introduction",
+  "prep_resources": [
+   {
+    "title": "An Introduction to Statistical Learning (free book)",
+    "kind": "free",
+    "url": "https://www.statlearning.com/"
+   },
+   {
+    "title": "scikit-learn documentation",
+    "kind": "free",
+    "url": "https://scikit-learn.org/stable/"
+   },
+   {
+    "title": "Kaggle Learn micro-courses",
+    "kind": "free",
+    "url": "https://www.kaggle.com/learn"
+   }
+  ],
+  "career_value": "Andrew Ng's rebuilt ML Specialization — the most-enrolled ML course in the world, and still the default first ML credential recruiters recognise.",
+  "roles": [
+   "ml-engineer",
+   "data-scientist"
+  ]
+ },
+ {
+  "id": "dlai-dl-spec",
+  "name": "Deep Learning Specialization (DeepLearning.AI)",
+  "provider": "DeepLearning.AI (via Coursera)",
+  "domain": "AI/ML",
+  "cost_inr": 16300,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~4 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "ML Specialization or equivalent; Python and linear algebra.",
+  "exam_format": "No proctored exam — certificate on course completion (graded assignments/projects).",
+  "official_url": "https://www.coursera.org/specializations/deep-learning",
+  "prep_resources": [
+   {
+    "title": "DeepLearning.AI",
+    "kind": "free",
+    "url": "https://www.deeplearning.ai/"
+   },
+   {
+    "title": "TensorFlow documentation",
+    "kind": "free",
+    "url": "https://www.tensorflow.org/learn"
+   },
+   {
+    "title": "PyTorch tutorials",
+    "kind": "free",
+    "url": "https://pytorch.org/tutorials/"
+   }
+  ],
+  "career_value": "The canonical deep-learning credential: neural nets, CNNs, sequences and transformers, with labs that become portfolio projects.",
+  "roles": [
+   "ml-engineer",
+   "ai-engineer"
+  ]
+ },
+ {
+  "id": "dlai-genai-llms",
+  "name": "Generative AI with Large Language Models",
+  "provider": "DeepLearning.AI (via Coursera)",
+  "domain": "AI/ML",
+  "cost_inr": 8100,
+  "cost_note": "Approximate; Coursera course ~USD 49/month for ~2 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Basic Python and familiarity with ML concepts.",
+  "exam_format": "No proctored exam — certificate on course completion (graded assignments/projects).",
+  "official_url": "https://www.coursera.org/learn/generative-ai-with-llms",
+  "prep_resources": [
+   {
+    "title": "DeepLearning.AI",
+    "kind": "free",
+    "url": "https://www.deeplearning.ai/"
+   },
+   {
+    "title": "Hugging Face documentation",
+    "kind": "free",
+    "url": "https://huggingface.co/docs"
+   },
+   {
+    "title": "LangChain documentation",
+    "kind": "free",
+    "url": "https://python.langchain.com/docs/introduction/"
+   }
+  ],
+  "career_value": "The LLM lifecycle end-to-end — fine-tuning, RLHF and deployment — taught by the team that defined the modern GenAI curriculum.",
+  "roles": [
+   "genai-engineer",
+   "ai-engineer"
+  ]
+ },
+ {
+  "id": "ibm-ai-developer",
+  "name": "IBM AI Developer Professional Certificate (formerly IBM Applied AI)",
+  "provider": "IBM (via Coursera)",
+  "domain": "AI/ML",
+  "cost_inr": 24400,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~6 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "No prior AI experience needed; basic Python helps.",
+  "exam_format": "No proctored exam — certificate on course completion (graded assignments/projects).",
+  "official_url": "https://www.coursera.org/professional-certificates/applied-artifical-intelligence-ibm-watson-ai",
+  "prep_resources": [
+   {
+    "title": "IBM Watson documentation",
+    "kind": "free",
+    "url": "https://www.ibm.com/docs/en/watsonx"
+   },
+   {
+    "title": "IBM SkillsBuild",
+    "kind": "free",
+    "url": "https://skillsbuild.org/"
+   },
+   {
+    "title": "Python documentation",
+    "kind": "free",
+    "url": "https://docs.python.org/3/"
+   }
+  ],
+  "career_value": "Build chatbots, GenAI apps and Flask web apps with a portfolio — the renamed Applied AI program, now IBM's AI Developer path.",
+  "roles": [
+   "ai-engineer",
+   "ml-engineer"
+  ]
+ },
+ {
+  "id": "kaggle-ml",
+  "name": "Kaggle: Intro to Machine Learning",
+  "provider": "Kaggle",
+  "domain": "AI/ML",
+  "cost_inr": 0,
+  "cost_note": "Free — no exam fee; certificate of completion included",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "Python basics and pandas familiarity recommended.",
+  "exam_format": "No proctored exam — certificate on micro-course completion (hands-on exercises).",
+  "official_url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+  "prep_resources": [
+   {
+    "title": "Kaggle Learn",
+    "kind": "free",
+    "url": "https://www.kaggle.com/learn"
+   },
+   {
+    "title": "Kaggle competitions",
+    "kind": "free",
+    "url": "https://www.kaggle.com/competitions"
+   },
+   {
+    "title": "scikit-learn documentation",
+    "kind": "free",
+    "url": "https://scikit-learn.org/stable/"
+   }
+  ],
+  "career_value": "Free, hands-on and finished in an afternoon — the most-started ML course on Kaggle and a genuine first ML line on a student resume.",
+  "roles": [
+   "ml-engineer",
+   "data-scientist"
+  ]
+ },
+ {
+  "id": "nptel-intro-ml",
+  "name": "NPTEL: Introduction to Machine Learning",
+  "provider": "NPTEL",
+  "domain": "AI/ML",
+  "cost_inr": 1000,
+  "cost_note": "Approximate; proctored exam fee ₹1,000, course content free",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Probability, linear algebra and Python basics recommended.",
+  "exam_format": "Proctored exam at a centre, 3 hours; weekly assignments count toward the final score.",
+  "official_url": "https://nptel.ac.in/courses",
+  "prep_resources": [
+   {
+    "title": "NPTEL course portal",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM NPTEL exam registration",
+    "kind": "free",
+    "url": "https://onlinecourses.nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM platform",
+    "kind": "free",
+    "url": "https://swayam.gov.in/"
+   }
+  ],
+  "career_value": "IIT-taught ML with a proctored exam — the certificate Indian recruiters and professors actually recognise from NPTEL.",
+  "roles": [
+   "ml-engineer",
+   "data-scientist"
+  ]
+ },
+ {
+  "id": "nptel-deep-learning",
+  "name": "NPTEL: Deep Learning",
+  "provider": "NPTEL",
+  "domain": "AI/ML",
+  "cost_inr": 1000,
+  "cost_note": "Approximate; proctored exam fee ₹1,000, course content free",
+  "validity_years": null,
+  "difficulty": "Advanced",
+  "prerequisites": "ML fundamentals, Python and calculus recommended.",
+  "exam_format": "Proctored exam at a centre, 3 hours; weekly assignments count toward the final score.",
+  "official_url": "https://nptel.ac.in/courses",
+  "prep_resources": [
+   {
+    "title": "NPTEL course portal",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM NPTEL exam registration",
+    "kind": "free",
+    "url": "https://onlinecourses.nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM platform",
+    "kind": "free",
+    "url": "https://swayam.gov.in/"
+   }
+  ],
+  "career_value": "IIT Madras's deep-learning course with a proctored certificate — the serious follow-up after an intro ML course.",
+  "roles": [
+   "ml-engineer",
+   "ai-engineer"
+  ]
+ },
+ {
+  "id": "udemy-ml-az",
+  "name": "Machine Learning A-Z (Udemy)",
+  "provider": "Udemy",
+  "domain": "AI/ML",
+  "cost_inr": 549,
+  "cost_note": "Approximate; Udemy sale price in India (list price is higher)",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Basic Python and high-school maths.",
+  "exam_format": "No proctored exam — certificate of completion on finishing the course.",
+  "official_url": "https://www.udemy.com/course/machinelearning/",
+  "prep_resources": [
+   {
+    "title": "Python documentation",
+    "kind": "free",
+    "url": "https://docs.python.org/3/"
+   },
+   {
+    "title": "scikit-learn user guide",
+    "kind": "free",
+    "url": "https://scikit-learn.org/stable/user_guide.html"
+   },
+   {
+    "title": "Kaggle Learn",
+    "kind": "free",
+    "url": "https://www.kaggle.com/learn"
+   }
+  ],
+  "career_value": "One of Udemy's best-selling ML courses of all time — Python and R side by side, with real datasets in every section.",
+  "roles": [
+   "ml-engineer",
+   "data-scientist"
+  ]
+ },
+ {
+  "id": "oci-ai-foundations",
+  "name": "Oracle Cloud Infrastructure AI Foundations Associate",
+  "provider": "Oracle",
+  "domain": "AI/ML",
+  "cost_inr": 7900,
+  "cost_note": "Approximate; exam priced at USD 95",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "Basic cloud and AI concepts recommended.",
+  "exam_format": "40 questions, 90 minutes, online.",
+  "official_url": "https://education.oracle.com/oracle-cloud-infrastructure-ai-foundations",
+  "prep_resources": [
+   {
+    "title": "Oracle Cloud documentation",
+    "kind": "free",
+    "url": "https://docs.oracle.com/en-us/iaas/Content/home.htm"
+   },
+   {
+    "title": "Oracle University",
+    "kind": "free",
+    "url": "https://education.oracle.com/"
+   },
+   {
+    "title": "Oracle AI solutions",
+    "kind": "free",
+    "url": "https://docs.oracle.com/en/solutions/"
+   }
+  ],
+  "career_value": "Oracle's AI foundations cert — cheap, quick, and a useful second AI line beside an AWS or Azure cert.",
+  "roles": [
+   "ai-engineer",
+   "ml-engineer"
+  ]
+ },
+ {
+  "id": "aws-cloudops",
+  "name": "AWS Certified CloudOps Engineer – Associate (formerly SysOps Administrator – Associate)",
+  "provider": "Amazon Web Services",
+  "domain": "Cloud",
+  "cost_inr": 12500,
+  "cost_note": "Approximate; exam priced at USD 150",
+  "validity_years": 3,
+  "difficulty": "Intermediate",
+  "prerequisites": "1+ year hands-on AWS operations experience recommended.",
+  "exam_format": "65 questions, 130 minutes, online or test center.",
+  "official_url": "https://aws.amazon.com/certification/certified-sysops-admin-associate/",
+  "prep_resources": [
+   {
+    "title": "AWS Skill Builder learning plans",
+    "kind": "free",
+    "url": "https://skillbuilder.aws/"
+   },
+   {
+    "title": "AWS documentation",
+    "kind": "free",
+    "url": "https://docs.aws.amazon.com/"
+   },
+   {
+    "title": "AWS Well-Architected Framework",
+    "kind": "free",
+    "url": "https://aws.amazon.com/architecture/well-architected/"
+   }
+  ],
+  "career_value": "The renamed SysOps cert (SOA-C03) — monitoring, deployment and cost control on AWS, the daily work of cloud support and SRE teams.",
+  "roles": [
+   "devops-engineer",
+   "cloud-engineer",
+   "sre-engineer"
+  ]
+ },
+ {
+  "id": "aws-devops-pro",
+  "name": "AWS Certified DevOps Engineer – Professional",
+  "provider": "Amazon Web Services",
+  "domain": "Cloud",
+  "cost_inr": 24900,
+  "cost_note": "Approximate; exam priced at USD 300",
+  "validity_years": 3,
+  "difficulty": "Advanced",
+  "prerequisites": "2+ years provisioning and managing AWS environments recommended.",
+  "exam_format": "75 questions, 180 minutes, online or test center.",
+  "official_url": "https://aws.amazon.com/certification/certified-devops-engineer-professional/",
+  "prep_resources": [
+   {
+    "title": "AWS Skill Builder learning plans",
+    "kind": "free",
+    "url": "https://skillbuilder.aws/"
+   },
+   {
+    "title": "AWS documentation",
+    "kind": "free",
+    "url": "https://docs.aws.amazon.com/"
+   },
+   {
+    "title": "AWS DevOps blog",
+    "kind": "free",
+    "url": "https://aws.amazon.com/blogs/devops/"
+   }
+  ],
+  "career_value": "AWS's professional DevOps cert — CI/CD, automation and resilience at scale; the top of the AWS DevOps ladder.",
+  "roles": [
+   "devops-engineer",
+   "sre-engineer"
+  ]
+ },
+ {
+  "id": "az-305",
+  "name": "Microsoft Certified: Azure Solutions Architect Expert",
+  "provider": "Microsoft",
+  "domain": "Cloud",
+  "cost_inr": 13700,
+  "cost_note": "Approximate; exam priced at USD 165",
+  "validity_years": 1,
+  "difficulty": "Advanced",
+  "prerequisites": "Azure Administrator Associate (AZ-104) required to earn the Expert credential; advanced Azure experience recommended.",
+  "exam_format": "40–60 questions, 100 minutes, online or test center.",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/",
+  "prep_resources": [
+   {
+    "title": "Microsoft Learn training catalog",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/training/"
+   },
+   {
+    "title": "Azure Architecture Center",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+   },
+   {
+    "title": "Azure Well-Architected Framework",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/well-architected/"
+   }
+  ],
+  "career_value": "The expert-level Azure architecture cert — the credential behind solutions-architect and senior cloud-engineer roles.",
+  "roles": [
+   "cloud-engineer",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "gcp-pca",
+  "name": "Google Cloud Professional Cloud Architect",
+  "provider": "Google Cloud",
+  "domain": "Cloud",
+  "cost_inr": 16600,
+  "cost_note": "Approximate; exam priced at USD 200",
+  "validity_years": 2,
+  "difficulty": "Advanced",
+  "prerequisites": "3+ years industry experience including 1+ year designing on Google Cloud recommended.",
+  "exam_format": "50–60 questions, 120 minutes, online or test center.",
+  "official_url": "https://cloud.google.com/learn/certification/cloud-architect",
+  "prep_resources": [
+   {
+    "title": "Google Cloud Skills Boost",
+    "kind": "free",
+    "url": "https://www.cloudskillsboost.google/"
+   },
+   {
+    "title": "Google Cloud documentation",
+    "kind": "free",
+    "url": "https://cloud.google.com/docs"
+   },
+   {
+    "title": "Google Cloud Architecture Framework",
+    "kind": "free",
+    "url": "https://cloud.google.com/architecture/framework"
+   }
+  ],
+  "career_value": "Google's flagship architect cert — design, security and cost on GCP, and a strong salary signal for cloud roles.",
+  "roles": [
+   "cloud-engineer",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "gcp-devops",
+  "name": "Google Cloud Professional Cloud DevOps Engineer",
+  "provider": "Google Cloud",
+  "domain": "Cloud",
+  "cost_inr": 16600,
+  "cost_note": "Approximate; exam priced at USD 200",
+  "validity_years": 2,
+  "difficulty": "Intermediate",
+  "prerequisites": "3+ years industry experience including 1+ year managing Google Cloud environments recommended.",
+  "exam_format": "50–60 questions, 120 minutes, online or test center.",
+  "official_url": "https://cloud.google.com/learn/certification/cloud-devops-engineer",
+  "prep_resources": [
+   {
+    "title": "Google Cloud Skills Boost",
+    "kind": "free",
+    "url": "https://www.cloudskillsboost.google/"
+   },
+   {
+    "title": "Google Cloud documentation",
+    "kind": "free",
+    "url": "https://cloud.google.com/docs"
+   },
+   {
+    "title": "Google SRE books (free)",
+    "kind": "free",
+    "url": "https://sre.google/books/"
+   }
+  ],
+  "career_value": "SRE-flavoured DevOps on GCP — pipelines, observability and reliability engineering, straight from Google's own playbook.",
+  "roles": [
+   "devops-engineer",
+   "sre-engineer"
+  ]
+ },
+ {
+  "id": "nptel-cloud",
+  "name": "NPTEL: Cloud Computing",
+  "provider": "NPTEL",
+  "domain": "Cloud",
+  "cost_inr": 1000,
+  "cost_note": "Approximate; proctored exam fee ₹1,000, course content free",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Operating systems and computer networks basics recommended.",
+  "exam_format": "Proctored exam at a centre, 3 hours; weekly assignments count toward the final score.",
+  "official_url": "https://nptel.ac.in/courses",
+  "prep_resources": [
+   {
+    "title": "NPTEL course portal",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM NPTEL exam registration",
+    "kind": "free",
+    "url": "https://onlinecourses.nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM platform",
+    "kind": "free",
+    "url": "https://swayam.gov.in/"
+   }
+  ],
+  "career_value": "IIT Kharagpur's cloud course with a proctored certificate — the theory (virtualization, scheduling, security) behind the vendor certs.",
+  "roles": [
+   "cloud-engineer",
+   "devops-engineer"
+  ]
+ },
+ {
+  "id": "salesforce-admin",
+  "name": "Salesforce Certified Administrator",
+  "provider": "Salesforce",
+  "domain": "Cloud",
+  "cost_inr": 16600,
+  "cost_note": "Approximate; exam priced at USD 200",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "6+ months experience as a Salesforce administrator recommended; no coding needed.",
+  "exam_format": "60 questions, 105 minutes, online proctored or test center.",
+  "official_url": "https://trailhead.salesforce.com/en/credentials/administrator",
+  "prep_resources": [
+   {
+    "title": "Trailhead learning platform",
+    "kind": "free",
+    "url": "https://trailhead.salesforce.com/"
+   },
+   {
+    "title": "Salesforce Help",
+    "kind": "free",
+    "url": "https://help.salesforce.com/"
+   },
+   {
+    "title": "Trailblazer Community",
+    "kind": "free",
+    "url": "https://trailhead.salesforce.com/trailblazer-community"
+   }
+  ],
+  "career_value": "The most-held Salesforce credential in the world — the entry point to the huge Salesforce admin/consultant job market.",
+  "roles": [
+   "sde",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "az-204",
+  "name": "Microsoft Certified: Azure Developer Associate",
+  "provider": "Microsoft",
+  "domain": "Cloud",
+  "cost_inr": 13700,
+  "cost_note": "Approximate; exam priced at USD 165",
+  "validity_years": 1,
+  "difficulty": "Intermediate",
+  "prerequisites": "1–2 years Azure development experience recommended.",
+  "exam_format": "40–60 questions, 100 minutes, online or test center.",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-developer/",
+  "prep_resources": [
+   {
+    "title": "Microsoft Learn training catalog",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/training/"
+   },
+   {
+    "title": "Azure developer documentation",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/developer/"
+   },
+   {
+    "title": "Azure Functions documentation",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-functions/"
+   }
+  ],
+  "career_value": "The working Azure developer cert — APIs, Functions, storage and identity, exactly what backend roles on Azure ask for.",
+  "roles": [
+   "backend-dev",
+   "cloud-engineer"
+  ]
+ },
+ {
+  "id": "udemy-aws-saa",
+  "name": "Ultimate AWS Certified Solutions Architect Associate (Udemy)",
+  "provider": "Udemy",
+  "domain": "Cloud",
+  "cost_inr": 549,
+  "cost_note": "Approximate; Udemy sale price in India (list price is higher)",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Basic AWS familiarity recommended.",
+  "exam_format": "No proctored exam — certificate of completion on finishing the course.",
+  "official_url": "https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03/",
+  "prep_resources": [
+   {
+    "title": "AWS documentation",
+    "kind": "free",
+    "url": "https://docs.aws.amazon.com/"
+   },
+   {
+    "title": "AWS Skill Builder learning plans",
+    "kind": "free",
+    "url": "https://skillbuilder.aws/"
+   },
+   {
+    "title": "AWS Well-Architected Framework",
+    "kind": "free",
+    "url": "https://aws.amazon.com/architecture/well-architected/"
+   }
+  ],
+  "career_value": "Stephane Maarek's SAA course — the single most-enrolled AWS certification course on Udemy, and the standard SAA prep.",
+  "roles": [
+   "cloud-engineer",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "google-adv-data-analytics",
+  "name": "Google Advanced Data Analytics Professional Certificate",
+  "provider": "Google (via Coursera)",
+  "domain": "Data",
+  "cost_inr": 24400,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~6 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Google Data Analytics Certificate or equivalent experience recommended.",
+  "exam_format": "No proctored exam — certificate on course completion (graded assignments/projects).",
+  "official_url": "https://www.coursera.org/professional-certificates/google-advanced-data-analytics",
+  "prep_resources": [
+   {
+    "title": "Kaggle Learn",
+    "kind": "free",
+    "url": "https://www.kaggle.com/learn"
+   },
+   {
+    "title": "BigQuery documentation",
+    "kind": "free",
+    "url": "https://cloud.google.com/bigquery/docs"
+   },
+   {
+    "title": "Python documentation",
+    "kind": "free",
+    "url": "https://docs.python.org/3/"
+   }
+  ],
+  "career_value": "The sequel to Google's famous data-analytics cert — regression, ML and dashboards, aimed at analyst-to-data-scientist moves.",
+  "roles": [
+   "data-analyst",
+   "data-scientist"
+  ]
+ },
+ {
+  "id": "ibm-data-analyst",
+  "name": "IBM Data Analyst Professional Certificate",
+  "provider": "IBM (via Coursera)",
+  "domain": "Data",
+  "cost_inr": 16300,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~4 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "No prerequisites; basic maths helps.",
+  "exam_format": "No proctored exam — certificate on course completion (graded assignments/projects).",
+  "official_url": "https://www.coursera.org/professional-certificates/ibm-data-analyst",
+  "prep_resources": [
+   {
+    "title": "IBM SkillsBuild",
+    "kind": "free",
+    "url": "https://skillsbuild.org/"
+   },
+   {
+    "title": "pandas documentation",
+    "kind": "free",
+    "url": "https://pandas.pydata.org/docs/"
+   },
+   {
+    "title": "W3Schools SQL tutorial",
+    "kind": "free",
+    "url": "https://www.w3schools.com/sql/"
+   }
+  ],
+  "career_value": "IBM's analyst path — Excel, SQL, Python and dashboards with a capstone project, built for career switchers.",
+  "roles": [
+   "data-analyst"
+  ]
+ },
+ {
+  "id": "ms-dp-100",
+  "name": "Microsoft Certified: Azure Data Scientist Associate",
+  "provider": "Microsoft",
+  "domain": "Data",
+  "cost_inr": 13700,
+  "cost_note": "Approximate; exam priced at USD 165",
+  "validity_years": 1,
+  "difficulty": "Intermediate",
+  "prerequisites": "Applied ML and Azure Machine Learning workspace experience recommended.",
+  "exam_format": "40–60 questions, 100 minutes, online or test center.",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-data-scientist/",
+  "prep_resources": [
+   {
+    "title": "Microsoft Learn training catalog",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/training/"
+   },
+   {
+    "title": "Azure Machine Learning documentation",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/machine-learning/"
+   },
+   {
+    "title": "scikit-learn documentation",
+    "kind": "free",
+    "url": "https://scikit-learn.org/stable/"
+   }
+  ],
+  "career_value": "The Azure data-science associate cert — train and deploy models on Azure ML, the enterprise data-science workflow.",
+  "roles": [
+   "data-scientist",
+   "ml-engineer"
+  ]
+ },
+ {
+  "id": "databricks-de-assoc",
+  "name": "Databricks Certified Data Engineer Associate",
+  "provider": "Databricks",
+  "domain": "Data",
+  "cost_inr": 16600,
+  "cost_note": "Approximate; exam priced at USD 200",
+  "validity_years": 2,
+  "difficulty": "Intermediate",
+  "prerequisites": "6+ months hands-on Databricks and Spark experience recommended.",
+  "exam_format": "45 questions, 90 minutes, online proctored.",
+  "official_url": "https://www.databricks.com/learn/certification/data-engineer-associate",
+  "prep_resources": [
+   {
+    "title": "Databricks Academy",
+    "kind": "free",
+    "url": "https://www.databricks.com/learn"
+   },
+   {
+    "title": "Apache Spark documentation",
+    "kind": "free",
+    "url": "https://spark.apache.org/docs/latest/"
+   },
+   {
+    "title": "Delta Lake documentation",
+    "kind": "free",
+    "url": "https://docs.delta.io/latest/"
+   }
+  ],
+  "career_value": "The lakehouse data-engineer cert — Spark, Delta Lake and workflows on the platform most modern data teams standardise on.",
+  "roles": [
+   "data-engineer"
+  ]
+ },
+ {
+  "id": "dbt-analytics-eng",
+  "name": "dbt Analytics Engineering Certification",
+  "provider": "dbt Labs",
+  "domain": "Data",
+  "cost_inr": 16600,
+  "cost_note": "Approximate; exam priced at USD 200",
+  "validity_years": 2,
+  "difficulty": "Intermediate",
+  "prerequisites": "6+ months hands-on dbt experience recommended.",
+  "exam_format": "65 questions, 120 minutes, online proctored.",
+  "official_url": "https://www.getdbt.com/dbt-certification",
+  "prep_resources": [
+   {
+    "title": "dbt documentation",
+    "kind": "free",
+    "url": "https://docs.getdbt.com/"
+   },
+   {
+    "title": "dbt Learn courses",
+    "kind": "free",
+    "url": "https://courses.getdbt.com/"
+   },
+   {
+    "title": "dbt Community",
+    "kind": "free",
+    "url": "https://community.getdbt.com/"
+   }
+  ],
+  "career_value": "dbt is the standard for analytics engineering; this cert is how analysts prove they can own the transformation layer.",
+  "roles": [
+   "data-engineer",
+   "data-analyst"
+  ]
+ },
+ {
+  "id": "udemy-sql-bootcamp",
+  "name": "The Complete SQL Bootcamp (Udemy)",
+  "provider": "Udemy",
+  "domain": "Data",
+  "cost_inr": 549,
+  "cost_note": "Approximate; Udemy sale price in India (list price is higher)",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "None.",
+  "exam_format": "No proctored exam — certificate of completion on finishing the course.",
+  "official_url": "https://www.udemy.com/course/the-complete-sql-bootcamp/",
+  "prep_resources": [
+   {
+    "title": "PostgreSQL documentation",
+    "kind": "free",
+    "url": "https://www.postgresql.org/docs/"
+   },
+   {
+    "title": "W3Schools SQL tutorial",
+    "kind": "free",
+    "url": "https://www.w3schools.com/sql/"
+   },
+   {
+    "title": "SQLZoo interactive tutorials",
+    "kind": "free",
+    "url": "https://sqlzoo.net/"
+   }
+  ],
+  "career_value": "Udemy's best-selling SQL course — the fastest route to the SQL fluency every analyst and backend interview tests.",
+  "roles": [
+   "data-analyst",
+   "data-engineer",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "nptel-ds-engineers",
+  "name": "NPTEL: Data Science for Engineers",
+  "provider": "NPTEL",
+  "domain": "Data",
+  "cost_inr": 1000,
+  "cost_note": "Approximate; proctored exam fee ₹1,000, course content free",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Python and basic statistics recommended.",
+  "exam_format": "Proctored exam at a centre, 3 hours; weekly assignments count toward the final score.",
+  "official_url": "https://nptel.ac.in/courses",
+  "prep_resources": [
+   {
+    "title": "NPTEL course portal",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM NPTEL exam registration",
+    "kind": "free",
+    "url": "https://onlinecourses.nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM platform",
+    "kind": "free",
+    "url": "https://swayam.gov.in/"
+   }
+  ],
+  "career_value": "IIT Madras's data-science course with a proctored certificate — statistics, regression and case studies, taught properly.",
+  "roles": [
+   "data-scientist",
+   "data-analyst"
+  ]
+ },
+ {
+  "id": "ms-pl-900",
+  "name": "Microsoft Certified: Power Platform Fundamentals",
+  "provider": "Microsoft",
+  "domain": "Data",
+  "cost_inr": 8200,
+  "cost_note": "Approximate; exam priced at USD 99",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "None.",
+  "exam_format": "40–60 questions, 45 minutes, online or test center.",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/",
+  "prep_resources": [
+   {
+    "title": "Microsoft Learn training catalog",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/training/"
+   },
+   {
+    "title": "Power Platform documentation",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/power-platform/"
+   },
+   {
+    "title": "Power BI documentation",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/power-bi/"
+   }
+  ],
+  "career_value": "Microsoft's low-code fundamentals cert — Power BI, Power Apps and automation, a cheap first Microsoft credential.",
+  "roles": [
+   "data-analyst"
+  ]
+ },
+ {
+  "id": "google-it-support",
+  "name": "Google IT Support Professional Certificate",
+  "provider": "Google (via Coursera)",
+  "domain": "Programming",
+  "cost_inr": 24400,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~6 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "None.",
+  "exam_format": "No proctored exam — certificate on course completion (graded assignments/projects).",
+  "official_url": "https://www.coursera.org/professional-certificates/google-it-support",
+  "prep_resources": [
+   {
+    "title": "Google IT Support certificates (Grow with Google)",
+    "kind": "free",
+    "url": "https://grow.google/certificates/it-support/"
+   },
+   {
+    "title": "Khan Academy computing courses",
+    "kind": "free",
+    "url": "https://www.khanacademy.org/computing/computer-science"
+   },
+   {
+    "title": "freeCodeCamp",
+    "kind": "free",
+    "url": "https://www.freecodecamp.org/"
+   }
+  ],
+  "career_value": "The most-enrolled IT certificate on Coursera — the classic first credential for breaking into tech support and IT roles.",
+  "roles": [
+   "sde",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "google-ux-design",
+  "name": "Google UX Design Professional Certificate",
+  "provider": "Google (via Coursera)",
+  "domain": "Programming",
+  "cost_inr": 24400,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~6 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "None.",
+  "exam_format": "No proctored exam — certificate on course completion (graded assignments/projects).",
+  "official_url": "https://www.coursera.org/professional-certificates/google-ux-design",
+  "prep_resources": [
+   {
+    "title": "Figma resource library",
+    "kind": "free",
+    "url": "https://www.figma.com/resource-library/"
+   },
+   {
+    "title": "Material Design guidelines",
+    "kind": "free",
+    "url": "https://m3.material.io/"
+   },
+   {
+    "title": "Nielsen Norman Group articles",
+    "kind": "free",
+    "url": "https://www.nngroup.com/articles/"
+   }
+  ],
+  "career_value": "Google's UX path with a full portfolio — the most-enrolled UX certificate anywhere, and the standard entry into UX roles.",
+  "roles": [
+   "frontend-dev"
+  ]
+ },
+ {
+  "id": "cs50x",
+  "name": "CS50's Introduction to Computer Science (Harvard)",
+  "provider": "Harvard (via edX)",
+  "domain": "Programming",
+  "cost_inr": 16500,
+  "cost_note": "Approximate; verified certificate USD 199, audit free",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "None; comfortable with basic maths.",
+  "exam_format": "No proctored exam — certificate on completing all problem sets and the final project.",
+  "official_url": "https://cs50.harvard.edu/x/",
+  "prep_resources": [
+   {
+    "title": "CS50 manual",
+    "kind": "free",
+    "url": "https://manual.cs50.io/"
+   },
+   {
+    "title": "freeCodeCamp",
+    "kind": "free",
+    "url": "https://www.freecodecamp.org/"
+   },
+   {
+    "title": "Python documentation",
+    "kind": "free",
+    "url": "https://docs.python.org/3/"
+   }
+  ],
+  "career_value": "Harvard's legendary intro CS course — millions enrolled, and the one certificate that signals real CS fundamentals to any recruiter.",
+  "roles": [
+   "sde",
+   "backend-dev",
+   "fullstack-dev"
+  ]
+ },
+ {
+  "id": "freecodecamp-rwd",
+  "name": "freeCodeCamp Responsive Web Design Certification",
+  "provider": "freeCodeCamp",
+  "domain": "Programming",
+  "cost_inr": 0,
+  "cost_note": "Free — no exam fee; certificate of completion included",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "None.",
+  "exam_format": "No proctored exam — certification on completing all 5 required projects.",
+  "official_url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
+  "prep_resources": [
+   {
+    "title": "MDN CSS documentation",
+    "kind": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+   },
+   {
+    "title": "freeCodeCamp forum",
+    "kind": "free",
+    "url": "https://forum.freecodecamp.org/"
+   },
+   {
+    "title": "CSS-Tricks",
+    "kind": "free",
+    "url": "https://css-tricks.com/"
+   }
+  ],
+  "career_value": "Free, project-based and completed by millions — the most accessible front-end credential for self-taught developers.",
+  "roles": [
+   "frontend-dev",
+   "fullstack-dev"
+  ]
+ },
+ {
+  "id": "freecodecamp-js",
+  "name": "freeCodeCamp JavaScript Algorithms and Data Structures Certification",
+  "provider": "freeCodeCamp",
+  "domain": "Programming",
+  "cost_inr": 0,
+  "cost_note": "Free — no exam fee; certificate of completion included",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Basic HTML/CSS and programming logic recommended.",
+  "exam_format": "No proctored exam — certification on completing all 5 required projects.",
+  "official_url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/",
+  "prep_resources": [
+   {
+    "title": "MDN JavaScript documentation",
+    "kind": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+   },
+   {
+    "title": "JavaScript.info tutorial",
+    "kind": "free",
+    "url": "https://javascript.info/"
+   },
+   {
+    "title": "freeCodeCamp forum",
+    "kind": "free",
+    "url": "https://forum.freecodecamp.org/"
+   }
+  ],
+  "career_value": "JavaScript + algorithms through projects, free — the credential that turns a front-end learner into a hireable JavaScript developer.",
+  "roles": [
+   "frontend-dev",
+   "fullstack-dev"
+  ]
+ },
+ {
+  "id": "udemy-python-bootcamp",
+  "name": "Complete Python Bootcamp (Udemy)",
+  "provider": "Udemy",
+  "domain": "Programming",
+  "cost_inr": 549,
+  "cost_note": "Approximate; Udemy sale price in India (list price is higher)",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "None.",
+  "exam_format": "No proctored exam — certificate of completion on finishing the course.",
+  "official_url": "https://www.udemy.com/course/complete-python-bootcamp/",
+  "prep_resources": [
+   {
+    "title": "Python documentation",
+    "kind": "free",
+    "url": "https://docs.python.org/3/"
+   },
+   {
+    "title": "Python Tutor visualiser",
+    "kind": "free",
+    "url": "https://pythontutor.com/"
+   },
+   {
+    "title": "Real Python tutorials",
+    "kind": "free",
+    "url": "https://realpython.com/"
+   }
+  ],
+  "career_value": "Udemy's best-selling Python course ever — the default first Python course for millions of learners worldwide.",
+  "roles": [
+   "sde",
+   "backend-dev",
+   "data-analyst"
+  ]
+ },
+ {
+  "id": "udemy-100-days-python",
+  "name": "100 Days of Code: The Complete Python Pro Bootcamp (Udemy)",
+  "provider": "Udemy",
+  "domain": "Programming",
+  "cost_inr": 549,
+  "cost_note": "Approximate; Udemy sale price in India (list price is higher)",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "None.",
+  "exam_format": "No proctored exam — certificate of completion on finishing the course.",
+  "official_url": "https://www.udemy.com/course/100-days-of-code/",
+  "prep_resources": [
+   {
+    "title": "Python documentation",
+    "kind": "free",
+    "url": "https://docs.python.org/3/"
+   },
+   {
+    "title": "Replit online IDE",
+    "kind": "free",
+    "url": "https://replit.com/"
+   },
+   {
+    "title": "Real Python tutorials",
+    "kind": "free",
+    "url": "https://realpython.com/"
+   }
+  ],
+  "career_value": "Angela Yu's 100-day Python challenge — one project a day, and one of the most-loved programming courses on the internet.",
+  "roles": [
+   "sde",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "udemy-webdev-bootcamp",
+  "name": "The Web Developer Bootcamp (Udemy)",
+  "provider": "Udemy",
+  "domain": "Programming",
+  "cost_inr": 549,
+  "cost_note": "Approximate; Udemy sale price in India (list price is higher)",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "None.",
+  "exam_format": "No proctored exam — certificate of completion on finishing the course.",
+  "official_url": "https://www.udemy.com/course/the-web-developer-bootcamp/",
+  "prep_resources": [
+   {
+    "title": "MDN Web Docs",
+    "kind": "free",
+    "url": "https://developer.mozilla.org/"
+   },
+   {
+    "title": "freeCodeCamp",
+    "kind": "free",
+    "url": "https://www.freecodecamp.org/"
+   },
+   {
+    "title": "CSS-Tricks",
+    "kind": "free",
+    "url": "https://css-tricks.com/"
+   }
+  ],
+  "career_value": "Colt Steele's web-dev bootcamp — HTML to Node.js in one course, and a long-time best-seller for full-stack beginners.",
+  "roles": [
+   "frontend-dev",
+   "fullstack-dev"
+  ]
+ },
+ {
+  "id": "kaggle-python",
+  "name": "Kaggle: Python",
+  "provider": "Kaggle",
+  "domain": "Programming",
+  "cost_inr": 0,
+  "cost_note": "Free — no exam fee; certificate of completion included",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "None.",
+  "exam_format": "No proctored exam — certificate on micro-course completion (hands-on exercises).",
+  "official_url": "https://www.kaggle.com/learn/python",
+  "prep_resources": [
+   {
+    "title": "Kaggle Learn",
+    "kind": "free",
+    "url": "https://www.kaggle.com/learn"
+   },
+   {
+    "title": "Python documentation",
+    "kind": "free",
+    "url": "https://docs.python.org/3/"
+   },
+   {
+    "title": "Real Python tutorials",
+    "kind": "free",
+    "url": "https://realpython.com/"
+   }
+  ],
+  "career_value": "Free, interactive Python in the browser — the quickest credible first Python certificate for data learners.",
+  "roles": [
+   "sde",
+   "data-analyst"
+  ]
+ },
+ {
+  "id": "nptel-python",
+  "name": "NPTEL: Programming in Python",
+  "provider": "NPTEL",
+  "domain": "Programming",
+  "cost_inr": 1000,
+  "cost_note": "Approximate; proctored exam fee ₹1,000, course content free",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "None.",
+  "exam_format": "Proctored exam at a centre, 3 hours; weekly assignments count toward the final score.",
+  "official_url": "https://nptel.ac.in/courses",
+  "prep_resources": [
+   {
+    "title": "NPTEL course portal",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM NPTEL exam registration",
+    "kind": "free",
+    "url": "https://onlinecourses.nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM platform",
+    "kind": "free",
+    "url": "https://swayam.gov.in/"
+   }
+  ],
+  "career_value": "IIT Madras's Python course — among NPTEL's highest-enrolled courses ever, with a proctored certificate.",
+  "roles": [
+   "sde",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "nptel-pdsa",
+  "name": "NPTEL: Programming, Data Structures and Algorithms using Python",
+  "provider": "NPTEL",
+  "domain": "Programming",
+  "cost_inr": 1000,
+  "cost_note": "Approximate; proctored exam fee ₹1,000, course content free",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Programming in Python or equivalent recommended.",
+  "exam_format": "Proctored exam at a centre, 3 hours; weekly assignments count toward the final score.",
+  "official_url": "https://nptel.ac.in/courses",
+  "prep_resources": [
+   {
+    "title": "NPTEL course portal",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM NPTEL exam registration",
+    "kind": "free",
+    "url": "https://onlinecourses.nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM platform",
+    "kind": "free",
+    "url": "https://swayam.gov.in/"
+   }
+  ],
+  "career_value": "IIT Madras's DSA-in-Python course — the NPTEL certificate that maps most directly onto coding interviews.",
+  "roles": [
+   "sde",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "nptel-java",
+  "name": "NPTEL: Programming in Java",
+  "provider": "NPTEL",
+  "domain": "Programming",
+  "cost_inr": 1000,
+  "cost_note": "Approximate; proctored exam fee ₹1,000, course content free",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "Basic programming concepts recommended.",
+  "exam_format": "Proctored exam at a centre, 3 hours; weekly assignments count toward the final score.",
+  "official_url": "https://nptel.ac.in/courses",
+  "prep_resources": [
+   {
+    "title": "NPTEL course portal",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM NPTEL exam registration",
+    "kind": "free",
+    "url": "https://onlinecourses.nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM platform",
+    "kind": "free",
+    "url": "https://swayam.gov.in/"
+   }
+  ],
+  "career_value": "One of NPTEL's most-enrolled courses — Java from scratch with a proctored certificate Indian colleges recognise.",
+  "roles": [
+   "sde",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "nptel-dbms",
+  "name": "NPTEL: Database Management System",
+  "provider": "NPTEL",
+  "domain": "Programming",
+  "cost_inr": 1000,
+  "cost_note": "Approximate; proctored exam fee ₹1,000, course content free",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Data structures basics recommended.",
+  "exam_format": "Proctored exam at a centre, 3 hours; weekly assignments count toward the final score.",
+  "official_url": "https://nptel.ac.in/courses",
+  "prep_resources": [
+   {
+    "title": "NPTEL course portal",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM NPTEL exam registration",
+    "kind": "free",
+    "url": "https://onlinecourses.nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM platform",
+    "kind": "free",
+    "url": "https://swayam.gov.in/"
+   }
+  ],
+  "career_value": "IIT-taught DBMS with a proctored certificate — SQL, normalisation and transactions, the theory behind every backend interview.",
+  "roles": [
+   "backend-dev",
+   "data-engineer"
+  ]
+ },
+ {
+  "id": "oracle-java-ocp",
+  "name": "Oracle Certified Professional: Java SE 17 Developer",
+  "provider": "Oracle",
+  "domain": "Programming",
+  "cost_inr": 20300,
+  "cost_note": "Approximate; exam priced at USD 245",
+  "validity_years": null,
+  "difficulty": "Advanced",
+  "prerequisites": "Java SE 17 fundamentals; OCA-level knowledge recommended.",
+  "exam_format": "50 questions, 90 minutes, online or test center.",
+  "official_url": "https://education.oracle.com/java-se-17-developer",
+  "prep_resources": [
+   {
+    "title": "Oracle Java documentation",
+    "kind": "free",
+    "url": "https://docs.oracle.com/en/java/"
+   },
+   {
+    "title": "Oracle Java Tutorials",
+    "kind": "free",
+    "url": "https://docs.oracle.com/javase/tutorial/"
+   },
+   {
+    "title": "Oracle University",
+    "kind": "free",
+    "url": "https://education.oracle.com/"
+   }
+  ],
+  "career_value": "Oracle's professional Java cert — the long-standing proof of serious Java skill for enterprise backend roles.",
+  "roles": [
+   "backend-dev",
+   "sde"
+  ]
+ },
+ {
+  "id": "nptel-iot",
+  "name": "NPTEL: Introduction to Internet of Things",
+  "provider": "NPTEL",
+  "domain": "Programming",
+  "cost_inr": 1000,
+  "cost_note": "Approximate; proctored exam fee ₹1,000, course content free",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "Basic programming and electronics concepts recommended.",
+  "exam_format": "Proctored exam at a centre, 3 hours; weekly assignments count toward the final score.",
+  "official_url": "https://nptel.ac.in/courses",
+  "prep_resources": [
+   {
+    "title": "NPTEL course portal",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM NPTEL exam registration",
+    "kind": "free",
+    "url": "https://onlinecourses.nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM platform",
+    "kind": "free",
+    "url": "https://swayam.gov.in/"
+   }
+  ],
+  "career_value": "One of NPTEL's highest-enrolled courses — IoT architecture, sensors and cloud, with a proctored certificate.",
+  "roles": [
+   "sde",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "comptia-pentest-plus",
+  "name": "CompTIA PenTest+",
+  "provider": "CompTIA",
+  "domain": "Cybersecurity",
+  "cost_inr": 33500,
+  "cost_note": "Approximate; exam priced at USD 404",
+  "validity_years": 3,
+  "difficulty": "Intermediate",
+  "prerequisites": "Network+ and 3–4 years hands-on pentesting experience recommended.",
+  "exam_format": "85 questions, 165 minutes, online or test center.",
+  "official_url": "https://www.comptia.org/certifications/pentest",
+  "prep_resources": [
+   {
+    "title": "CompTIA PenTest+ exam objectives",
+    "kind": "free",
+    "url": "https://www.comptia.org/certifications/pentest"
+   },
+   {
+    "title": "Hack The Box Academy",
+    "kind": "free",
+    "url": "https://academy.hackthebox.com/"
+   },
+   {
+    "title": "TryHackMe",
+    "kind": "free",
+    "url": "https://tryhackme.com/"
+   }
+  ],
+  "career_value": "The intermediate pentesting cert — planning, exploiting and reporting, and the usual step after Security+ toward red-team roles.",
+  "roles": [
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "id": "comptia-linux-plus",
+  "name": "CompTIA Linux+",
+  "provider": "CompTIA",
+  "domain": "Cybersecurity",
+  "cost_inr": 33500,
+  "cost_note": "Approximate; exam priced at USD 404",
+  "validity_years": 3,
+  "difficulty": "Intermediate",
+  "prerequisites": "CompTIA A+ and Network+ recommended.",
+  "exam_format": "90 questions, 90 minutes, online or test center.",
+  "official_url": "https://www.comptia.org/certifications/linux",
+  "prep_resources": [
+   {
+    "title": "Linux Journey",
+    "kind": "free",
+    "url": "https://linuxjourney.com/"
+   },
+   {
+    "title": "Ubuntu tutorials",
+    "kind": "free",
+    "url": "https://ubuntu.com/tutorials"
+   },
+   {
+    "title": "OverTheWire wargames",
+    "kind": "free",
+    "url": "https://overthewire.org/"
+   }
+  ],
+  "career_value": "Linux administration certified — the cert that underpins both security and DevOps work on the OS that runs the cloud.",
+  "roles": [
+   "devops-engineer",
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "id": "isc2-cc",
+  "name": "ISC2 Certified in Cybersecurity (CC)",
+  "provider": "ISC2",
+  "domain": "Cybersecurity",
+  "cost_inr": 4200,
+  "cost_note": "Approximate; exam priced at USD 50",
+  "validity_years": 3,
+  "difficulty": "Beginner",
+  "prerequisites": "None.",
+  "exam_format": "100 questions, 120 minutes, online or test center.",
+  "official_url": "https://www.isc2.org/certifications/cc",
+  "prep_resources": [
+   {
+    "title": "ISC2 candidate resources",
+    "kind": "free",
+    "url": "https://www.isc2.org/"
+   },
+   {
+    "title": "Professor Messer videos",
+    "kind": "free",
+    "url": "https://www.professormesser.com/"
+   },
+   {
+    "title": "Cybrary free courses",
+    "kind": "free",
+    "url": "https://www.cybrary.it/"
+   }
+  ],
+  "career_value": "ISC2's entry-level cert from the body behind CISSP — the cheapest credible first security credential, with free training.",
+  "roles": [
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "id": "cism",
+  "name": "ISACA Certified Information Security Manager (CISM)",
+  "provider": "ISACA",
+  "domain": "Cybersecurity",
+  "cost_inr": 47700,
+  "cost_note": "Approximate; exam priced at USD 575 for ISACA members",
+  "validity_years": 3,
+  "difficulty": "Advanced",
+  "prerequisites": "5 years information security management experience (waivers available).",
+  "exam_format": "150 questions, 240 minutes, test center or online proctored.",
+  "official_url": "https://www.isaca.org/credentialing/cism",
+  "prep_resources": [
+   {
+    "title": "ISACA resources",
+    "kind": "free",
+    "url": "https://www.isaca.org/"
+   },
+   {
+    "title": "NIST Cybersecurity Framework",
+    "kind": "free",
+    "url": "https://www.nist.gov/cyberframework"
+   },
+   {
+    "title": "OWASP Top 10",
+    "kind": "free",
+    "url": "https://owasp.org/www-project-top-ten/"
+   }
+  ],
+  "career_value": "The management-level security cert — governance, risk and incident response, for security-leadership roles.",
+  "roles": [
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "id": "ibm-cybersecurity-analyst",
+  "name": "IBM Cybersecurity Analyst Professional Certificate",
+  "provider": "IBM (via Coursera)",
+  "domain": "Cybersecurity",
+  "cost_inr": 16300,
+  "cost_note": "Approximate; Coursera subscription ~USD 49/month for ~4 months (financial aid available)",
+  "validity_years": null,
+  "difficulty": "Beginner",
+  "prerequisites": "None; basic IT literacy helps.",
+  "exam_format": "No proctored exam — certificate on course completion (graded assignments/projects).",
+  "official_url": "https://www.coursera.org/professional-certificates/ibm-cybersecurity-analyst",
+  "prep_resources": [
+   {
+    "title": "IBM SkillsBuild",
+    "kind": "free",
+    "url": "https://skillsbuild.org/"
+   },
+   {
+    "title": "TryHackMe",
+    "kind": "free",
+    "url": "https://tryhackme.com/"
+   },
+   {
+    "title": "NIST Cybersecurity Framework",
+    "kind": "free",
+    "url": "https://www.nist.gov/cyberframework"
+   }
+  ],
+  "career_value": "IBM's analyst path — networks, threats and SIEM tools with hands-on labs, built for security career switchers.",
+  "roles": [
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "id": "ms-sc-100",
+  "name": "Microsoft Certified: Cybersecurity Architect Expert",
+  "provider": "Microsoft",
+  "domain": "Cybersecurity",
+  "cost_inr": 13700,
+  "cost_note": "Approximate; exam priced at USD 165",
+  "validity_years": 1,
+  "difficulty": "Advanced",
+  "prerequisites": "SC-200/SC-300 level expertise recommended.",
+  "exam_format": "40–60 questions, 120 minutes, online or test center.",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/cybersecurity-architect-expert/",
+  "prep_resources": [
+   {
+    "title": "Microsoft Learn training catalog",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/training/"
+   },
+   {
+    "title": "Microsoft Security documentation",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/security/"
+   },
+   {
+    "title": "Microsoft Zero Trust guidance",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/security/zero-trust/"
+   }
+  ],
+  "career_value": "Microsoft's expert security-architecture cert — Zero Trust design across identity, infrastructure and data.",
+  "roles": [
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "id": "pmi-acp",
+  "name": "PMI Agile Certified Practitioner (PMI-ACP)",
+  "provider": "PMI",
+  "domain": "Project Management",
+  "cost_inr": 41100,
+  "cost_note": "Approximate; exam priced at USD 495 for PMI members",
+  "validity_years": 3,
+  "difficulty": "Intermediate",
+  "prerequisites": "2,000 hours general project experience + 1,500 hours agile work recommended.",
+  "exam_format": "120 questions, 180 minutes, test center or online proctored.",
+  "official_url": "https://www.pmi.org/certifications/agile-acp",
+  "prep_resources": [
+   {
+    "title": "PMI resources",
+    "kind": "free",
+    "url": "https://www.pmi.org/"
+   },
+   {
+    "title": "The Scrum Guide",
+    "kind": "free",
+    "url": "https://scrumguides.org/"
+   },
+   {
+    "title": "Agile Alliance",
+    "kind": "free",
+    "url": "https://www.agilealliance.org/"
+   }
+  ],
+  "career_value": "PMI's agile cert — Scrum, Kanban, Lean and XP in one credential, the agile counterpart to the PMP.",
+  "roles": [
+   "fullstack-dev",
+   "sde",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "psm-1",
+  "name": "Professional Scrum Master I (PSM I)",
+  "provider": "Scrum.org",
+  "domain": "Project Management",
+  "cost_inr": 16600,
+  "cost_note": "Approximate; exam priced at USD 200, no renewal fee",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Scrum knowledge; the official guide is the main source.",
+  "exam_format": "80 questions, 60 minutes, online.",
+  "official_url": "https://www.scrum.org/professional-scrum-master-i-certification",
+  "prep_resources": [
+   {
+    "title": "The Scrum Guide",
+    "kind": "free",
+    "url": "https://scrumguides.org/scrum-guide.html"
+   },
+   {
+    "title": "Scrum.org learning paths",
+    "kind": "free",
+    "url": "https://www.scrum.org/learning-series"
+   },
+   {
+    "title": "Agile Alliance",
+    "kind": "free",
+    "url": "https://www.agilealliance.org/"
+   }
+  ],
+  "career_value": "The most-recognised Scrum Master cert — lifetime validity, no renewal, and the standard proof you can run Scrum properly.",
+  "roles": [
+   "fullstack-dev",
+   "sde"
+  ]
+ },
+ {
+  "id": "itil-4",
+  "name": "ITIL 4 Foundation",
+  "provider": "PeopleCert (AXELOS)",
+  "domain": "Project Management",
+  "cost_inr": 41100,
+  "cost_note": "Approximate; exam priced at USD 495",
+  "validity_years": 3,
+  "difficulty": "Beginner",
+  "prerequisites": "None.",
+  "exam_format": "40 questions, 60 minutes, online proctored.",
+  "official_url": "https://www.peoplecert.org/ITIL-4-Foundation",
+  "prep_resources": [
+   {
+    "title": "AXELOS ITIL 4 Foundation",
+    "kind": "free",
+    "url": "https://www.axelos.com/certifications/itil-service-management/itil-4-foundation"
+   },
+   {
+    "title": "PeopleCert",
+    "kind": "free",
+    "url": "https://www.peoplecert.org/"
+   },
+   {
+    "title": "ITIL 4 Foundation syllabus (PeopleCert)",
+    "kind": "free",
+    "url": "https://www.peoplecert.org/"
+   }
+  ],
+  "career_value": "The world's most-held service-management cert — ITIL is asked for across IT support, operations and SRE-adjacent roles.",
+  "roles": [
+   "devops-engineer",
+   "sre-engineer"
+  ]
+ },
+ {
+  "id": "ccnp-encor",
+  "name": "Cisco CCNP Enterprise (350-401 ENCOR)",
+  "provider": "Cisco",
+  "domain": "Networking",
+  "cost_inr": 33200,
+  "cost_note": "Approximate; exam priced at USD 400",
+  "validity_years": 3,
+  "difficulty": "Advanced",
+  "prerequisites": "CCNA-level knowledge and 3–5 years enterprise networking experience recommended.",
+  "exam_format": "90–110 questions, 120 minutes, test center or online.",
+  "official_url": "https://www.cisco.com/c/en/us/training-events/training-certifications/certifications/professional/ccnp-enterprise.html",
+  "prep_resources": [
+   {
+    "title": "Cisco U.",
+    "kind": "free",
+    "url": "https://u.cisco.com/"
+   },
+   {
+    "title": "Cisco support documentation",
+    "kind": "free",
+    "url": "https://www.cisco.com/c/en/us/support/index.html"
+   },
+   {
+    "title": "Cisco Packet Tracer",
+    "kind": "free",
+    "url": "https://www.netacad.com/courses/packet-tracer"
+   }
+  ],
+  "career_value": "The professional Cisco cert — enterprise routing, switching and automation, the step from CCNA to network-engineer roles.",
+  "roles": [
+   "devops-engineer",
+   "cybersecurity-analyst",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "comptia-a-plus",
+  "name": "CompTIA A+",
+  "provider": "CompTIA",
+  "domain": "Networking",
+  "cost_inr": 42000,
+  "cost_note": "Approximate; two exams priced at USD 253 each",
+  "validity_years": 3,
+  "difficulty": "Beginner",
+  "prerequisites": "None; 9–12 months hands-on IT experience recommended.",
+  "exam_format": "Two exams (Core 1 + Core 2), 90 questions each, 90 minutes each.",
+  "official_url": "https://www.comptia.org/certifications/a",
+  "prep_resources": [
+   {
+    "title": "Professor Messer videos",
+    "kind": "free",
+    "url": "https://www.professormesser.com/"
+   },
+   {
+    "title": "CompTIA A+ exam objectives",
+    "kind": "free",
+    "url": "https://www.comptia.org/certifications/a"
+   },
+   {
+    "title": "CrucialExams practice tests",
+    "kind": "free",
+    "url": "https://crucialexams.com/"
+   }
+  ],
+  "career_value": "The industry-standard entry IT cert — hardware, networks and troubleshooting, held by over a million IT professionals.",
+  "roles": [
+   "devops-engineer",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "nptel-cn",
+  "name": "NPTEL: Computer Networks and Internet Protocol",
+  "provider": "NPTEL",
+  "domain": "Networking",
+  "cost_inr": 1000,
+  "cost_note": "Approximate; proctored exam fee ₹1,000, course content free",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Operating systems basics recommended.",
+  "exam_format": "Proctored exam at a centre, 3 hours; weekly assignments count toward the final score.",
+  "official_url": "https://nptel.ac.in/courses",
+  "prep_resources": [
+   {
+    "title": "NPTEL course portal",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM NPTEL exam registration",
+    "kind": "free",
+    "url": "https://onlinecourses.nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM platform",
+    "kind": "free",
+    "url": "https://swayam.gov.in/"
+   }
+  ],
+  "career_value": "IIT Kharagpur's networks course with a proctored certificate — the theory that makes CCNA-style certs much easier.",
+  "roles": [
+   "devops-engineer",
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "id": "ckad",
+  "name": "Certified Kubernetes Application Developer (CKAD)",
+  "provider": "CNCF / Linux Foundation",
+  "domain": "DevOps",
+  "cost_inr": 32800,
+  "cost_note": "Approximate; exam priced at USD 395",
+  "validity_years": 2,
+  "difficulty": "Intermediate",
+  "prerequisites": "CKA-level Kubernetes knowledge recommended.",
+  "exam_format": "Performance-based tasks, 120 minutes, online proctored.",
+  "official_url": "https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/",
+  "prep_resources": [
+   {
+    "title": "Kubernetes documentation",
+    "kind": "free",
+    "url": "https://kubernetes.io/docs/home/"
+   },
+   {
+    "title": "Killer.sh exam simulator",
+    "kind": "free",
+    "url": "https://killer.sh/"
+   },
+   {
+    "title": "KodeKloud",
+    "kind": "free",
+    "url": "https://kodekloud.com/"
+   }
+  ],
+  "career_value": "The developer-side Kubernetes cert — build, deploy and debug apps on K8s under exam conditions, exactly like the job.",
+  "roles": [
+   "devops-engineer"
+  ]
+ },
+ {
+  "id": "udemy-docker-k8s",
+  "name": "Docker & Kubernetes: The Practical Guide (Udemy)",
+  "provider": "Udemy",
+  "domain": "DevOps",
+  "cost_inr": 549,
+  "cost_note": "Approximate; Udemy sale price in India (list price is higher)",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "Basic Docker and Linux command-line familiarity recommended.",
+  "exam_format": "No proctored exam — certificate of completion on finishing the course.",
+  "official_url": "https://www.udemy.com/course/docker-kubernetes-the-practical-guide/",
+  "prep_resources": [
+   {
+    "title": "Kubernetes documentation",
+    "kind": "free",
+    "url": "https://kubernetes.io/docs/home/"
+   },
+   {
+    "title": "Docker documentation",
+    "kind": "free",
+    "url": "https://docs.docker.com/"
+   },
+   {
+    "title": "KodeKloud",
+    "kind": "free",
+    "url": "https://kodekloud.com/"
+   }
+  ],
+  "career_value": "Udemy's best-selling Kubernetes course — hands-on Docker and K8s with real projects, the usual first step before CKA/CKAD.",
+  "roles": [
+   "devops-engineer",
+   "cloud-engineer"
+  ]
+ },
+ {
+  "id": "rhcsa",
+  "name": "Red Hat Certified System Administrator (RHCSA)",
+  "provider": "Red Hat",
+  "domain": "DevOps",
+  "cost_inr": 33200,
+  "cost_note": "Approximate; exam priced at USD 400",
+  "validity_years": 3,
+  "difficulty": "Intermediate",
+  "prerequisites": "Red Hat System Administration I & II or equivalent experience recommended.",
+  "exam_format": "Hands-on lab exam, 180 minutes, test center or online.",
+  "official_url": "https://www.redhat.com/en/services/certification/rhcsa",
+  "prep_resources": [
+   {
+    "title": "Red Hat documentation",
+    "kind": "free",
+    "url": "https://docs.redhat.com/"
+   },
+   {
+    "title": "Linux Journey",
+    "kind": "free",
+    "url": "https://linuxjourney.com/"
+   },
+   {
+    "title": "Red Hat Learning Community",
+    "kind": "free",
+    "url": "https://learn.redhat.com/"
+   }
+  ],
+  "career_value": "The hands-on Linux admin cert — a live lab exam, not MCQs, and the gold standard for Linux sysadmin roles.",
+  "roles": [
+   "devops-engineer",
+   "sre-engineer"
+  ]
+ },
+ {
+  "id": "nptel-os",
+  "name": "NPTEL: Operating System Fundamentals",
+  "provider": "NPTEL",
+  "domain": "DevOps",
+  "cost_inr": 1000,
+  "cost_note": "Approximate; proctored exam fee ₹1,000, course content free",
+  "validity_years": null,
+  "difficulty": "Intermediate",
+  "prerequisites": "C programming and computer organization basics recommended.",
+  "exam_format": "Proctored exam at a centre, 3 hours; weekly assignments count toward the final score.",
+  "official_url": "https://nptel.ac.in/courses",
+  "prep_resources": [
+   {
+    "title": "NPTEL course portal",
+    "kind": "free",
+    "url": "https://nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM NPTEL exam registration",
+    "kind": "free",
+    "url": "https://onlinecourses.nptel.ac.in/"
+   },
+   {
+    "title": "SWAYAM platform",
+    "kind": "free",
+    "url": "https://swayam.gov.in/"
+   }
+  ],
+  "career_value": "IIT-taught operating systems with a proctored certificate — the theory every DevOps and systems interview leans on.",
+  "roles": [
+   "devops-engineer",
+   "backend-dev"
+  ]
+ },
+ {
+  "id": "ms-dp-700",
+  "name": "Microsoft Certified: Fabric Data Engineer Associate (DP-700)",
+  "provider": "Microsoft",
+  "domain": "Data",
+  "cost_inr": 13700,
+  "cost_note": "Approximate; exam priced at USD 165",
+  "validity_years": 1,
+  "difficulty": "Intermediate",
+  "prerequisites": "Experience with Microsoft Fabric, data loading and transformation recommended.",
+  "exam_format": "40–60 questions, 100 minutes, online or test center.",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/",
+  "prep_resources": [
+   {
+    "title": "Microsoft Learn training catalog",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/training/"
+   },
+   {
+    "title": "Microsoft Fabric documentation",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/fabric/"
+   },
+   {
+    "title": "Azure Synapse Analytics documentation",
+    "kind": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/synapse-analytics/"
+   }
+  ],
+  "career_value": "The successor to the retired DP-203 — Fabric data engineering (lakehouses, pipelines, warehouses) is where Microsoft's data platform is headed.",
+  "roles": [
+   "data-engineer"
+  ]
+ }
+]

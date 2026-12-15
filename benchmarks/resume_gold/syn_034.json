@@ -1,0 +1,19 @@
+{
+  "id": "syn_034",
+  "text": "Isha Saxena\nisha.saxena34@example.com\nAspiring developer seeking opportunities.\nGit, SQL",
+  "labels": {
+    "name": "Isha Saxena",
+    "email": "isha.saxena34@example.com",
+    "phone": "",
+    "skills": [
+      "Git",
+      "SQL"
+    ],
+    "role": "Software Engineer",
+    "role_key": "fullstack"
+  },
+  "quality": "thin",
+  "level": "fresher",
+  "experience_years": 0,
+  "expected_band": "thin"
+}

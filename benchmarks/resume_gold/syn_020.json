@@ -1,0 +1,20 @@
+{
+  "id": "syn_020",
+  "text": "Kavya Mehta\nkavya.mehta20@example.com\n\nEXPERIENCE\nUI Engineer, WebScale, 2024\n- Built a React and TypeScript component library adopted by 5 product teams.\n\nSKILLS\nReact, GraphQL, CSS",
+  "labels": {
+    "name": "Kavya Mehta",
+    "email": "kavya.mehta20@example.com",
+    "phone": "",
+    "skills": [
+      "React",
+      "GraphQL",
+      "CSS"
+    ],
+    "role": "UI Engineer",
+    "role_key": "frontend"
+  },
+  "quality": "weak",
+  "level": "junior",
+  "experience_years": 1,
+  "expected_band": "weak"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "syn_010",
+  "text": "Divya D'Souza\ndivya.dsouza10@example.com\nAspiring developer seeking opportunities.\nFastAPI, Docker",
+  "labels": {
+    "name": "Divya D'Souza",
+    "email": "divya.dsouza10@example.com",
+    "phone": "",
+    "skills": [
+      "FastAPI",
+      "Docker"
+    ],
+    "role": "Backend Developer",
+    "role_key": "backend"
+  },
+  "quality": "thin",
+  "level": "fresher",
+  "experience_years": 0,
+  "expected_band": "thin"
+}

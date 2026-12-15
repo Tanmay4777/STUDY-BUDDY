@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="{{ current_locale }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ portfolio.display_name }} | Portfolio</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+    <meta name="description" content="{{ portfolio.headline }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kinetic.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/career-polish.css') }}">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: #0a0a0a; color: #fff; line-height: 1.65; }
+        .pf-hero { background: #0a0a0a; border-bottom: 2px solid #2447ff; color: #fff; padding: 4.5rem 1.5rem 3.5rem; text-align: center; }
+        .pf-hero h1 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 3.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.95; }
+        .pf-hero .pf-headline { font-size: 1.1rem; opacity: 0.92; margin-top: 0.5rem; font-weight: 500; }
+        .pf-hero .pf-bio { max-width: 640px; margin: 1rem auto 0; opacity: 0.85; font-size: 0.98rem; white-space: pre-wrap; }
+        .pf-links { margin-top: 1.4rem; display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+        .pf-links a { color: #fff; text-decoration: none; font-weight: 600; font-size: 0.88rem; border: 1px solid rgba(255,255,255,0.45); border-radius: 0; padding: 0.45rem 1.1rem; }
+        .pf-links a:hover { background: rgba(255,255,255,0.15); }
+        .pf-body { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+        .pf-sec { margin-bottom: 2.5rem; }
+        .pf-sec h2 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 1.9rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #2a2a2a; color: #fff; }
+        .pf-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .pf-chip { background: #1c1c1c; color: #c8ff2e; border: 1px solid #333; font-size: 0.85rem; font-weight: 600; border-radius: 0; padding: 0.35rem 0.9rem; }
+        .pf-proj { background: #111; border: 1px solid #2a2a2a; border-radius: 0; padding: 1.2rem 1.3rem; margin-bottom: 1rem; box-shadow: none; }
+        .pf-proj h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+        .pf-proj p { font-size: 0.92rem; color: #a3a3a0; white-space: pre-wrap; }
+        .pf-proj a { display: inline-block; margin-top: 0.6rem; font-size: 0.85rem; font-weight: 600; color: #6e86ff; text-decoration: none; }
+        .pf-proj a:hover { text-decoration: underline; }
+        .pf-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+        .pf-stat { background: #111; border: 1px solid #2a2a2a; border-radius: 0; padding: 1.2rem; text-align: center; }
+        .pf-stat .num { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 2.4rem; font-weight: 800; color: #fff; }
+        .pf-stat .lbl { font-size: 0.82rem; color: #a3a3a0; margin-top: 0.2rem; }
+        .pf-stat a { font-size: 0.82rem; color: #6e86ff; font-weight: 600; }
+        .pf-foot { text-align: center; color: #a3a3a0; font-size: 0.8rem; padding: 2rem 1rem; border-top: 1px solid #2a2a2a; }
+        /* Phase 3 themes: background/foreground/accent only, no new boxes. */
+        body.pf-theme-dark { background: #050505; }
+        body.pf-theme-dark .pf-hero { border-bottom-color: #c8ff2e; }
+        body.pf-theme-dark .pf-chip { color: #c8ff2e; }
+        body.pf-theme-dark .pf-proj a, body.pf-theme-dark .pf-stat a { color: #c8ff2e; }
+        body.pf-theme-minimal { background: #f2f1ea; color: #0a0a0a; }
+        body.pf-theme-minimal .pf-hero { background: #f2f1ea; color: #0a0a0a; border-bottom-color: #0a0a0a; }
+        body.pf-theme-minimal .pf-links a { color: #0a0a0a; border-color: rgba(0,0,0,0.45); }
+        body.pf-theme-minimal .pf-links a:hover { background: rgba(0,0,0,0.08); }
+        body.pf-theme-minimal .pf-sec h2 { color: #0a0a0a; border-bottom-color: #d8d5c9; }
+        body.pf-theme-minimal .pf-chip { background: #0a0a0a; color: #f2f1ea; border-color: #0a0a0a; }
+        body.pf-theme-minimal .pf-proj, body.pf-theme-minimal .pf-stat { background: #fff; border-color: #d8d5c9; }
+        body.pf-theme-minimal .pf-proj p { color: #4a4a45; }
+        body.pf-theme-minimal .pf-proj a, body.pf-theme-minimal .pf-stat a { color: #2447ff; }
+        body.pf-theme-minimal .pf-stat .num { color: #0a0a0a; }
+        body.pf-theme-minimal .pf-stat .lbl, body.pf-theme-minimal .pf-foot { color: #6b6860; }
+        body.pf-theme-minimal .pf-foot { border-top-color: #d8d5c9; }
+        body.pf-theme-bold .pf-hero { border-bottom: 4px solid #c8ff2e; }
+        body.pf-theme-bold .pf-hero h1 { font-size: 4.4rem; }
+        body.pf-theme-bold .pf-sec h2 { color: #c8ff2e; border-bottom-color: #c8ff2e; }
+        body.pf-theme-bold .pf-chip { color: #c8ff2e; border-color: #c8ff2e; }
+        body.pf-theme-bold .pf-proj a, body.pf-theme-bold .pf-stat a { color: #c8ff2e; }
+        .pf-item { margin-bottom: 1rem; }
+        .pf-item h3 { font-size: 1.05rem; }
+        .pf-item .pf-meta { font-size: 0.88rem; color: #a3a3a0; }
+        .pf-item p { font-size: 0.92rem; color: #a3a3a0; white-space: pre-wrap; }
+        body.pf-theme-minimal .pf-item .pf-meta, body.pf-theme-minimal .pf-item p { color: #4a4a45; }
+        .pf-contact { font-size: 0.95rem; color: #a3a3a0; }
+        .pf-contact a { color: #6e86ff; font-weight: 600; text-decoration: none; }
+        body.pf-theme-minimal .pf-contact { color: #4a4a45; }
+        body.pf-theme-minimal .pf-contact a { color: #2447ff; }
+        @media (max-width: 560px) { .pf-hero h1 { font-size: 1.8rem; } .pf-hero { padding: 3rem 1rem 2.5rem; } }
+    </style>
+    <style>
+    /* a11y: skip link (same rules as base.html) */
+    .skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:.75rem 1.25rem;z-index:9999;font-weight:700;border-radius:0 0 8px 0}
+    .skip-link:focus{left:0}
+    </style>
+    <!-- UX-01 global mobile-overflow guard (audit fix, 2026-10-28):
+         same shared guard as templates/base.html -- this template does
+         not extend base, so it carries its own copy. -->
+    <style>img, table, video, iframe, embed, object{max-width:100%}pre{max-width:100%;overflow-x:auto}html, body{overflow-x:clip}</style>
+</head>
+<body class="pf-theme-{{ portfolio.theme if portfolio and portfolio.theme else 'classic' }}">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="pf-hero">
+        <h1>{{ portfolio.display_name }}</h1>
+        {% if portfolio.headline %}<p class="pf-headline">{{ portfolio.headline }}</p>{% endif %}
+        {% if portfolio.bio %}<p class="pf-bio">{{ portfolio.bio }}</p>{% endif %}
+        {% if portfolio.links %}
+        <nav class="pf-links">
+            {% for l in portfolio.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
+        </nav>
+        {% endif %}
+    </header>
+
+    <main class="pf-body" id="main-content" tabindex="-1">
+        {% if portfolio.skills %}
+        <section class="pf-sec">
+            <h2>Skills</h2>
+            <div class="pf-chips">
+                {% for s in portfolio.skills %}<span class="pf-chip">{{ s }}</span>{% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if portfolio.projects %}
+        <section class="pf-sec">
+            <h2>Projects</h2>
+            {% for p in portfolio.projects %}
+            <article class="pf-proj">
+                <h3>{{ p.title }}</h3>
+                {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+                {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">View project ↗</a>{% endif %}
+            </article>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if portfolio.experience %}
+        <section class="pf-sec">
+            <h2>Experience</h2>
+            {% for e in portfolio.experience %}
+            <article class="pf-item">
+                <h3>{{ e.title }}</h3>
+                <div class="pf-meta">{% if e.organization %}{{ e.organization }}{% endif %}{% if e.organization and e.period %} · {% endif %}{% if e.period %}{{ e.period }}{% endif %}</div>
+            </article>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if portfolio.education %}
+        <section class="pf-sec">
+            <h2>Education</h2>
+            {% for d in portfolio.education %}
+            <article class="pf-item">
+                <h3>{{ d.institution }}</h3>
+                <div class="pf-meta">{% if d.degree %}{{ d.degree }}{% endif %}{% if d.degree and d.period %} · {% endif %}{% if d.period %}{{ d.period }}{% endif %}</div>
+            </article>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if portfolio.certifications %}
+        <section class="pf-sec">
+            <h2>Certifications</h2>
+            {% for c in portfolio.certifications %}
+            <article class="pf-item">
+                <h3>{{ c.title }}</h3>
+                <div class="pf-meta">{% if c.issuer %}{{ c.issuer }}{% endif %}{% if c.issuer and c.year %} · {% endif %}{% if c.year %}{{ c.year }}{% endif %}</div>
+            </article>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if portfolio.achievements %}
+        <section class="pf-sec">
+            <h2>Achievements</h2>
+            {% for a in portfolio.achievements %}
+            <article class="pf-item">
+                <h3>{{ a.title }}</h3>
+                {% if a.description %}<p>{{ a.description }}</p>{% endif %}
+            </article>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if portfolio.contact %}
+        <section class="pf-sec">
+            <h2>Contact</h2>
+            <p class="pf-contact">
+                {% for c in portfolio.contact %}{% if c.label == 'Email' %}<a href="mailto:{{ c.value|e }}">{{ c.value|e }}</a>{% else %}{{ c.value|e }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}
+            </p>
+        </section>
+        {% endif %}
+
+        {% if github or leetcode %}
+        <section class="pf-sec">
+            <h2>Coding Profiles</h2>
+            <div class="pf-stats">
+                {% if github %}
+                <div class="pf-stat">
+                    <div class="num">{{ github.score }}/100</div>
+                    <div class="lbl">GitHub profile score · {{ github.username }}</div>
+                    <a href="https://github.com/{{ github.username }}" target="_blank" rel="noopener">View on GitHub ↗</a>
+                </div>
+                {% endif %}
+                {% if leetcode %}
+                <div class="pf-stat">
+                    <div class="num">{{ leetcode.solved_total }}</div>
+                    <div class="lbl">LeetCode problems solved · {{ leetcode.username }}{% if leetcode.rating %} · rating {{ leetcode.rating }}{% endif %}</div>
+                    <a href="https://leetcode.com/{{ leetcode.username }}/" target="_blank" rel="noopener">View on LeetCode ↗</a>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+        {% endif %}
+    </main>
+
+    <footer class="pf-foot">Built with STUDY-BUDDY</footer>
+    {% include "_csp_beacon.html" %}
+    <script src="{{ url_for('static', filename='js/cursor.js') }}" defer></script>
+</body>
+</html>

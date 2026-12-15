@@ -1,0 +1,23 @@
+{
+  "id": "syn_007",
+  "text": "Kiran Gupta\n\nkiran.gupta7@example.com | +91 69856 11934\n\nSummary\nSoftware Engineer with 5 years of experience building reliable systems for high-traffic products. Specialized in clean code, mentoring engineers, and measurable impact.\n\nEXPERIENCE\nSoftware Engineer, CodeCraft, 2020 - Present\n- Built monitoring dashboards that resolved incidents 40 percent faster\n- Designed a PostgreSQL schema migration that cut query latency by 10 percent\n\nSKILLS\nSQL, Python, Bash, Redis, Kafka, FastAPI\n\nEDUCATION\nB.Sc Computer Science, Delhi University, 2019",
+  "labels": {
+    "name": "Kiran Gupta",
+    "email": "kiran.gupta7@example.com",
+    "phone": "+91 69856 11934",
+    "skills": [
+      "SQL",
+      "Python",
+      "Bash",
+      "Redis",
+      "Kafka",
+      "FastAPI"
+    ],
+    "role": "Software Engineer",
+    "role_key": "backend"
+  },
+  "quality": "average",
+  "level": "senior",
+  "experience_years": 5,
+  "expected_band": "average"
+}

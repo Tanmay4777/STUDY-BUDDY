@@ -1,0 +1,24 @@
+{
+  "id": "syn_019",
+  "text": "Kiran Chopra\n\nkiran.chopra19@example.com | +91 78777 68991\n\nSummary\nFrontend Engineer with 5 years of experience building reliable systems for high-traffic products. Specialized in clean code, mentoring engineers, and measurable impact.\n\nEXPERIENCE\nFrontend Engineer, DataWorks, 2020 - Present\n- Built marketing sites with Vue and Angular for retail clients\n- Delivered a checkout redesign used by 1000 users\n\nSKILLS\nNext.js, React, Cypress, Vue, Angular, GraphQL, HTML\n\nEDUCATION\nB.Sc Computer Science, University of Mumbai, 2019",
+  "labels": {
+    "name": "Kiran Chopra",
+    "email": "kiran.chopra19@example.com",
+    "phone": "+91 78777 68991",
+    "skills": [
+      "Next.js",
+      "React",
+      "Cypress",
+      "Vue",
+      "Angular",
+      "GraphQL",
+      "HTML"
+    ],
+    "role": "Frontend Engineer",
+    "role_key": "frontend"
+  },
+  "quality": "average",
+  "level": "senior",
+  "experience_years": 5,
+  "expected_band": "average"
+}

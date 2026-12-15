@@ -1,0 +1,21 @@
+{
+  "id": "syn_021",
+  "text": "Harsh Rao\nharsh.rao21@example.com\n\nEXPERIENCE\nFrontend Developer, InsightLabs, 2024\n- Created Figma-to-code workflows.\n\nSKILLS\nGraphQL, Tailwind CSS, Svelte, Angular",
+  "labels": {
+    "name": "Harsh Rao",
+    "email": "harsh.rao21@example.com",
+    "phone": "",
+    "skills": [
+      "GraphQL",
+      "Tailwind CSS",
+      "Svelte",
+      "Angular"
+    ],
+    "role": "Frontend Developer",
+    "role_key": "frontend"
+  },
+  "quality": "weak",
+  "level": "fresher",
+  "experience_years": 0,
+  "expected_band": "weak"
+}

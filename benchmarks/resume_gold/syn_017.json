@@ -1,0 +1,25 @@
+{
+  "id": "syn_017",
+  "text": "Varun Menon\n\nvarun.menon17@example.com | +91 82530 40784\n\nSummary\nUI Engineer with 1 years of experience working on web applications and internal tools. Looking to deepen technical skills and contribute to larger systems.\n\nEXPERIENCE\nUI Engineer, WebScale, 2023 - Present\n- Built a React and TypeScript component library adopted by 5 product teams\n- Built marketing sites with Vue and Angular for retail clients\nUI Engineer, NexaTech, 2022 - 2023\n- Built marketing sites with Vue and Angular for retail clients\n- Led accessibility improvements that resolved 3 audit issues\n\nSKILLS\nGraphQL, CSS, Cypress, Next.js, Svelte, Tailwind CSS, Node.js, Angular\n\nEDUCATION\nB.Tech Computer Science, VIT Vellore, 2023",
+  "labels": {
+    "name": "Varun Menon",
+    "email": "varun.menon17@example.com",
+    "phone": "+91 82530 40784",
+    "skills": [
+      "GraphQL",
+      "CSS",
+      "Cypress",
+      "Next.js",
+      "Svelte",
+      "Tailwind CSS",
+      "Node.js",
+      "Angular"
+    ],
+    "role": "UI Engineer",
+    "role_key": "frontend"
+  },
+  "quality": "average",
+  "level": "junior",
+  "experience_years": 1,
+  "expected_band": "average"
+}

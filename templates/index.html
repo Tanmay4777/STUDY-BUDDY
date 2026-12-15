@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="{{ current_locale }}" class="no-js" data-theme="hub">
+<head>
+    <meta charset="UTF-8">
+    <script nonce="{{ csp_nonce() }}">document.documentElement.classList.replace('no-js', 'js');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ _("STUDY-BUDDY — Free Resume, Interview & DSA Prep for Students") }}</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+    <meta name="description" content="Free resume, interview and DSA prep for students: analyse your resume, practise 1,455 interview questions and 495 DSA problems, and plan your career — free — try the demo with no sign-up.">
+    <link rel="canonical" href="{{ request.base_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="STUDY-BUDDY">
+    <meta property="og:title" content="STUDY-BUDDY — Free resume, interview &amp; DSA prep for students">
+    <meta property="og:description" content="Analyse your resume, practise 1,455 interview questions and 495 DSA problems, and plan your career — free — try the demo with no sign-up.">
+    <meta property="og:image" content="{{ url_for('static', filename='img/social-preview.png', _external=True) }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="STUDY-BUDDY — Free resume, interview &amp; DSA prep for students">
+    <meta name="twitter:description" content="Analyse your resume, practise 1,455 interview questions and 495 DSA problems, and plan your career — free — try the demo with no sign-up.">
+    <meta name="twitter:image" content="{{ url_for('static', filename='img/social-preview.png', _external=True) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bento.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kinetic.css') }}">
+    <!-- UX-01 global mobile-overflow guard (audit fix, 2026-10-28):
+         same shared guard as templates/base.html — this template does
+         not extend base, so it carries its own copy. -->
+    <style>img, table, video, iframe, embed, object{max-width:100%}pre{max-width:100%;overflow-x:auto}html, body{overflow-x:clip}</style>
+    {# Structured data (Week 0 SEO): SoftwareApplication + FAQPage +
+       Organization + WebSite. All numbers are the site's real,
+       verified counts — see the FAQ answers and the hero trust line. #}
+    <script type="application/ld+json" nonce="{{ csp_nonce() }}">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "STUDY-BUDDY",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web",
+          "url": "{{ request.url_root }}",
+          "description": "Free resume, interview and DSA prep for students: resume analysis, mock interviews, aptitude and DSA practice, and research tools.",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+          "featureList": "Resume analysis, JD matching, mock interviews, DSA practice, aptitude practice, skill quizzes, learning roadmaps"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {"@type": "Question", "name": "Is STUDY-BUDDY really free?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every feature is free — resume analysis, mock interviews, DSA and aptitude practice, quizzes and roadmaps. There is no paid tier and no sign-up is needed for the demo."}},
+            {"@type": "Question", "name": "Do I need an account to try STUDY-BUDDY?",
+             "acceptedAnswer": {"@type": "Answer", "text": "No. The free demo works without an account and stores nothing. You only need an account to save your progress and track job applications."}},
+            {"@type": "Question", "name": "What does the resume analyser check?",
+             "acceptedAnswer": {"@type": "Answer", "text": "It scores your resume with transparent, rule-based feedback — skills, keywords, measurable achievements and ATS readability — and explains every point it awards or deducts, so you can see exactly why you got your score."}},
+            {"@type": "Question", "name": "How many DSA problems can I practise?",
+             "acceptedAnswer": {"@type": "Answer", "text": "495 problems from the Striver A2Z sheet with progress tracking, plus 132 curated problems with progressive hints. Progress is self-reported — you solve on the original platform; there is no built-in code judge. All free."}},
+            {"@type": "Question", "name": "Does STUDY-BUDDY work in Hindi?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Partly — Hindi currently covers the landing page and the shared navigation; other pages stay in English for now."}}
+          ]
+        },
+        {
+          "@type": "Organization",
+          "name": "STUDY-BUDDY",
+          "url": "{{ request.url_root }}",
+          "logo": "{{ url_for('static', filename='img/study-buddy-logo.png', _external=True) }}",
+          "sameAs": ["https://github.com/Vivek492005/STUDY-BUDDY"]
+        },
+        {
+          "@type": "WebSite",
+          "name": "STUDY-BUDDY",
+          "url": "{{ request.url_root }}"
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="sb-editorial">
+    <a class="skip-link" href="#main-content" style="position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:.75rem 1.25rem;z-index:9999;font-weight:700;">{{ _("Skip to main content") }}</a>
+    <style>.skip-link:focus{left:0}:focus-visible{outline:3px solid #c8ff2e;outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}</style>
+
+    {% set nav_active = 'hub' %}
+    {% include "_site_nav.html" %}
+
+    <main class="b-wrap" id="main-content" tabindex="-1">
+        <!-- HERO — Mode A editorial. No fake scores, no floating badges. -->
+        <section class="sb-hero" aria-label="Introduction">
+            <p class="sb-kicker">{{ _("Free & open source — for students") }}</p>
+            <div class="sb-hero-grid">
+                <h1 class="sb-display" aria-label="{{ _("Free resume, interview and DSA prep for students.") }}">
+                    <span class="sb-mask"><span>{{ _("Free resume,") }}</span></span>
+                    <span class="sb-mask"><span style="--sb-delay:90ms">{{ _("Interview,") }}</span></span>
+                    <span class="sb-mask"><span style="--sb-delay:180ms"><span class="sb-accent">{{ _("DSA prep") }}</span></span></span>
+                </h1>
+                <div class="sb-hero-visual">
+                    <img class="sb-hero-photo" src="{{ url_for('static', filename='img/hero-student-back.jpg') }}" alt="" aria-hidden="true">
+                    <svg class="sb-brush sb-brush--big" viewBox="0 0 300 400" fill="none" aria-hidden="true"><path d="M196 6 C 232 84, 176 148, 222 226 C 254 282, 214 344, 232 398 L 138 398 C 140 322, 184 262, 142 188 C 110 128, 152 58, 140 6 Z" fill="#2447ff"/></svg>
+                    <p class="sb-note sb-note--a">{{ _("Same you,") }}<br>{{ _("sharper future.") }}</p>
+                    <p class="sb-note sb-note--b">{{ _("Better skills.") }}<br>{{ _("Brighter opportunities.") }} →</p>
+                    <a class="sb-hero-card" href="{{ url_for('resume_home') }}">
+                        <span class="sb-hero-card-t"><b>{{ _("AI-Powered Resume Analysis") }}</b><span>{{ _("Get instant feedback") }}</span></span>
+                        <span class="sb-hero-card-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+            <div class="sb-hero-below">
+                <p class="sb-lede">{{ _("Your AI-powered study and career companion. Analyse a resume, practise interviews, solve DSA problems, and research with your own documents — in one place, with transparent feedback, not mystery scores.") }}</p>
+                <div class="sb-cta-row">
+                    <a class="sb-btn sb-btn--primary" href="{{ url_for('try_demo') }}">{{ _("Try the demo — no sign-up") }} →</a>
+                    <a class="sb-btn sb-btn--outline" href="{{ url_for('resume_home') }}">{{ _("Analyse my resume") }}</a>
+                    <a class="sb-btn sb-btn--outline" href="#tools">{{ _("Explore the tools") }}</a>
+                </div>
+            </div>
+            <div class="sb-trust">
+                <div>
+                    <p class="sb-trust-t"><b>{{ num_interview }}</b> interview questions · <b>{{ num_aptitude }}</b> aptitude questions · <b>{{ num_quiz }}</b> quiz questions · <b>{{ num_dsa }}</b> DSA problems — free &amp; open source</p>
+                </div>
+            </div>
+            <!-- P0-8 (Batch B, 2026-12-10): the live-traction showcase
+                 was removed. With single-digit registered users it
+                 displayed a wall of zeros — anti-social-proof on the
+                 landing page — and polled /api/traction every 60s
+                 from every visitor's browser. Honest proof stays in
+                 the .sb-trust line above (verified content counts).
+                 /api/traction itself remains for internal use,
+                 rate-limited and cached. Restore a usage showcase
+                 only when the numbers are worth showing. -->
+        </section>
+
+        <!-- Kinetic ticker — decorative; the tool list below is the accessible version. -->
+        <div class="sb-ticker" aria-hidden="true">
+            <div class="sb-ticker-track">
+                <span>Resume <i>→</i> Interviews <i>→</i> DSA <i>→</i> Research <i>→</i> Tracker <i>→</i> Learning <i>→</i></span>
+                <span>Resume <i>→</i> Interviews <i>→</i> DSA <i>→</i> Research <i>→</i> Tracker <i>→</i> Learning <i>→</i></span>
+            </div>
+        </div>
+
+        <!-- TOOLS — six real tools, not a 17-item advertisement grid. -->
+        <section class="sb-section" id="tools" aria-label="Tools">
+            <div class="sb-section-head">
+                <h2 class="sb-section-title">Start<br>working.</h2>
+                <p class="sb-section-note">Pick a tool and do the next useful thing. Every card links to a real, working route — no demo-only tiles.</p>
+            </div>
+            <div class="sb-tool-grid">
+                <a class="sb-tool sb-reveal" href="{{ url_for('resume_home') }}">
+                    <span class="sb-tool-num">01 / Resume</span>
+                    <span class="sb-tool-title">Resume<br>Studio</span>
+                    <p>Upload a resume, check it against a job description, and rewrite bullets.</p>
+                    <span class="sb-tool-link">Open Resume Studio →</span>
+                </a>
+                <a class="sb-tool sb-reveal" href="{{ url_for('interview_home') }}">
+                    <span class="sb-tool-num">02 / Practice</span>
+                    <span class="sb-tool-title">Mock<br>Interviews</span>
+                    <p>Practise with role-specific questions and get rubric-based feedback you can act on.</p>
+                    <span class="sb-tool-link">Start an interview →</span>
+                </a>
+                <a class="sb-tool sb-reveal" href="{{ url_for('dsa.dsa_home') }}">
+                    <span class="sb-tool-num">03 / Practice</span>
+                    <span class="sb-tool-title">DSA<br>Practice</span>
+                    <p>Solve problems by topic and difficulty, with hints and a diagnosis of your weak areas.</p>
+                    <span class="sb-tool-link">Solve problems →</span>
+                </a>
+                <a class="sb-tool sb-reveal" href="{{ url_for('research.research_home') }}">
+                    <span class="sb-tool-num">04 / Research</span>
+                    <span class="sb-tool-title">Research<br>Hub</span>
+                    <p>Ask questions of your own documents, build literature reviews, and format citations.</p>
+                    <span class="sb-tool-link">Open Research Hub →</span>
+                </a>
+                <a class="sb-tool sb-reveal" href="{{ url_for('career.tracker_board') }}">
+                    <span class="sb-tool-num">05 / Career</span>
+                    <span class="sb-tool-title">Application<br>Tracker</span>
+                    <p>Move every application from wishlist to offer, stage by stage, in one board.</p>
+                    <span class="sb-tool-link">Open the tracker →</span>
+                </a>
+                <a class="sb-tool sb-reveal" href="{{ url_for('practice') }}">
+                    <span class="sb-tool-num">06 / Practice</span>
+                    <span class="sb-tool-title">Practice<br>Hub</span>
+                    <p>Aptitude drills and STAR answers — all drills in one place.</p>
+                    <span class="sb-tool-link">Open Practice Hub →</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="sb-section" aria-label="How it works">
+            <div class="sb-section-head">
+                <h2 class="sb-section-title">Three<br>steps.</h2>
+                <p class="sb-section-note">No setup tour, no dashboard to decorate. The product is the work itself.</p>
+            </div>
+            <div class="sb-steps">
+                <div class="sb-step sb-reveal"><b>01 — Bring your work</b><p>Upload a resume, paste a job description, or pick a problem set. Your data stays in your account.</p></div>
+                <div class="sb-step sb-reveal"><b>02 — Get honest feedback</b><p>Keyword gaps, missing skills, and prioritised fixes — shown with the evidence, not hidden behind a single number.</p></div>
+                <div class="sb-step sb-reveal"><b>03 — Do the next thing</b><p>Rewrite a bullet, practise a weak topic, or move an application forward. Then come back and check again.</p></div>
+            </div>
+            <div class="sb-outline-band" data-sb-drift="0.03" aria-hidden="true">
+                <div class="sb-outline-stage">
+                    <span class="sb-grp"><span class="sb-outline-word sb-blk">P</span><span class="sb-outline-word sb-blk">R</span><span class="sb-outline-word sb-blk">A</span><span class="sb-outline-word sb-blk">C</span><span class="sb-outline-word sb-blk">T</span><span class="sb-outline-word sb-blk">I</span><span class="sb-outline-word sb-blk">C</span><span class="sb-outline-word sb-blk">E</span></span>
+                    <span class="sb-outline-word sb-blk sb-blk-arrow">→</span>
+                    <span class="sb-grp"><span class="sb-outline-word sb-blk">P</span><span class="sb-outline-word sb-blk">R</span><span class="sb-outline-word sb-blk">O</span><span class="sb-outline-word sb-blk">G</span><span class="sb-outline-word sb-blk">R</span><span class="sb-outline-word sb-blk">E</span><span class="sb-outline-word sb-blk">S</span><span class="sb-outline-word sb-blk">S</span></span>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="sb-cta-band sb-reveal" aria-label="Get started">
+            <h2 class="sb-section-title">Stop guessing.<br>Start matching.</h2>
+            <p>Free for students. Sign in with email or Google — your first resume analysis is two minutes away.</p>
+            <div class="sb-cta-row" style="margin-top:24px;">
+                <a class="sb-btn sb-btn--dark" href="{{ url_for('auth.register') }}">Create free account</a>
+                <a class="sb-btn sb-btn--outline" href="{{ url_for('auth.login') }}">Sign in</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="b-footer">
+        <div class="b-wrap b-foot-in">
+            <span>&copy; 2026 Study-Buddy</span>
+            <span>
+                Contact:
+                <a href="https://wa.me/917088343390" target="_blank" rel="noopener">💬 WhatsApp +91 7088343390</a>
+                <a href="mailto:vivekbartwal76@gmail.com">✉️ vivekbartwal76@gmail.com</a>
+                <a href="https://github.com/Vivek492005" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://instagram.com/studdy_buddy_v1" target="_blank" rel="noopener">Instagram</a>
+            </span>
+            <span>
+                <a href="{{ url_for('privacy') }}">Privacy</a>
+                <a href="{{ url_for('terms') }}">Terms</a>
+                <a href="{{ url_for('index') }}">Home</a>
+            </span>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/bento.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/kinetic.js') }}" defer></script>
+    {% include "_csp_beacon.html" %}
+    <script src="{{ url_for('static', filename='js/cursor.js') }}" defer></script>
+</body>
+</html>

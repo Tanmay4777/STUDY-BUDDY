@@ -1,0 +1,19 @@
+# Dev/test dependencies (OPS-01). Compile with:
+#   uv pip compile --generate-hashes --python-version 3.12 --output-file=requirements-dev.txt requirements-dev.in
+-r requirements.in
+pytest==9.1.1
+pytest-xdist==3.8.0
+ruff==0.17.1
+bandit==1.9.4
+pip-audit==2.10.1
+# GHSA-xmj3-9gf7-h52w in setuptools 84.0.0 (Windows wheel path escape):
+# pin 84.1.0 so the CI-env pip-audit stays clean (CI installs this file).
+setuptools==84.1.0
+pre-commit
+flask-migrate  # also in requirements.in (needed for flask db in prod)
+pytest-cov
+mypy
+hypothesis
+mutmut==3.8.0  # TEST-10
+
+playwright==1.64.0  # TEST-07 e2e (was missing — CI e2e step failed on the absent module)

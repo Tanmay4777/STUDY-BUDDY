@@ -1,0 +1,20 @@
+{
+  "id": "syn_032",
+  "text": "Rohit Kaur\nrohit.kaur32@example.com\n\nEXPERIENCE\nSoftware Engineer, Northwind, 2024\n- Built an e-commerce platform.\n\nSKILLS\nMongoDB, HTML, CSS",
+  "labels": {
+    "name": "Rohit Kaur",
+    "email": "rohit.kaur32@example.com",
+    "phone": "",
+    "skills": [
+      "MongoDB",
+      "HTML",
+      "CSS"
+    ],
+    "role": "Software Engineer",
+    "role_key": "fullstack"
+  },
+  "quality": "weak",
+  "level": "junior",
+  "experience_years": 2,
+  "expected_band": "weak"
+}

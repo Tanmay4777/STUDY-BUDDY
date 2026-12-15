@@ -1,0 +1,19 @@
+{
+  "id": "syn_022",
+  "text": "Lakshmi D'Souza\nlakshmi.dsouza22@example.com\nAspiring developer seeking opportunities.\nJavaScript, Node.js",
+  "labels": {
+    "name": "Lakshmi D'Souza",
+    "email": "lakshmi.dsouza22@example.com",
+    "phone": "",
+    "skills": [
+      "JavaScript",
+      "Node.js"
+    ],
+    "role": "Frontend Developer",
+    "role_key": "frontend"
+  },
+  "quality": "thin",
+  "level": "fresher",
+  "experience_years": 0,
+  "expected_band": "thin"
+}

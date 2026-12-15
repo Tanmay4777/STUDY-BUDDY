@@ -1,0 +1,22 @@
+{
+  "id": "syn_033",
+  "text": "Neha Malhotra\nneha.malhotra33@example.com\n\nEXPERIENCE\nFull Stack Developer, TechNova, 2024\n- Shipped a real-time notification system.\n\nSKILLS\nPython, MongoDB, JavaScript, Django, Next.js",
+  "labels": {
+    "name": "Neha Malhotra",
+    "email": "neha.malhotra33@example.com",
+    "phone": "",
+    "skills": [
+      "Python",
+      "MongoDB",
+      "JavaScript",
+      "Django",
+      "Next.js"
+    ],
+    "role": "Full Stack Developer",
+    "role_key": "fullstack"
+  },
+  "quality": "weak",
+  "level": "fresher",
+  "experience_years": 0,
+  "expected_band": "weak"
+}

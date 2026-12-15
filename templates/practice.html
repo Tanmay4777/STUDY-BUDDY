@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="{{ current_locale }}" class="no-js" data-theme="resume">
+<head>
+    <meta charset="UTF-8">
+    <script nonce="{{ csp_nonce() }}">document.documentElement.classList.replace('no-js', 'js');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prepare for interviews with company-specific questions and curated coding challenges from top tech companies.">
+    <title>Interview Practice | Study-Buddy</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bento.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/resume_style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kinetic.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+    <!-- UX-01 global mobile-overflow guard (audit fix, 2026-10-28):
+         same shared guard as templates/base.html — this template does
+         not extend base, so it carries its own copy. -->
+    <style>img, table, video, iframe, embed, object{max-width:100%}pre{max-width:100%;overflow-x:auto}html, body{overflow-x:clip}</style>
+    <style>
+    /* a11y: skip link (same rules as base.html) */
+    .skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:.75rem 1.25rem;z-index:9999;font-weight:700;border-radius:0 0 8px 0}
+    .skip-link:focus{left:0}
+    </style>
+</head>
+<body class="sb-app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="b-scroll-progress" data-scroll-progress aria-hidden="true"></div>
+    <div class="b-ambient" aria-hidden="true">
+        <div class="b-blob b-b1"></div>
+        <div class="b-blob b-b2"></div>
+        <div class="b-blob b-b3"></div>
+        <div class="b-gridlines"></div>
+    </div>
+
+    <!-- Navigation -->
+    {% set nav_active = 'practice' %}
+    {% include "_site_nav.html" %}
+
+    <main class="practice-page" id="main-content" tabindex="-1">
+        <div class="practice-container">
+            <!-- Header -->
+            <div class="dashboard-header b-reveal">
+                <h1>Interview <span class="b-grad">Practice Hub</span></h1>
+                <p class="summary-text">Prepare for your dream job with company-specific interview questions and curated coding challenges from top tech companies.</p>
+                {% if hub_stats %}
+                <p class="practice-stat-strip" aria-label="Interview bank size">
+                    <strong>{{ hub_stats.total_questions }}</strong> questions
+                    <span aria-hidden="true">·</span>
+                    <strong>{{ hub_stats.total_companies }}</strong> companies
+                    <span aria-hidden="true">·</span>
+                    <strong>{{ hub_stats.total_categories }}</strong> categories
+                    <span aria-hidden="true">·</span>
+                    every question ships with a rubric of what a strong answer covers
+                </p>
+                {% endif %}
+            </div>
+
+            <!-- Tabs -->
+            <div class="practice-tabs">
+                <button class="practice-tab active" data-tab="interview" id="tab-interview">
+                    Interview Questions
+                </button>
+                <button class="practice-tab" data-tab="coding" id="tab-coding">
+                    Coding Practice
+                </button>
+            </div>
+
+            <!-- ===== Interview Questions Tab ===== -->
+            <div class="tab-content active" id="content-interview">
+                <!-- Company Grid -->
+                {% set logo_map = {
+                    'Accenture': 'accenture',
+                    'Adobe': 'adobe',
+                    'Amazon': 'amazon',
+                    'Apple': 'apple',
+                    'Atlassian': 'atlassian',
+                    'Cisco': 'cisco',
+                    'Cognizant': 'cognizant',
+                    'Dropbox': 'dropbox',
+                    'Flipkart': 'flipkart',
+                    'Goldman Sachs': 'goldmansachs',
+                    'Google': 'google',
+                    'HCLTech': 'hcl',
+                    'Infosys': 'infosys',
+                    'Intuit': 'intuit',
+                    'LinkedIn': 'linkedin',
+                    'Mastercard': 'mastercard',
+                    'Meta': 'meta',
+                    'Microsoft': 'microsoft',
+                    'Netflix': 'netflix',
+                    'NVIDIA': 'nvidia',
+                    'Oracle': 'oracle',
+                    'PayPal': 'paypal',
+                    'Paytm': 'paytm',
+                    'PhonePe': 'phonepe',
+                    'Razorpay': 'razorpay',
+                    'Salesforce': 'salesforce',
+                    'Samsung': 'samsung',
+                    'Stripe': 'stripe',
+                    'Swiggy': 'swiggy',
+                    'TCS': 'tcs',
+                    'Uber': 'uber',
+                    'Visa': 'visa',
+                    'Walmart': 'walmart',
+                    'Wipro': 'wipro',
+                    'Zerodha': 'zerodha',
+                    'Zomato': 'zomato',
+                    'Zoho': 'zoho'
+                } %}
+                <div class="practice-search">
+                    <label class="sr-only" for="interviewCompanySearch">Search companies</label>
+                    <input type="search" id="interviewCompanySearch" placeholder="Search companies… (try Google, Flipkart, Paytm)"
+                           autocomplete="off">
+                </div>
+                <div class="company-grid" id="interviewCompanyGrid">
+                    {% for company in companies_interview %}
+                    <div class="company-card b-card b-card--lite" data-company="{{ company }}">
+                        <div class="company-logo">
+                            {% set slug = logo_map.get(company.strip()) %}
+                            {% if slug %}
+                                {# Brand logos used to load from a third-party icon CDN; removed for CSP self-hosting. Letter avatar matches what logoFallback() in bento.js renders when a logo fails. logo_map is retained so a future self-hosted logo pass can reuse the slugs. #}
+                                <div class="logo-fallback" aria-hidden="true">{{ company.strip()[0]|upper }}</div>
+                            {% else %}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="width:2rem;height:2rem;opacity:.7"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg>
+                            {% endif %}
+                        </div>
+                        <div class="company-name">{{ company }}</div>
+                        <div class="company-count">
+                            {% if company_stats.get(company) %}
+                                {{ company_stats[company].total }} questions
+                            {% endif %}
+                        </div>
+                        {% if company_stats.get(company) and company_stats[company].top_categories %}
+                        <div class="company-focus">{{ company_stats[company].top_categories|join(' · ') }}</div>
+                        {% endif %}
+                        <a class="company-mock-link" href="{{ url_for('interview_home') }}">Start mock →</a>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-bar" id="interviewFilters" style="display: none;">
+                    <select class="filter-select" id="interviewCategoryFilter" aria-label="Filter interview questions by category">
+                        <option value="">All Categories</option>
+                        <option value="Behavioral">Behavioral</option>
+                        <option value="Technical">Technical</option>
+                        <option value="DSA">DSA</option>
+                        <option value="System Design">System Design</option>
+                        <option value="HR">HR</option>
+                        <option value="Puzzles">Puzzles</option>
+                    </select>
+                    <select class="filter-select" id="interviewDifficultyFilter" aria-label="Filter interview questions by difficulty">
+                        <option value="">All Difficulties</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+
+                <!-- Questions List -->
+                <div class="questions-container" id="interviewQuestions"></div>
+            </div>
+
+            <!-- ===== Coding Practice Tab ===== -->
+            <div class="tab-content" id="content-coding">
+                <h3 style="margin-bottom: 1.5rem;">Select a Company</h3>
+
+                <!-- Company Grid -->
+                <div class="company-grid" id="codingCompanyGrid">
+                    {% for company in companies_coding %}
+                    <div class="company-card b-card b-card--lite" data-company="{{ company }}">
+                        <div class="company-logo">
+                            {% set slug = logo_map.get(company.strip()) %}
+                            {% if slug %}
+                                {# Brand logos used to load from a third-party icon CDN; removed for CSP self-hosting. Letter avatar matches what logoFallback() in bento.js renders when a logo fails. #}
+                                <div class="logo-fallback" aria-hidden="true">{{ company.strip()[0]|upper }}</div>
+                            {% else %}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="width:2rem;height:2rem;opacity:.7"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg>
+                            {% endif %}
+                        </div>
+                        <div class="company-name">{{ company }}</div>
+                        <div class="company-count">
+                            {% if coding_stats.get(company) %}
+                                {{ coding_stats[company].total }} problems
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-bar" id="codingFilters" style="display: none;">
+                    <select class="filter-select" id="codingTopicFilter" aria-label="Filter coding problems by topic">
+                        <option value="">All Topics</option>
+                        {% for topic in topics %}
+                        <option value="{{ topic }}">{{ topic }}</option>
+                        {% endfor %}
+                    </select>
+                    <select class="filter-select" id="codingDifficultyFilter" aria-label="Filter coding problems by difficulty">
+                        <option value="">All Difficulties</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+
+                <!-- Coding Questions List -->
+                <div class="questions-container" id="codingQuestions"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="b-footer">
+        <div class="b-wrap b-foot-in">
+            <span>&copy; 2026 Study-Buddy</span>
+            <span>
+                <a href="{{ url_for('privacy') }}">Privacy</a>
+                <a href="{{ url_for('terms') }}">Terms</a>
+                <a href="{{ url_for('index') }}">Home</a>
+            </span>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/resume_script.js') }}"></script>
+    <script nonce="{{ csp_nonce() }}">
+        // ---- Practice Page Logic ----
+        let currentInterviewCompany = null;
+        let currentCodingCompany = null;
+        let interviewData = [];
+        let codingData = [];
+
+        // Tab switching
+        document.querySelectorAll('.practice-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.practice-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById('content-' + tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        // ---- Interview Questions ----
+        function filterInterviewCompanies(query) {
+            const q = (query || '').trim().toLowerCase();
+            document.querySelectorAll('#interviewCompanyGrid .company-card').forEach(card => {
+                card.style.display = (!q || (card.dataset.company || '').toLowerCase().includes(q)) ? '' : 'none';
+            });
+        }
+
+        async function selectInterviewCompany(company) {
+            currentInterviewCompany = company;
+            
+            // Highlight selected card
+            document.querySelectorAll('#interviewCompanyGrid .company-card').forEach(card => {
+                card.classList.toggle('selected', card.dataset.company === company);
+            });
+
+            // Show filters
+            document.getElementById('interviewFilters').style.display = 'flex';
+
+            // Fetch questions
+            try {
+                const res = await fetch(`/api/interview-questions/${encodeURIComponent(company)}`);
+                interviewData = await res.json();
+                renderInterviewQuestions(interviewData);
+            } catch (err) {
+                console.error('Error fetching interview questions:', err);
+            }
+        }
+
+        function filterInterviewQuestions() {
+            const category = document.getElementById('interviewCategoryFilter').value;
+            const difficulty = document.getElementById('interviewDifficultyFilter').value;
+
+            let filtered = interviewData;
+            if (category) filtered = filtered.filter(q => q.category === category);
+            if (difficulty) filtered = filtered.filter(q => q.difficulty === difficulty);
+
+            renderInterviewQuestions(filtered);
+        }
+
+        function renderInterviewQuestions(questions) {
+            const container = document.getElementById('interviewQuestions');
+            
+            if (!questions.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="width:1.6rem;height:1.6rem;opacity:.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+                        <p>No questions found for this filter. Try adjusting your filters.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = questions.map((q, i) => `
+                <div class="practice-question-card" style="animation: fadeInUp 0.4s ease ${i * 0.05}s both;">
+                    <span class="question-difficulty difficulty-${q.difficulty}">${q.difficulty}</span>
+                    <div class="question-content">
+                        <h4>${q.question}</h4>
+                        <div class="question-meta">
+                            <span>${q.category}</span>
+                            <span>${q.company}</span>
+                            ${q.time_minutes ? `<span>~${q.time_minutes} min</span>` : ''}
+                        </div>
+                        ${(q.key_points || []).length ? `
+                        <details class="question-rubric">
+                            <summary>What a strong answer covers</summary>
+                            <ul>${q.key_points.map(kp => `<li>${kp}</li>`).join('')}</ul>
+                        </details>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ---- Coding Practice ----
+        async function selectCodingCompany(company) {
+            currentCodingCompany = company;
+            
+            // Highlight selected card
+            document.querySelectorAll('#codingCompanyGrid .company-card').forEach(card => {
+                card.classList.toggle('selected', card.dataset.company === company);
+            });
+
+            // Show filters
+            document.getElementById('codingFilters').style.display = 'flex';
+
+            // Fetch questions
+            try {
+                const res = await fetch(`/api/coding-practice/${encodeURIComponent(company)}`);
+                codingData = await res.json();
+                renderCodingQuestions(codingData);
+            } catch (err) {
+                console.error('Error fetching coding questions:', err);
+            }
+        }
+
+        function filterCodingQuestions() {
+            const topic = document.getElementById('codingTopicFilter').value;
+            const difficulty = document.getElementById('codingDifficultyFilter').value;
+
+            let filtered = codingData;
+            if (topic) filtered = filtered.filter(q => q.topic === topic);
+            if (difficulty) filtered = filtered.filter(q => q.difficulty === difficulty);
+
+            renderCodingQuestions(filtered);
+        }
+
+        function renderCodingQuestions(questions) {
+            const container = document.getElementById('codingQuestions');
+            
+            if (!questions.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="width:1.6rem;height:1.6rem;opacity:.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+                        <p>No problems found. Try adjusting your filters.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = questions.map((q, i) => `
+                <div class="practice-question-card" style="animation: fadeInUp 0.4s ease ${i * 0.05}s both;">
+                    <span class="question-difficulty difficulty-${q.difficulty}">${q.difficulty}</span>
+                    <div class="question-content">
+                        <h4>${q.question}</h4>
+                        <div class="question-meta">
+                            <span>${q.topic}</span>
+                            <span>${q.company}</span>
+                        </div>
+                    </div>
+                    <a href="${q.link}" target="_blank" rel="noopener noreferrer" class="question-link">
+                        Solve →
+                    </a>
+                </div>
+            `).join('');
+        }
+        // CSP: listeners replacing inline event-handler attributes.
+        document.getElementById('interviewCompanySearch').addEventListener('input', function (e) { filterInterviewCompanies(e.target.value); });
+        document.querySelectorAll('#interviewCompanyGrid .company-card').forEach(function (card) { card.addEventListener('click', function () { selectInterviewCompany(card.dataset.company); }); });
+        document.querySelectorAll('#codingCompanyGrid .company-card').forEach(function (card) { card.addEventListener('click', function () { selectCodingCompany(card.dataset.company); }); });
+        document.querySelectorAll('.company-mock-link').forEach(function (a) { a.addEventListener('click', function (e) { e.stopPropagation(); }); });
+        document.getElementById('interviewCategoryFilter').addEventListener('change', filterInterviewQuestions);
+        document.getElementById('interviewDifficultyFilter').addEventListener('change', filterInterviewQuestions);
+        document.getElementById('codingTopicFilter').addEventListener('change', filterCodingQuestions);
+        document.getElementById('codingDifficultyFilter').addEventListener('change', filterCodingQuestions);
+    </script>
+
+    <script src="{{ url_for('static', filename='js/bento.js') }}" defer></script>
+    {% include "_csp_beacon.html" %}
+    <script src="{{ url_for('static', filename='js/cursor.js') }}" defer></script>
+</body>
+</html>

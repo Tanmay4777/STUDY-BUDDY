@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Create Account | Study-Buddy{% endblock %}
+{% block content %}
+<div class="b-card b-card--form b-narrow b-reveal" style="margin-top:2.5rem;">
+    <h1 style="font-family:'Outfit',sans-serif;font-size:2rem;margin-bottom:.5rem;">Create your <span class="b-grad">account</span></h1>
+    <p style="color:var(--b-muted);margin-bottom:1.8rem;">Save resume analyses, track career goals, and keep research sessions &mdash; free for students.</p>
+    {% if error %}<div class="b-flash b-flash--error" role="alert">{{ error }}</div>{% endif %}
+    <form method="POST" action="{{ url_for('auth.register') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="b-field">
+            <label class="b-label" for="name">Full name</label>
+            <input class="b-input" type="text" id="name" name="name" placeholder="Aarav Sharma" required value="{{ request.form.get('name', '') }}">
+        </div>
+        <div class="b-field">
+            <label class="b-label" for="email">Email</label>
+            <input class="b-input" type="email" id="email" name="email" placeholder="you@college.edu" required value="{{ request.form.get('email', '') }}">
+        </div>
+        <div class="b-field">
+            <label class="b-label" for="password">Password <span style="color:var(--b-muted);font-weight:400;">(min 10 characters)</span></label>
+            <input class="b-input" type="password" id="password" name="password" placeholder="••••••••" required minlength="10">
+        </div>
+        <div style="margin:.9rem 0;">
+            <label style="display:flex;gap:.5rem;align-items:flex-start;font-size:.9rem;">
+                <input type="checkbox" name="age_confirm" value="1" required style="margin-top:.2rem;">
+                <span>I confirm I am at least 13 years old. If under 18, I have had a parent/guardian review the <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a> with me.</span>
+            </label>
+        </div>
+        <button type="submit" class="b-btn b-btn--primary" style="width:100%;padding:.9rem;font-size:1rem;">Create Account</button>
+    </form>
+    {% if google_configured %}
+    <div style="display:flex;align-items:center;gap:1rem;margin:1.4rem 0 0;color:var(--b-muted);font-size:.85rem;">
+        <span style="flex:1;border-top:1px solid var(--b-border);"></span> or <span style="flex:1;border-top:1px solid var(--b-border);"></span>
+    </div>
+    <a href="{{ url_for('google_login') }}" class="b-btn" style="display:flex;align-items:center;justify-content:center;gap:.7rem;margin-top:1.2rem;background:#ffffff;color:#1f2937;text-decoration:none;font-weight:600;width:100%;">
+        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
+        Continue with Google
+    </a>
+    {% endif %}
+    <p style="margin-top:1.4rem;color:var(--b-muted);font-size:.92rem;text-align:center;">Already have an account? <a href="{{ url_for('auth.login') }}" style="color:var(--b-a3);font-weight:600;">Log in</a></p>
+</div>
+{% endblock %}

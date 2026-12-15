@@ -1,0 +1,1340 @@
+{% extends "base.html" %}
+
+{% block title %}Study-Buddy Labs | Study-Buddy{% endblock %}
+
+{% block head %}
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<style>
+  /* ---- Study-Buddy Labs layout (page-specific) ---- */
+  .lab-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 28px;
+  }
+  /* Lab Phase 1 mobile fix: grid items default to min-width auto
+     (= min-content), so the 1fr track expanded to the full pills row
+     + card grid (~5460px) on narrow screens. min-width 0 lets both
+     columns shrink; the pills row scrolls inside the aside instead. */
+  .lab-layout > * { min-width: 0; }
+  .lab-side {
+    position: sticky;
+    top: 84px;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    padding: 20px;
+  }
+  .lab-side h2 { font-size: 0.95rem; margin: 0 0 12px; letter-spacing: 0.02em; }
+  .lab-pills { display: flex; flex-direction: column; gap: 6px; }
+  .lab-pill {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    width: 100%; text-align: left; cursor: pointer;
+    background: transparent; border: 1px solid transparent; border-radius: 10px;
+    color: var(--b-text); font: inherit; font-size: 0.88rem; font-weight: 500;
+    padding: 8px 12px; transition: background 0.15s, border-color 0.15s;
+  }
+  .lab-pill:hover { background: rgba(255, 255, 255, 0.05); }
+  .lab-pill.b-active {
+    background: var(--b-accent-soft); border-color: var(--b-accent-border);
+    color: var(--b-a3); font-weight: 700;
+  }
+  .lab-count {
+    font-size: 0.72rem; font-weight: 700; color: var(--b-a3);
+    background: var(--b-accent-soft); border: 1px solid var(--b-accent-border);
+    border-radius: 999px; padding: 1px 9px; flex-shrink: 0;
+  }
+  .lab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+  }
+  .lab-card { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .lab-card h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+  .lab-card p.lab-desc { margin: 0; font-size: 0.88rem; opacity: 0.78; line-height: 1.55; flex: 1; }
+  .lab-form { display: none; border-top: 1px solid var(--b-border); padding-top: 16px; margin-top: 4px; }
+  .lab-form.b-open { display: block; }
+  .lab-hint { display: block; font-size: 0.75rem; opacity: 0.65; margin-top: 4px; }
+  .lab-req { color: #f87171; font-weight: 700; }
+  .lab-checkrow { display: flex; align-items: center; gap: 10px; }
+  .lab-checkrow .b-label { margin-bottom: 0; }
+  .lab-fieldset { border: 1px solid var(--b-border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .lab-rows { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .lab-row { border: 1px solid var(--b-border); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .lab-row-head { display: flex; justify-content: space-between; align-items: center; }
+  .lab-row-title { font-size: 0.78rem; font-weight: 700; opacity: 0.7; }
+  .lab-subgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lab-subgrid .b-field { margin: 0; }
+  .lab-addrow { align-self: flex-start; margin-top: 4px; }
+  @media (max-width: 640px) { .lab-subgrid { grid-template-columns: 1fr; } }
+  .lab-result { margin-top: 14px; }
+  .lab-pre {
+    background: rgba(0, 0, 0, 0.35); border: 1px solid var(--b-border);
+    border-radius: 12px; padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+    max-height: 420px; overflow: auto; margin: 10px 0 0; color: var(--b-text);
+  }
+  .lab-spinner {
+    display: inline-block; width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--b-border); border-top-color: var(--b-a1);
+    animation: lab-spin 0.7s linear infinite; vertical-align: -3px; margin-right: 8px;
+  }
+  @keyframes lab-spin { to { transform: rotate(360deg); } }
+  .lab-status { font-size: 0.88rem; opacity: 0.7; margin: 14px 2px 0; }
+  .lab-example-btn { margin-top: 8px; }
+  .lab-json-ok { color: #4ade80; }
+  .lab-json-bad { color: #f87171; }
+  .lab-empty { grid-column: 1 / -1; text-align: center; padding: 48px 20px; }
+  .lab-search { max-width: 420px; margin-top: 18px; }
+  .lab-hero-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+  @media (max-width: 960px) {
+    .lab-layout { grid-template-columns: 1fr; }
+    .lab-side { position: static; max-height: none; overflow: visible; }
+    .lab-pills { flex-direction: row; overflow-x: auto; padding-bottom: 6px; }
+    .lab-pill { width: auto; white-space: nowrap; flex-shrink: 0; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="b-section">
+  <div class="b-card b-card--hero">
+    <div class="b-pill">Power tools</div>
+    <h1 class="b-hero-title">Study-Buddy Labs <span class="beta-badge">BETA</span></h1>
+    <p class="b-lede"><span id="lab-hero-count">{{ lab_tool_count }}</span> power tools across {{ lab_feature_count }} features — every ultimate enhancement, runnable right here.</p>
+    <div class="lab-search">
+      <label class="b-label" for="lab-search">Search tools</label>
+      <input type="text" id="lab-search" class="b-input" placeholder="Search by name, description or feature…" autocomplete="off">
+    </div>
+    <div id="lab-intent" aria-live="polite"></div>
+    <div class="lab-hero-meta">
+      <span class="b-tag" id="lab-live-count">Loading…</span>
+    </div>
+  </div>
+
+  <div class="b-card b-card--lite" id="my-lab" style="margin-top: 24px;">
+    <h2>My Lab</h2>
+    <p class="lab-desc">Your private run history, saved outputs and favourite tools. Runs are never shared with anyone.</p>
+    <div id="lab-favs" aria-live="polite"></div>
+    <div id="lab-history" aria-live="polite"></div>
+    <button id="lab-export-history" class="b-btn b-btn--sm b-btn--ghost" type="button">Export history</button>
+    <button id="lab-clear-history" class="b-btn b-btn--sm b-btn--ghost" type="button">Delete all history</button>
+  </div>
+
+  <div class="b-card b-card--lite" id="lab-paths" style="margin-top: 24px;">
+    <h2>Guided paths</h2>
+    <p class="lab-desc">Step-by-step paths through the Lab. Tool steps are verified by a real run; finishing a path earns 25 XP once.</p>
+    {% for p in lab_paths %}
+    <div style="margin-bottom: 10px;">
+      <a href="/ultimate/paths/{{ p.id }}">{{ p.title }}</a>
+      <span class="lab-desc"> — {{ p.tagline }} ({{ p.done }} of {{ p.total }} steps done{% if p.completed %}, complete{% endif %})</span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="b-card b-card--lite" id="lab-rooms" style="margin-top: 24px;">
+    <h2>Feature rooms</h2>
+    <p class="lab-desc">One room per feature: overview, guided workflow, and where outputs go.</p>
+    {% for r in lab_rooms %}
+    <div style="margin-bottom: 6px;">
+      <a href="/ultimate/rooms/{{ r.slug }}">{{ r.feature }}</a>
+      <span class="lab-desc"> ({{ r.tool_count }} tools)</span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="lab-layout">
+    <aside class="lab-side b-card b-card--lite" aria-label="Feature filters">
+      <h2>Features</h2>
+      <div class="lab-pills" id="lab-pills" role="listbox" aria-label="Filter tools by feature"></div>
+    </aside>
+    <div>
+      <div id="lab-status" class="lab-status" aria-live="polite"></div>
+      <div id="lab-grid" class="lab-grid"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script nonce="{{ csp_nonce() }}">
+/* Study-Buddy Labs: dynamic tool grid. XSS-safe: textContent only, no innerHTML with API data. */
+(function () {
+    'use strict';
+
+    var TOOLS_URL = '/api/ultimate/tools';
+    function runUrl(id) { return '/api/ultimate/run/' + encodeURIComponent(id); }
+
+    var grid = document.getElementById('lab-grid');
+    var pillsBox = document.getElementById('lab-pills');
+    var statusEl = document.getElementById('lab-status');
+    var searchInput = document.getElementById('lab-search');
+    var heroCount = document.getElementById('lab-hero-count');
+    var liveCount = document.getElementById('lab-live-count');
+
+    var state = {
+        tools: [],
+        features: [],
+        activeFeature: 'all',
+        query: '',
+        formsBuilt: {}
+    };
+
+    function el(tag, cls, text) {
+        var node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+    }
+
+    /* Exact CSRF pattern used across this codebase (see static/js/aptitude.js). */
+    function csrfHeaders(extra) {
+        var headers = extra || {};
+        var m = document.querySelector('meta[name="csrf-token"]');
+        if (m) headers['X-CSRFToken'] = m.getAttribute('content');
+        return headers;
+    }
+
+    function setStatus(msg) { statusEl.textContent = msg; }
+
+    function copyText(text, btn) {
+        function done(ok) {
+            var original = btn.textContent;
+            btn.textContent = ok ? 'Copied!' : 'Copy failed';
+            setTimeout(function () { btn.textContent = original; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        } else {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { done(document.execCommand('copy')); } catch (e) { done(false); }
+            document.body.removeChild(ta);
+        }
+    }
+
+    function buildPills() {
+        pillsBox.innerHTML = '';
+        var frag = document.createDocumentFragment();
+        frag.appendChild(makePill('all', 'All', state.tools.length));
+        state.features.forEach(function (f) {
+            var n = state.tools.filter(function (t) { return t.feature === f; }).length;
+            frag.appendChild(makePill(f, f, n));
+        });
+        pillsBox.appendChild(frag);
+    }
+
+    function makePill(key, label, count) {
+        var btn = el('button', 'lab-pill' + (state.activeFeature === key ? ' b-active' : ''));
+        btn.type = 'button';
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', state.activeFeature === key ? 'true' : 'false');
+        var name = el('span', null, label);
+        var c = el('span', 'lab-count', String(count));
+        btn.appendChild(name);
+        btn.appendChild(c);
+        btn.addEventListener('click', function () {
+            state.activeFeature = key;
+            buildPills();
+            applyFilters();
+        });
+        return btn;
+    }
+
+    function matches(tool) {
+        if (state.activeFeature !== 'all' && tool.feature !== state.activeFeature) return false;
+        var q = state.query.trim().toLowerCase();
+        if (!q) return true;
+        return (tool.name || '').toLowerCase().indexOf(q) !== -1 ||
+               (tool.description || '').toLowerCase().indexOf(q) !== -1 ||
+               (tool.feature || '').toLowerCase().indexOf(q) !== -1;
+    }
+
+    function applyFilters() {
+        grid.innerHTML = '';
+        var frag = document.createDocumentFragment();
+        var shown = 0;
+        state.tools.forEach(function (tool) {
+            if (!matches(tool)) return;
+            shown++;
+            frag.appendChild(toolCard(tool));
+        });
+        if (shown === 0) {
+            var empty = el('div', 'b-card b-card--lite lab-empty');
+            empty.appendChild(el('h3', null, 'No tools match'));
+            empty.appendChild(el('p', 'lab-desc', 'Try a different search term or feature filter.'));
+            frag.appendChild(empty);
+        }
+        grid.appendChild(frag);
+        setStatus('Showing ' + shown + ' of ' + state.tools.length + ' tools');
+    }
+
+    function toolCard(tool) {
+        var card = el('article', 'b-card b-card--lite lab-card');
+        card.setAttribute('data-tool-id', tool.id || '');
+        card.appendChild(el('span', 'b-tag', tool.feature || 'Tool'));
+        card.appendChild(el('h3', null, tool.name || tool.id || 'Untitled tool'));
+        card.appendChild(el('p', 'lab-desc', tool.description || ''));
+
+        var toggle = el('button', 'b-btn b-btn--sm', 'Open tool');
+        toggle.type = 'button';
+        toggle.setAttribute('aria-expanded', 'false');
+
+        var formWrap = el('div', 'lab-form');
+        var resultBox = el('div', 'lab-result');
+        resultBox.setAttribute('aria-live', 'polite');
+
+        toggle.addEventListener('click', function () {
+            var opening = !formWrap.classList.contains('b-open');
+            if (opening && !state.formsBuilt[tool.id]) {
+                buildForm(tool, formWrap, resultBox, toggle);
+                state.formsBuilt[tool.id] = true;
+            }
+            formWrap.classList.toggle('b-open', opening);
+            toggle.textContent = opening ? 'Close tool' : 'Open tool';
+            toggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        });
+
+        card.appendChild(toggle);
+        card.appendChild(formWrap);
+        card.appendChild(resultBox);
+        return card;
+    }
+
+    /* ONE generic structured-form renderer (P1 Labs UX). The server ships
+       tool.form.fields, derived from the tool's pydantic schema (migrated
+       tools) or its legacy field defs (the rest); this renderer turns each
+       schema field into the right control. If a tool ever arrives without
+       a form, legacyToForm converts its legacy field defs with the same
+       rules. Payload keys and wire shapes are unchanged from the old
+       raw-JSON textarea flow: strings stay strings, numbers stay numbers,
+       "lines" become arrays, and object/json fields are JSON.parsed before
+       sending — the user just no longer writes the JSON by hand. */
+    function legacyToForm(tool) {
+        var fields = (Array.isArray(tool.fields) ? tool.fields : []).map(function (f) {
+            var entry = { name: f.name || '', label: f.label || f.name || 'Field',
+                          kind: 'string', required: !!f.required };
+            var type = f.type || 'text';
+            if (f.json) {
+                var label = f.label || '';
+                var m = /\{([^{}]*)\}/.exec(label);
+                var keys = [];
+                if (m) {
+                    keys = m[1].split(',').map(function (p) {
+                        return p.split(':')[0].trim().replace(/^['"]|['"]$/g, '');
+                    }).filter(function (k) { return k.length > 0; });
+                }
+                if (/array/i.test(label)) {
+                    entry.kind = 'json';
+                    entry.hint = 'JSON array';
+                } else if (keys.length) {
+                    entry.kind = 'object';
+                } else {
+                    entry.kind = 'json';
+                    entry.hint = 'JSON format';
+                }
+                if (keys.length) {
+                    entry.keys = keys;
+                    var skel = {};
+                    keys.forEach(function (k) { skel[k] = ''; });
+                    entry.example = JSON.stringify(/array/i.test(label) ? [skel] : skel, null, 2);
+                }
+            } else if (type === 'textarea') {
+                entry.kind = 'text';
+            } else if (type === 'number') {
+                entry.kind = 'number';
+            } else if (type === 'select') {
+                entry.kind = 'enum';
+                entry.options = (Array.isArray(f.options) ? f.options : []).map(function (o) {
+                    if (o !== null && typeof o === 'object') {
+                        return String(o.value !== undefined ? o.value : (o.id !== undefined ? o.id : (o.label || '')));
+                    }
+                    return String(o);
+                });
+            } else if (type === 'checkbox') {
+                entry.kind = 'boolean';
+            }
+            return entry;
+        });
+        return { source: 'legacy-fallback', fields: fields };
+    }
+
+    function checkJson(textarea, note, kind) {
+        var raw = (textarea.value || '').trim();
+        if (!raw) {
+            note.textContent = '';
+            note.style.display = 'none';
+            return;
+        }
+        note.style.display = '';
+        try {
+            var parsed = JSON.parse(raw);
+            if (kind === 'object' && (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed))) {
+                throw new Error('not an object');
+            }
+            note.textContent = 'Valid JSON ✓';
+            note.className = 'lab-hint lab-json-ok';
+        } catch (e) {
+            note.textContent = kind === 'object' ? 'Must be a valid JSON object.' : 'Not valid JSON yet.';
+            note.className = 'lab-hint lab-json-bad';
+        }
+    }
+
+    /* ---- Eval 3: structured controls for object/json fields ----
+       Object/json schema fields render as typed controls instead of
+       raw-JSON textareas: per-key inputs for single objects, repeatable
+       rows for arrays of objects, (name, value) rows for dynamic-key
+       dicts. The submitted payload keeps the exact shape the old
+       hand-written JSON produced — the user just no longer writes JSON. */
+
+    var LAB_LONG_KEYS = /(text|description|notes|abstract|feedback|context|answer|evidence|summary|question|why|where|bio|message|comment|eligibility)$/i;
+    var LAB_NUMBER_KEYS = /(score|weeks|days_left|sent|callbacks|streak|wrong|right|stars|count|pct|lpa|price|amount|seconds|minutes|hours|limit|top_n|year|qty|quantity|_xp|_taken|number)$/i;
+    var LAB_LIST_KEYS = /^(skills|authors|topics|tags|keywords|items|bullets|competencies|citations|chunks|strengths|weaknesses|goals)$/i;
+
+    function labUid() { return Math.random().toString(36).slice(2); }
+
+    function labIsArray(f) {
+        /* Server ships is_array from the label ("JSON array of {...}");
+           the legacy fallback only has a hint string to go on. */
+        if (f.is_array) return true;
+        return /array/i.test(f.hint || '');
+    }
+
+    function labKeyType(f, key) {
+        var t = (f.key_types || {})[key];
+        if (t) return t;
+        if (LAB_LIST_KEYS.test(key)) return 'lines';
+        if (LAB_NUMBER_KEYS.test(key)) return 'number';
+        if (LAB_LONG_KEYS.test(key)) return 'textarea';
+        return 'text';
+    }
+
+    function labKeyLabel(f, key) {
+        var l = (f.key_labels || {})[key];
+        if (l) return l;
+        return key.replace(/_/g, ' ').replace(/^\w/, function (c) { return c.toUpperCase(); });
+    }
+
+    /* -> {empty:true} | {value} | {error}. Text inputs mirror hand-written
+       JSON: "true"/"false" become booleans, numeric strings become numbers. */
+    function labCoerce(raw, inputType) {
+        if (inputType === 'number') {
+            var s = String(raw == null ? '' : raw).trim();
+            if (!s) return { empty: true };
+            var n = Number(s);
+            return isNaN(n) ? { error: 'must be a number' } : { value: n };
+        }
+        var s2 = String(raw == null ? '' : raw).trim();
+        if (!s2) return { empty: true };
+        if (/^(true|false)$/i.test(s2)) return { value: /^true$/i.test(s2) };
+        if (/^-?\d+(\.\d+)?$/.test(s2)) return { value: Number(s2) };
+        return { value: s2 };
+    }
+
+    /* One typed control for a single object key. Returns {node, get}. */
+    function labKeyControl(f, key, uid) {
+        var type = labKeyType(f, key);
+        var labelText = labKeyLabel(f, key);
+        if (type === 'bool') {
+            var row = el('div', 'lab-checkrow');
+            var cb = el('input', 'b-check');
+            cb.type = 'checkbox';
+            cb.id = uid;
+            var lb = el('label', 'b-label', labelText);
+            lb.setAttribute('for', uid);
+            row.appendChild(cb);
+            row.appendChild(lb);
+            return { node: row, get: function () { return { value: !!cb.checked, isBool: true }; } };
+        }
+        if (type === 'rows') {
+            var holder = el('div', 'b-field');
+            holder.appendChild(el('span', 'b-label', labelText));
+            var sub = labRowsEditor({
+                keys: ((f.sub_keys || {})[key]) || [],
+                key_types: ((f.key_sub_types || {})[key]) || {},
+                key_labels: f.key_labels || {}
+            }, uid);
+            holder.appendChild(sub.node);
+            return { node: holder, get: sub.get };
+        }
+        var wrap = el('div', 'b-field');
+        var lb2 = el('label', 'b-label', labelText);
+        lb2.setAttribute('for', uid);
+        var input;
+        if (type === 'lines' || type === 'textarea') {
+            input = el('textarea', 'b-textarea');
+            input.rows = type === 'lines' ? 2 : 3;
+        } else {
+            input = el('input', 'b-input');
+            input.type = type === 'number' ? 'number' : 'text';
+            if (type === 'number') input.inputMode = 'decimal';
+        }
+        input.id = uid;
+        wrap.appendChild(lb2);
+        wrap.appendChild(input);
+        if (type === 'lines') {
+            wrap.appendChild(el('small', 'lab-hint', 'One per line.'));
+        }
+        return { node: wrap, get: function () {
+            if (type === 'lines') {
+                var items = input.value.split('\n').map(function (s) { return s.trim(); })
+                    .filter(function (s) { return s.length > 0; });
+                return items.length ? { value: items } : { empty: true };
+            }
+            return labCoerce(input.value, type);
+        } };
+    }
+
+    /* Repeatable rows for an array of objects. spec: {keys, key_types,
+       key_labels, sub_keys, key_sub_types}. get() -> {value:[...]}. */
+    function labRowsEditor(spec, uid) {
+        var box = el('div', 'lab-rows');
+        var rows = [];
+        function renumber() {
+            rows.forEach(function (r, i) {
+                var t = r.node.querySelector('.lab-row-title');
+                if (t) t.textContent = 'Item ' + (i + 1);
+            });
+        }
+        function addRow() {
+            var idx = rows.length;
+            var rowBox = el('div', 'lab-row');
+            var head = el('div', 'lab-row-head');
+            head.appendChild(el('span', 'lab-row-title', 'Item ' + (idx + 1)));
+            var del = el('button', 'b-btn b-btn--sm b-btn--ghost', 'Remove');
+            del.type = 'button';
+            head.appendChild(del);
+            rowBox.appendChild(head);
+            var grid = el('div', 'lab-subgrid');
+            var controls = spec.keys.map(function (k, ki) {
+                var c = labKeyControl(spec, k, uid + '-r' + idx + 'k' + ki);
+                grid.appendChild(c.node);
+                return { key: k, get: c.get };
+            });
+            rowBox.appendChild(grid);
+            var entry = { node: rowBox, controls: controls };
+            del.addEventListener('click', function () {
+                box.removeChild(rowBox);
+                rows.splice(rows.indexOf(entry), 1);
+                renumber();
+            });
+            rows.push(entry);
+            box.appendChild(rowBox);
+            renumber();
+        }
+        var wrap = el('div');
+        wrap.appendChild(box);
+        var addBtn = el('button', 'b-btn b-btn--sm lab-addrow', 'Add item');
+        addBtn.type = 'button';
+        addBtn.addEventListener('click', addRow);
+        wrap.appendChild(addBtn);
+        addRow();
+        return { node: wrap, get: function () {
+            var items = [];
+            for (var i = 0; i < rows.length; i++) {
+                var obj = {}, bools = [], filled = false;
+                for (var j = 0; j < rows[i].controls.length; j++) {
+                    var c = rows[i].controls[j];
+                    var r = c.get();
+                    if (r.error) return { error: labKeyLabel(spec, c.key) + ' ' + r.error };
+                    if (r.isBool) { bools.push({ key: c.key, value: r.value }); continue; }
+                    if (r.empty) continue;
+                    obj[c.key] = r.value;
+                    filled = true;
+                }
+                bools.forEach(function (b) {
+                    if (b.value || filled) { obj[b.key] = b.value; filled = filled || b.value; }
+                });
+                if (filled) items.push(obj);
+            }
+            return items.length ? { value: items } : { empty: true };
+        } };
+    }
+
+    /* Per-key inputs for a single object field. */
+    function labObjectEditor(f, uid) {
+        var box = el('div', 'lab-fieldset');
+        var controls = f.keys.map(function (k, i) {
+            var c = labKeyControl(f, k, uid + '-k' + i);
+            box.appendChild(c.node);
+            return { key: k, get: c.get };
+        });
+        return { node: box, get: function () {
+            var obj = {}, filled = false;
+            for (var i = 0; i < controls.length; i++) {
+                var r = controls[i].get();
+                if (r.error) return { error: labKeyLabel(f, controls[i].key) + ' ' + r.error };
+                if (r.isBool) { obj[controls[i].key] = r.value; filled = true; continue; }
+                if (r.empty) continue;
+                obj[controls[i].key] = r.value;
+                filled = true;
+            }
+            return filled ? { value: obj } : { empty: true };
+        } };
+    }
+
+    /* (name, value) rows for a dynamic-key dict: {dimension: score}. */
+    function labPairsEditor(f, uid) {
+        var box = el('div', 'lab-rows');
+        var rows = [];
+        function addRow() {
+            var rowBox = el('div', 'lab-row');
+            var grid = el('div', 'lab-subgrid');
+            var kInput = el('input', 'b-input');
+            kInput.type = 'text';
+            kInput.placeholder = f.key_label || 'Name';
+            kInput.setAttribute('aria-label', f.key_label || 'Name');
+            var vInput = el('input', 'b-input');
+            var vt = f.value_kind === 'number' ? 'number' : 'text';
+            vInput.type = vt;
+            if (vt === 'number') vInput.inputMode = 'decimal';
+            vInput.placeholder = f.value_label || 'Value';
+            vInput.setAttribute('aria-label', f.value_label || 'Value');
+            var kWrap = el('div', 'b-field');
+            kWrap.appendChild(kInput);
+            var vWrap = el('div', 'b-field');
+            vWrap.appendChild(vInput);
+            grid.appendChild(kWrap);
+            grid.appendChild(vWrap);
+            rowBox.appendChild(grid);
+            var del = el('button', 'b-btn b-btn--sm b-btn--ghost lab-addrow', 'Remove');
+            del.type = 'button';
+            var entry = { k: kInput, v: vInput, node: rowBox };
+            del.addEventListener('click', function () {
+                box.removeChild(rowBox);
+                rows.splice(rows.indexOf(entry), 1);
+            });
+            rowBox.appendChild(del);
+            rows.push(entry);
+            box.appendChild(rowBox);
+        }
+        var wrap = el('div');
+        wrap.appendChild(box);
+        var addBtn = el('button', 'b-btn b-btn--sm lab-addrow', 'Add row');
+        addBtn.type = 'button';
+        addBtn.addEventListener('click', addRow);
+        wrap.appendChild(addBtn);
+        addRow();
+        return { node: wrap, get: function () {
+            var obj = {}, filled = false;
+            for (var i = 0; i < rows.length; i++) {
+                var k = rows[i].k.value.trim();
+                if (!k) continue;
+                var r = labCoerce(rows[i].v.value, f.value_kind === 'number' ? 'number' : 'text');
+                if (r.error) return { error: (f.value_label || 'Value') + ' for "' + k + '" ' + r.error };
+                if (r.empty) continue;
+                obj[k] = r.value;
+                filled = true;
+            }
+            return filled ? { value: obj } : { empty: true };
+        } };
+    }
+
+    /* {month, dimensions: {name: {score, evidence}}} for the health report. */
+    function labReviewEditor(f, uid) {
+        var wrap = el('div');
+        var mWrap = el('div', 'b-field');
+        var mLabel = el('label', 'b-label', 'Month (optional)');
+        mLabel.setAttribute('for', uid + '-month');
+        var mInput = el('input', 'b-input');
+        mInput.type = 'text';
+        mInput.id = uid + '-month';
+        mInput.placeholder = 'e.g. October 2026';
+        mWrap.appendChild(mLabel);
+        mWrap.appendChild(mInput);
+        wrap.appendChild(mWrap);
+        wrap.appendChild(el('span', 'b-label', 'Dimensions'));
+        var editor = labRowsEditor({
+            keys: ['dimension', 'score', 'evidence'],
+            key_types: { score: 'number', evidence: 'textarea' },
+            key_labels: { dimension: 'Dimension', score: 'Score', evidence: 'Evidence' }
+        }, uid + '-dim');
+        wrap.appendChild(editor.node);
+        return { node: wrap, get: function () {
+            var r = editor.get();
+            if (r.error) return r;
+            var dims = {};
+            (r.value || []).forEach(function (row) {
+                if (!row.dimension) return;
+                var inner = {};
+                if (row.score !== undefined) inner.score = row.score;
+                if (row.evidence !== undefined) inner.evidence = row.evidence;
+                dims[String(row.dimension)] = inner;
+            });
+            if (!Object.keys(dims).length) return { empty: true };
+            var out = { dimensions: dims };
+            var month = mInput.value.trim();
+            if (month) out.month = month;
+            return { value: out };
+        } };
+    }
+
+    /* Rows compose modes: array (default), kvlist ([{k: v}, ...]),
+       kvdict ({row[dict_key]: {rest...}}). */
+    function labComposeRows(items, f) {
+        var mode = f.compose || 'array';
+        if (mode === 'kvlist') {
+            var k0 = f.keys[0], k1 = f.keys[1];
+            return items.map(function (o) {
+                var d = {};
+                d[o[k0]] = o[k1];
+                return d;
+            });
+        }
+        if (mode === 'kvdict') {
+            var dk = f.dict_key || f.keys[0];
+            var out = {};
+            items.forEach(function (o) {
+                var name = o[dk];
+                if (name === undefined || name === null || String(name).trim() === '') return;
+                var inner = {};
+                Object.keys(o).forEach(function (k) { if (k !== dk) inner[k] = o[k]; });
+                out[String(name)] = inner;
+            });
+            return out;
+        }
+        return items;
+    }
+
+    function labFinishField(wrap, f) {
+        wrap.dataset.fieldName = f.name || '';
+        wrap.dataset.fieldRequired = f.required ? '1' : '';
+        return wrap;
+    }
+
+    function buildForm(tool, formWrap, resultBox, toggle) {
+        var form = (tool.form && Array.isArray(tool.form.fields)) ? tool.form : legacyToForm(tool);
+        var fields = form.fields;
+        if (fields.length === 0) {
+            formWrap.appendChild(el('p', 'lab-desc', 'This tool takes no inputs — just hit Run.'));
+        }
+        fields.forEach(function (f) {
+            formWrap.appendChild(fieldNode(f));
+        });
+
+        var runBtn = el('button', 'b-btn b-btn--primary', 'Run');
+        runBtn.type = 'button';
+        runBtn.addEventListener('click', function () {
+            runTool(tool, fields, formWrap, resultBox, runBtn, toggle);
+        });
+        formWrap.appendChild(runBtn);
+    }
+
+    function fieldNode(f) {
+        var wrap = el('div', 'b-field');
+        var label = el('label', 'b-label', (f.label || f.name || 'Field') + ' ');
+        if (f.required) {
+            var star = el('span', 'lab-req', '*');
+            star.setAttribute('aria-label', 'required');
+            label.appendChild(star);
+        }
+        var kind = f.kind || 'string';
+        var input = null;
+
+        if (kind === 'boolean') {
+            var row = el('div', 'lab-checkrow');
+            input = el('input', 'b-check');
+            input.type = 'checkbox';
+            if (f.default === true) input.checked = true;
+            row.appendChild(input);
+            row.appendChild(label);
+            wrap.appendChild(row);
+        } else if (kind === 'enum') {
+            input = el('select', 'b-select');
+            (Array.isArray(f.options) ? f.options : []).forEach(function (o) {
+                var opt = document.createElement('option');
+                opt.value = String(o);
+                opt.textContent = String(o);
+                input.appendChild(opt);
+            });
+            if (f.default !== undefined && f.default !== null) input.value = String(f.default);
+            wrap.appendChild(label);
+            wrap.appendChild(input);
+        } else if ((kind === 'object' && Array.isArray(f.keys) && f.keys.length) ||
+                   (kind === 'json' && Array.isArray(f.keys) && f.keys.length && !labIsArray(f))) {
+            /* Single object: one typed input per key. */
+            wrap.appendChild(label);
+            var oe = labObjectEditor(f, 'lab-' + labUid() + '-' + (f.name || 'f'));
+            wrap.appendChild(oe.node);
+            if (f.hint) wrap.appendChild(el('small', 'lab-hint', f.hint));
+            wrap.dataset.fieldKind = 'objectkeys';
+            wrap._getValue = oe.get;
+            return labFinishField(wrap, f);
+        } else if (kind === 'rows' ||
+                   (kind === 'json' && Array.isArray(f.keys) && f.keys.length && labIsArray(f))) {
+            /* Array of objects: repeatable rows, composed on submit. */
+            wrap.appendChild(label);
+            var re = labRowsEditor(f, 'lab-' + labUid() + '-' + (f.name || 'f'));
+            wrap.appendChild(re.node);
+            if (f.hint) wrap.appendChild(el('small', 'lab-hint', f.hint));
+            wrap.dataset.fieldKind = 'rows';
+            wrap._getValue = function () {
+                var r = re.get();
+                if (r.value) r.value = labComposeRows(r.value, f);
+                return r;
+            };
+            return labFinishField(wrap, f);
+        } else if (kind === 'pairs') {
+            /* Dynamic-key dict: (name, value) rows. */
+            wrap.appendChild(label);
+            var pe = labPairsEditor(f, 'lab-' + labUid() + '-' + (f.name || 'f'));
+            wrap.appendChild(pe.node);
+            if (f.hint) wrap.appendChild(el('small', 'lab-hint', f.hint));
+            wrap.dataset.fieldKind = 'pairs';
+            wrap._getValue = pe.get;
+            return labFinishField(wrap, f);
+        } else if (kind === 'reviewmap') {
+            /* Health review: month + per-dimension rows. */
+            wrap.appendChild(label);
+            var ve = labReviewEditor(f, 'lab-' + labUid() + '-' + (f.name || 'f'));
+            wrap.appendChild(ve.node);
+            if (f.hint) wrap.appendChild(el('small', 'lab-hint', f.hint));
+            wrap.dataset.fieldKind = 'reviewmap';
+            wrap._getValue = ve.get;
+            return labFinishField(wrap, f);
+        } else if (kind === 'text' || kind === 'lines' || kind === 'object' || kind === 'json') {
+            input = el('textarea', 'b-textarea');
+            input.rows = (kind === 'object' || kind === 'json') ? 6 : (kind === 'lines' ? 3 : 4);
+            if (f.default !== undefined && f.default !== null) input.value = String(f.default);
+            wrap.appendChild(label);
+            wrap.appendChild(input);
+        } else if (kind === 'integer' || kind === 'number') {
+            input = el('input', 'b-input');
+            input.type = 'number';
+            if (f.min !== undefined && f.min !== null) input.min = String(f.min);
+            if (f.max !== undefined && f.max !== null) input.max = String(f.max);
+            if (kind === 'integer') input.step = '1';
+            if (f.default !== undefined && f.default !== null) input.value = String(f.default);
+            wrap.appendChild(label);
+            wrap.appendChild(input);
+        } else {
+            input = el('input', 'b-input');
+            input.type = 'text';
+            if (f.max_length) input.maxLength = f.max_length;
+            if (f.default !== undefined && f.default !== null) input.value = String(f.default);
+            wrap.appendChild(label);
+            wrap.appendChild(input);
+        }
+
+        if (kind !== 'boolean') {
+            input.name = f.name || '';
+            input.id = 'lab-' + Math.random().toString(36).slice(2) + '-' + (f.name || 'f');
+            label.setAttribute('for', input.id);
+        } else {
+            input.name = f.name || '';
+        }
+
+        if (kind === 'lines') {
+            wrap.appendChild(el('small', 'lab-hint', 'One item per line — each line becomes one item.'));
+        } else if (kind === 'object' || kind === 'json') {
+            var hintText = (kind === 'object') ? 'JSON object — must be valid JSON.' : 'JSON format — must be valid JSON.';
+            if (Array.isArray(f.keys) && f.keys.length) {
+                hintText = 'Expected keys: ' + f.keys.join(', ') + '. ' + hintText;
+            } else if (f.hint) {
+                hintText = f.hint + '. ' + hintText;
+            }
+            wrap.appendChild(el('small', 'lab-hint', hintText));
+            var validity = el('small', 'lab-hint lab-json-note');
+            validity.style.display = 'none';
+            wrap.appendChild(validity);
+            if (f.example) {
+                var exBtn = el('button', 'b-btn b-btn--sm b-btn--ghost lab-example-btn', 'Insert example');
+                exBtn.type = 'button';
+                (function (ta, example, note) {
+                    exBtn.addEventListener('click', function () {
+                        ta.value = example;
+                        checkJson(ta, note, kind);
+                    });
+                    ta.addEventListener('input', function () { checkJson(ta, note, kind); });
+                })(input, f.example, validity);
+                wrap.appendChild(exBtn);
+            } else {
+                (function (ta, note) {
+                    ta.addEventListener('input', function () { checkJson(ta, note, kind); });
+                })(input, validity);
+            }
+        }
+
+        wrap.dataset.fieldName = f.name || '';
+        wrap.dataset.fieldKind = kind;
+        wrap.dataset.fieldRequired = f.required ? '1' : '';
+        return wrap;
+    }
+
+    function collectValues(fields, formWrap) {
+        var values = {};
+        var nodes = formWrap.querySelectorAll('[data-field-name]');
+        for (var i = 0; i < nodes.length; i++) {
+            var node = nodes[i];
+            var name = node.dataset.fieldName;
+            var kind = node.dataset.fieldKind || 'string';
+            var required = node.dataset.fieldRequired === '1';
+            if (node._getValue) {
+                /* Structured control (Eval 3): composed value, same
+                   shape the hand-written JSON produced. */
+                var cr = node._getValue();
+                if (cr.error) {
+                    return { error: 'Field "' + name + '": ' + cr.error };
+                }
+                if (cr.empty) {
+                    if (required) {
+                        return { error: 'Required field "' + name + '" needs at least one entry.' };
+                    }
+                    continue;
+                }
+                values[name] = cr.value;
+                continue;
+            }
+            var input = node.querySelector('input, textarea, select');
+            if (!input || !name) continue;
+
+            if (kind === 'boolean') {
+                values[name] = !!input.checked;
+                continue;
+            }
+            var raw = (input.value || '').trim();
+            if (!raw) {
+                if (required) {
+                    return { error: 'Required field "' + name + '" is empty.' };
+                }
+                continue; // omit empty optional fields
+            }
+            if (kind === 'lines') {
+                var items = input.value.split('\n').map(function (s) { return s.trim(); })
+                    .filter(function (s) { return s.length > 0; });
+                if (items.length === 0) {
+                    if (required) {
+                        return { error: 'Required field "' + name + '" is empty.' };
+                    }
+                    continue;
+                }
+                values[name] = items;
+                continue;
+            }
+            if (kind === 'object' || kind === 'json') {
+                var parsed;
+                try {
+                    parsed = JSON.parse(input.value);
+                } catch (e) {
+                    return { error: 'Field "' + name + '" must be valid JSON.' };
+                }
+                if (kind === 'object' && (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed))) {
+                    return { error: 'Field "' + name + '" must be a JSON object.' };
+                }
+                values[name] = parsed;
+                continue;
+            }
+            if (kind === 'integer' || kind === 'number') {
+                var num = Number(raw);
+                if (isNaN(num)) {
+                    return { error: 'Field "' + name + '" must be a number.' };
+                }
+                values[name] = num;
+                continue;
+            }
+            values[name] = input.value;
+        }
+        return { values: values };
+    }
+
+    function runTool(tool, fields, formWrap, resultBox, runBtn, toggle) {
+        var collected = collectValues(fields, formWrap);
+        resultBox.innerHTML = '';
+        if (collected.error) {
+            resultBox.appendChild(el('div', 'b-flash b-flash--error', collected.error));
+            return;
+        }
+
+        runBtn.disabled = true;
+        var spin = el('span', 'lab-spinner');
+        spin.setAttribute('aria-hidden', 'true');
+        runBtn.textContent = '';
+        runBtn.appendChild(spin);
+        runBtn.appendChild(document.createTextNode('Running…'));
+
+        fetch(runUrl(tool.id), {
+            method: 'POST',
+            headers: csrfHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify(collected.values)
+        })
+        .then(function (resp) {
+            return resp.json().catch(function () {
+                throw new Error('Server returned an unreadable response (HTTP ' + resp.status + ').');
+            });
+        })
+        .then(function (payload) {
+            renderResult(resultBox, payload, tool.id);
+        })
+        .catch(function (err) {
+            resultBox.innerHTML = '';
+            resultBox.appendChild(el('div', 'b-flash b-flash--error',
+                'Request failed: ' + (err && err.message ? err.message : 'network error') +
+                ' — check your connection and try again.'));
+        })
+        .finally(function () {
+            runBtn.disabled = false;
+            runBtn.textContent = 'Run';
+        });
+    }
+
+    function renderResult(box, payload, toolId) {
+        box.innerHTML = '';
+        if (!payload || payload.ok !== true) {
+            box.appendChild(el('div', 'b-flash b-flash--error',
+                (payload && payload.error) || 'Tool failed with no message.'));
+            return;
+        }
+        var result = payload.result;
+        var pre = el('pre', 'lab-pre');
+        if (result !== null && typeof result === 'object' && typeof result.markdown === 'string') {
+            pre.textContent = result.markdown;
+        } else {
+            pre.textContent = JSON.stringify(result, null, 2);
+        }
+        var copyBtn = el('button', 'b-btn b-btn--sm b-btn--ghost', 'Copy result');
+        copyBtn.type = 'button';
+        copyBtn.style.marginBottom = '0';
+        copyBtn.addEventListener('click', function () { copyText(pre.textContent, copyBtn); });
+        box.appendChild(copyBtn);
+        /* Lab Phase 0: honest labels + next actions on every result. */
+        if (payload.labels) {
+            var tagLine = el('p', 'lab-desc', 'Basis: ' + (payload.labels.basis || 'rule-based') +
+                ' · Source: ' + (payload.labels.data_source || 'user input'));
+            box.appendChild(tagLine);
+        }
+        if (Array.isArray(payload.next_actions)) {
+            payload.next_actions.forEach(function (a) {
+                if (a.kind === 'save') {
+                    if (!payload.run_id) return;
+                    var saveBtn = el('button', 'b-btn b-btn--sm', 'Save output to My Lab');
+                    saveBtn.type = 'button';
+                    saveBtn.addEventListener('click', function () {
+                        saveRun(payload.run_id, saveBtn, function () { loadHistory(); });
+                    });
+                    box.appendChild(saveBtn);
+                } else if (a.href) {
+                    var link = el('a', 'b-btn b-btn--sm b-btn--ghost', a.label || a.kind);
+                    link.href = a.href;
+                    box.appendChild(link);
+                }
+            });
+        }
+        /* Lab Phase 1: count this run toward an open path step. */
+        if (payload.run_id && toolId) attachPathButtons(box, payload.run_id, toolId);
+        box.appendChild(pre);
+        if (payload.run_id) loadHistory();
+    }
+
+    function attachPathButtons(box, runId, toolId) {
+        fetch('/api/ultimate/paths', { headers: { 'Accept': 'application/json' } })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                if (!d || !Array.isArray(d.paths)) return;
+                d.paths.forEach(function (p) {
+                    (p.steps || []).forEach(function (s) {
+                        if (s.done || s.kind !== 'tool') return;
+                        if (s.tool_id !== toolId) return;
+                        var btn = el('button', 'b-btn b-btn--sm',
+                            'Count toward path: ' + p.title + ' — ' + s.title);
+                        btn.type = 'button';
+                        btn.addEventListener('click', function () {
+                            btn.disabled = true;
+                            fetch('/api/ultimate/paths/' + encodeURIComponent(p.id) +
+                                '/steps/' + encodeURIComponent(s.id) + '/complete', {
+                                method: 'POST',
+                                headers: csrfHeaders({ 'Content-Type': 'application/json' }),
+                                body: JSON.stringify({ run_id: runId })
+                            }).then(function (r) { return r.json(); })
+                            .then(function (res) {
+                                if (res && res.ok) { btn.textContent = 'Counted toward path!'; }
+                                else { btn.disabled = false; }
+                            });
+                        });
+                        box.appendChild(btn);
+                    });
+                });
+            });
+    }
+
+    /* ---- My Lab: history, favourites, rerun, delete (Lab Phase 0) ---- */
+    var favsBox = document.getElementById('lab-favs');
+    var histBox = document.getElementById('lab-history');
+    var clearBtn = document.getElementById('lab-clear-history');
+    var exportBtn = document.getElementById('lab-export-history');
+
+    function toolName(id) {
+        for (var i = 0; i < state.tools.length; i++) {
+            if (state.tools[i].id === id) return state.tools[i].name || id;
+        }
+        return id;
+    }
+
+    function openToolById(id) {
+        state.activeFeature = 'all';
+        state.query = '';
+        searchInput.value = '';
+        if (intentBox) intentBox.innerHTML = '';
+        buildPills();
+        applyFilters();
+        var card = grid.querySelector('[data-tool-id="' + id + '"]');
+        if (card) {
+            card.scrollIntoView();
+            var toggle = card.querySelector('button');
+            if (toggle) toggle.click();
+        }
+    }
+
+    function saveRun(id, btn, done) {
+        fetch('/api/ultimate/runs/' + id + '/save', {
+            method: 'POST', headers: csrfHeaders({ 'Content-Type': 'application/json' })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+            if (d && d.ok) {
+                if (btn) btn.textContent = 'Saved!';
+                if (done) done();
+            }
+        });
+    }
+
+    function loadFavorites() {
+        if (!favsBox) return;
+        fetch('/api/ultimate/favorites', { headers: { 'Accept': 'application/json' } })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                favsBox.innerHTML = '';
+                if (!d || !Array.isArray(d.favorites) || d.favorites.length === 0) {
+                    favsBox.appendChild(el('p', 'lab-desc', 'No favourite tools yet.'));
+                    return;
+                }
+                favsBox.appendChild(el('h3', null, 'Favourite tools'));
+                d.favorites.forEach(function (f) {
+                    var b = el('button', 'b-btn b-btn--sm b-btn--ghost', f.name || f.tool_id);
+                    b.type = 'button';
+                    b.addEventListener('click', function () { openToolById(f.tool_id); });
+                    favsBox.appendChild(b);
+                });
+            });
+    }
+
+    function loadHistory() {
+        if (!histBox) return;
+        fetch('/api/ultimate/history?limit=20', { headers: { 'Accept': 'application/json' } })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                histBox.innerHTML = '';
+                if (!d || !Array.isArray(d.runs) || d.runs.length === 0) {
+                    histBox.appendChild(el('p', 'lab-desc', 'No runs yet. Run a tool above and it will appear here.'));
+                    return;
+                }
+                histBox.appendChild(el('h3', null, 'Recent runs'));
+                d.runs.forEach(function (run) {
+                    var row = el('div', 'b-card b-card--lite');
+                    row.appendChild(el('h3', null, toolName(run.tool_id)));
+                    row.appendChild(el('p', 'lab-desc',
+                        (run.feature || '') + ' · ' + (run.basis || '') +
+                        ' · ' + (run.created_at || '') +
+                        (run.saved ? ' · Saved' : '')));
+                    if (run.output_preview) {
+                        var pre = el('pre', 'lab-pre');
+                        pre.textContent = run.output_preview;
+                        row.appendChild(pre);
+                    }
+                    var rerunBtn = el('button', 'b-btn b-btn--sm', 'Rerun');
+                    rerunBtn.type = 'button';
+                    rerunBtn.addEventListener('click', function () {
+                        fetch('/api/ultimate/runs/' + run.id + '/rerun', {
+                            method: 'POST', headers: csrfHeaders({ 'Content-Type': 'application/json' })
+                        }).then(function (r) { return r.json(); }).then(function (p) {
+                            if (p && p.ok) loadHistory();
+                        });
+                    });
+                    row.appendChild(rerunBtn);
+                    var saveBtn = el('button', 'b-btn b-btn--sm b-btn--ghost',
+                        run.saved ? 'Saved' : 'Save');
+                    saveBtn.type = 'button';
+                    saveBtn.addEventListener('click', function () {
+                        if (run.saved) {
+                            fetch('/api/ultimate/runs/' + run.id + '/save', {
+                                method: 'DELETE', headers: csrfHeaders({})
+                            }).then(function () { loadHistory(); });
+                        } else {
+                            saveRun(run.id, saveBtn, function () { loadHistory(); });
+                        }
+                    });
+                    row.appendChild(saveBtn);
+                    var delBtn = el('button', 'b-btn b-btn--sm b-btn--ghost', 'Delete');
+                    delBtn.type = 'button';
+                    delBtn.addEventListener('click', function () {
+                        fetch('/api/ultimate/runs/' + run.id, {
+                            method: 'DELETE', headers: csrfHeaders({})
+                        }).then(function () { loadHistory(); });
+                    });
+                    row.appendChild(delBtn);
+                    var openBtn = el('button', 'b-btn b-btn--sm b-btn--ghost', 'Open tool');
+                    openBtn.type = 'button';
+                    openBtn.addEventListener('click', function () { openToolById(run.tool_id); });
+                    row.appendChild(openBtn);
+                    histBox.appendChild(row);
+                });
+            });
+    }
+
+    function loadMyLab() { loadFavorites(); loadHistory(); }
+
+    /* Export the full run history as one JSON download. Pages through
+       the history API (50 runs per page, full input/output) so the
+       export is complete no matter how many runs exist. */
+    function exportHistory() {
+        if (!exportBtn) return;
+        exportBtn.disabled = true;
+        exportBtn.textContent = 'Exporting…';
+        var all = [];
+        var offset = 0;
+        function page() {
+            return fetch('/api/ultimate/history?limit=50&offset=' + offset + '&include_io=1',
+                { headers: { 'Accept': 'application/json' } })
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    if (!d || !Array.isArray(d.runs)) throw new Error('bad response');
+                    all = all.concat(d.runs);
+                    if (d.runs.length < 50) return all;
+                    offset += 50;
+                    return page();
+                });
+        }
+        page().then(function (runs) {
+            exportBtn.disabled = false;
+            exportBtn.textContent = 'Export history';
+            if (runs.length === 0) {
+                exportBtn.textContent = 'Nothing to export';
+                setTimeout(function () { exportBtn.textContent = 'Export history'; }, 2000);
+                return;
+            }
+            var payload = {
+                exported_at: new Date().toISOString(),
+                source: 'study-buddy-lab',
+                runs: runs
+            };
+            var blob = new Blob([JSON.stringify(payload, null, 2)],
+                { type: 'application/json' });
+            var url = window.URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'study-buddy-lab-history-' +
+                new Date().toISOString().slice(0, 10) + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }).catch(function () {
+            exportBtn.disabled = false;
+            exportBtn.textContent = 'Export failed — retry';
+            setTimeout(function () { exportBtn.textContent = 'Export history'; }, 3000);
+        });
+    }
+    if (exportBtn) exportBtn.addEventListener('click', exportHistory);
+
+    if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+            if (!window.confirm('Delete all of your Lab run history? Saved outputs go too.')) return;
+            fetch('/api/ultimate/history', {
+                method: 'DELETE', headers: csrfHeaders({})
+            }).then(function () { loadHistory(); });
+        });
+    }
+
+    function load() {
+        setStatus('Loading tools…');
+        grid.innerHTML = '';
+        fetch(TOOLS_URL, { headers: { 'Accept': 'application/json' } })
+            .then(function (resp) {
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                return resp.json();
+            })
+            .then(function (data) {
+                if (!data || !Array.isArray(data.tools)) {
+                    throw new Error('Unexpected API response shape.');
+                }
+                state.tools = data.tools;
+                var seen = {};
+                state.features = [];
+                data.tools.forEach(function (t) {
+                    var f = t.feature || 'Other';
+                    if (!seen[f]) { seen[f] = true; state.features.push(f); }
+                });
+                var count = data.count || data.tools.length;
+                heroCount.textContent = String(count);
+                liveCount.textContent = count + ' tools · ' + state.features.length + ' features';
+                buildPills();
+                applyFilters();
+                loadMyLab();
+                var deep = null;
+                try { deep = new URLSearchParams(window.location.search).get('tool'); } catch (e) { deep = null; }
+                if (deep) openToolById(deep);
+            })
+            .catch(function (err) {
+                setStatus('');
+                grid.innerHTML = '';
+                var box = el('div', 'b-card b-card--lite lab-empty');
+                box.appendChild(el('h3', null, 'Could not load tools'));
+                box.appendChild(el('p', 'lab-desc',
+                    'The tool registry did not respond' +
+                    (err && err.message ? ' (' + err.message + ')' : '') +
+                    '. Please check your connection and retry.'));
+                var retry = el('button', 'b-btn b-btn--primary', 'Retry');
+                retry.type = 'button';
+                retry.addEventListener('click', load);
+                box.appendChild(retry);
+                grid.appendChild(box);
+                liveCount.textContent = 'Offline';
+            });
+    }
+
+    searchInput.addEventListener('input', function () {
+        state.query = searchInput.value;
+        applyFilters();
+    });
+
+    /* Lab Phase 1: intent search — suggestions above the grid, without
+       replacing the client-side filter above. */
+    var intentBox = document.getElementById('lab-intent');
+    var intentTimer = null;
+    function renderIntent(data) {
+        if (!intentBox) return;
+        intentBox.innerHTML = '';
+        if (!data) return;
+        function chipRow(heading, tools) {
+            if (!tools || !tools.length) return;
+            var wrap = el('div', null);
+            wrap.appendChild(el('p', 'lab-desc', heading));
+            tools.forEach(function (t) {
+                var btn = el('button', 'b-btn b-btn--sm b-btn--ghost', t.name || t.id);
+                btn.type = 'button';
+                btn.addEventListener('click', function () { openToolById(t.id); });
+                wrap.appendChild(btn);
+            });
+            intentBox.appendChild(wrap);
+        }
+        chipRow('Try these:', data.intent);
+        chipRow('More matches:', data.matches);
+    }
+    if (searchInput && intentBox) {
+        searchInput.addEventListener('input', function () {
+            var q = searchInput.value || '';
+            if (intentTimer) clearTimeout(intentTimer);
+            if (q.trim().length < 2) { renderIntent(null); return; }
+            intentTimer = setTimeout(function () {
+                fetch('/api/ultimate/search?q=' + encodeURIComponent(q),
+                    { headers: { 'Accept': 'application/json' } })
+                    .then(function (r) { return r.json(); })
+                    .then(function (d) { if (d && d.ok) renderIntent(d); });
+            }, 250);
+        });
+    }
+
+    load();
+})();
+</script>
+{% endblock %}

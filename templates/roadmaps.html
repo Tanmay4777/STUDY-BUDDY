@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% set nav_active = 'learn' %}
+{% block theme %}resume{% endblock %}
+{% block title %}Learning Roadmaps | Study-Buddy{% endblock %}
+{% block meta_description %}Step-by-step learning roadmaps for 30 skills and 20 career roles, with 439 curated resources. Free.{% endblock %}
+{% block nav_learn %}b-active{% endblock %}
+{% block head %}<meta name="csrf-token" content="{{ csrf_token() }}">
+<style>
+  /* 390px fix (audit Stage 3): the skill-card grid below was hardcoded
+     to 3 columns, squeezing each card to ~120px at phone widths so the
+     level <select> overflowed its card (found by the 390px eval).
+     One column on narrow screens; the card's checkbox + name + select
+     then fit comfortably. */
+  .gap-skills-grid{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:640px){.gap-skills-grid{grid-template-columns:1fr}}
+</style>{% endblock %}
+
+{% block content %}
+<section class="roadmap-hero" aria-label="Learning roadmaps">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <filter id="rm-ripple-dissolve" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="noise"/>
+                <feDisplacementMap id="rm-ripple-disp" in="SourceGraphic" in2="noise" scale="140" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </defs>
+    </svg>
+    <div class="roadmap-hero-text b-reveal" id="roadmap-hero-text">
+        <span class="b-pill"><span class="b-pulse"></span>Feature 18 &mdash; Roadmaps</span>
+        <h1>Skill-gap <span class="b-grad">learning roadmaps</span></h1>
+        <p class="b-lede">Pick a target role, tell us what you already know, and get a ranked gap report with a week-by-week plan — built entirely from free resources.</p>
+    </div>
+</section>
+
+<section class="b-section" aria-label="Skill gap analyzer" style="padding-top:0;">
+    <div class="b-card b-reveal">
+        <h2 style="margin-top:0;">Find your gaps</h2>
+        <ol class="gap-steps" aria-label="How this works">
+            <li class="gap-step is-active" id="gap-step-1"><span class="gap-step-n">1</span> Pick a target role</li>
+            <li class="gap-step" id="gap-step-2"><span class="gap-step-n">2</span> Tick what you already know</li>
+            <li class="gap-step" id="gap-step-3"><span class="gap-step-n">3</span> Get your ranked plan</li>
+        </ol>
+        <div class="b-field" style="max-width:520px;">
+            <label class="b-label" for="gap-role">Step 1 &mdash; Target role</label>
+            <select class="b-select" id="gap-role">
+                <option value="">Choose a role&hellip;</option>
+                {% for r in roles %}
+                <option value="{{ r.id }}" data-desc="{{ r.description }}">{{ r.name }}{% if r.short %} ({{ r.short }}){% endif %}</option>
+                {% endfor %}
+            </select>
+            <p id="gap-role-desc" style="color:var(--b-muted);font-size:.9rem;margin:.5rem 0 0;min-height:1.2em;"></p>
+        </div>
+        <div class="b-field">
+            <span class="b-label">Step 2 &mdash; What do you already know? <span style="color:var(--b-muted);font-weight:400;">(tick + set your level)</span></span>
+            <div class="gap-toolbar">
+                <label class="sr-only" for="gap-skill-search">Search skills</label>
+                <input type="search" id="gap-skill-search" class="b-input gap-search" placeholder="Search skills… (try Python, NLP, Docker)" autocomplete="off">
+                <span id="gap-selected-count" role="status" style="color:var(--b-muted);font-size:.9rem;">0 skills selected</span>
+                <button type="button" class="b-btn b-btn--ghost b-btn--sm" id="gap-expand-all">Expand all</button>
+                <button type="button" class="b-btn b-btn--ghost b-btn--sm" id="gap-clear">Clear selection</button>
+            </div>
+            {% for domain, _ in domains %}
+            <details class="gap-domain" style="margin-bottom:.6rem;" {% if loop.first %}open{% endif %}>
+                <summary style="cursor:pointer;font-weight:600;margin-bottom:.5rem;">{{ domain }} <span class="gap-domain-count" data-domain="{{ domain }}"></span></summary>
+                <div class="b-bento gap-skills-grid">
+                    {% for s in skills if s.domain == domain %}
+                    <label class="b-card b-card--lite gap-skill-card" style="display:flex;gap:.6rem;align-items:center;cursor:pointer;padding:.8rem 1rem;" data-domain="{{ domain }}">
+                        <input type="checkbox" class="b-check gap-skill" value="{{ s.id }}" data-name="{{ s.name }}">
+                        <span style="flex:1;font-size:.9rem;">{{ s.name }}</span>
+                        <select class="b-select gap-stage" style="width:auto;padding:.35rem .5rem;font-size:.8rem;" aria-label="Your level in {{ s.name }}">
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </label>
+                    {% endfor %}
+                </div>
+            </details>
+            {% endfor %}
+        </div>
+        <button class="b-btn b-btn--primary b-magnet" id="gap-run">Analyze my gaps</button>
+        <span id="gap-status" role="status" style="margin-left:1rem;color:var(--b-muted);"></span>
+        <div id="gap-result" style="margin-top:1.6rem;"></div>
+    </div>
+</section>
+
+<section class="b-section" aria-label="All skills">
+    <div class="b-sec-head b-sec-head--center">
+        <h2>Browse <span class="b-grad">{{ skills|length }} skill roadmaps</span></h2>
+        <p>Every skill has beginner, intermediate, and advanced stages — topics, free resources, hands-on tasks, and a milestone checkpoint per stage.</p>
+    </div>
+    <div class="b-bento" style="grid-template-columns:repeat(2,1fr);max-width:860px;margin:0 auto 1.6rem;">
+        <div class="b-field">
+            <label class="b-label" for="skill-filter">Filter by domain</label>
+            <select class="b-select" id="skill-filter">
+                <option value="">All domains</option>
+                {% for domain, count in domains %}
+                <option value="{{ domain }}">{{ domain }} ({{ count }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="b-field">
+            <label class="b-label" for="skill-search">Or search skills</label>
+            <input type="search" id="skill-search" class="b-input" placeholder="Search roadmaps… (try NLP, MLOps, SQL)" autocomplete="off">
+        </div>
+    </div>
+    <div class="b-bento" id="skill-grid">
+        {% for s in skills %}
+        {# a11y (Eval 3, 2026-10-31): no aria-label — the accessible name
+           derives from the visible card content, so voice-input users can
+           activate the card by speaking its visible heading (WCAG 2.5.3).
+           An aria-label that omits the visible description fails
+           axe label-content-name-mismatch. #}
+        <a class="b-card b-card--feature b-reveal skill-card" data-domain="{{ s.domain }}" href="{{ url_for('learn.roadmap_detail', skill_id=s.id) }}">
+            <span class="b-tag">{{ s.domain }}</span>
+            <h3 style="margin:0;">{{ s.name }}</h3>
+            <p style="color:var(--b-muted);margin:0;font-size:.9rem;">{{ s.summary }}</p>
+            <div class="b-kv" style="margin-top:auto;">
+                <div class="b-kv-row"><span class="b-kv-label">Total effort</span><span class="b-kv-val">{{ s.total_weeks }} weeks</span></div>
+                <div class="b-kv-row"><span class="b-kv-label">Free resources</span><span class="b-kv-val">{{ s.num_resources }}</span></div>
+                <div class="b-kv-row"><span class="b-kv-label">Demand</span><span class="b-kv-val">{{ s.demand }}</span></div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/learn_roadmaps.js') }}"></script>
+{% endblock %}

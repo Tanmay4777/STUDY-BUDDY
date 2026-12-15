@@ -1,0 +1,20 @@
+{
+  "id": "syn_008",
+  "text": "Anika Mehta\nanika.mehta8@example.com\n\nEXPERIENCE\nSoftware Engineer, DesignStudio, 2024\n- Implemented Redis caching.\n\nSKILLS\nJava, Bash, Node.js",
+  "labels": {
+    "name": "Anika Mehta",
+    "email": "anika.mehta8@example.com",
+    "phone": "",
+    "skills": [
+      "Java",
+      "Bash",
+      "Node.js"
+    ],
+    "role": "Software Engineer",
+    "role_key": "backend"
+  },
+  "quality": "weak",
+  "level": "junior",
+  "experience_years": 1,
+  "expected_band": "weak"
+}

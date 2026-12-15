@@ -1,0 +1,21 @@
+{
+  "id": "syn_009",
+  "text": "Sneha Menon\nsneha.menon9@example.com\n\nEXPERIENCE\nBackend Engineer, StartupXYZ, 2024\n- Optimized slow SQL queries and improved checkout throughput by 30 percent.\n\nSKILLS\nFlask, Linux, MongoDB, Java",
+  "labels": {
+    "name": "Sneha Menon",
+    "email": "sneha.menon9@example.com",
+    "phone": "",
+    "skills": [
+      "Flask",
+      "Linux",
+      "MongoDB",
+      "Java"
+    ],
+    "role": "Backend Engineer",
+    "role_key": "backend"
+  },
+  "quality": "weak",
+  "level": "fresher",
+  "experience_years": 0,
+  "expected_band": "weak"
+}

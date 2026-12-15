@@ -1,0 +1,25 @@
+{
+  "id": "syn_028",
+  "text": "Vikram Shetty\n\nvikram.shetty28@example.com | +91 75853 39816\n\nSummary\nSoftware Engineer with 2 years of experience working on web applications and internal tools. Looking to deepen technical skills and contribute to larger systems.\n\nEXPERIENCE\nSoftware Engineer, TechCorp, 2023 - Present\n- Implemented authentication and payment flows used by 200 customers\n- Built admin dashboards in React that saved the support team 2 hours a week\nSoftware Engineer, AppWorks, 2022 - 2023\n- Shipped a real-time notification system with Node.js and Redis\n- Automated CI/CD pipelines that reduced release errors by 20 percent\n\nSKILLS\nReact, Python, Docker, Next.js, HTML, PostgreSQL, Django, TypeScript\n\nEDUCATION\nB.Tech Computer Science, Indian Institute of Technology Delhi, 2022",
+  "labels": {
+    "name": "Vikram Shetty",
+    "email": "vikram.shetty28@example.com",
+    "phone": "+91 75853 39816",
+    "skills": [
+      "React",
+      "Python",
+      "Docker",
+      "Next.js",
+      "HTML",
+      "PostgreSQL",
+      "Django",
+      "TypeScript"
+    ],
+    "role": "Software Engineer",
+    "role_key": "fullstack"
+  },
+  "quality": "average",
+  "level": "junior",
+  "experience_years": 2,
+  "expected_band": "average"
+}

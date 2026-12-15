@@ -1,0 +1,25 @@
+{
+  "id": "syn_005",
+  "text": "Arjun Kapoor\n\narjun.kapoor5@example.com | +91 64750 18834\n\nSummary\nSoftware Engineer with 1 years of experience working on web applications and internal tools. Looking to deepen technical skills and contribute to larger systems.\n\nEXPERIENCE\nSoftware Engineer, DataNest, 2023 - Present\n- Developed REST APIs with Flask and FastAPI for a logistics platform used by 50000 clients\n- Optimized slow SQL queries and improved checkout throughput by 25 percent\nSoftware Engineer, StartupXYZ, 2022 - 2023\n- Implemented Redis caching that reduced database load by 60 percent\n- Optimized slow SQL queries and improved checkout throughput by 60 percent\n\nSKILLS\nMongoDB, Node.js, Git, MySQL, Flask, Java, Kubernetes, Go\n\nEDUCATION\nB.Sc Computer Science, University of Mumbai, 2022",
+  "labels": {
+    "name": "Arjun Kapoor",
+    "email": "arjun.kapoor5@example.com",
+    "phone": "+91 64750 18834",
+    "skills": [
+      "MongoDB",
+      "Node.js",
+      "Git",
+      "MySQL",
+      "Flask",
+      "Java",
+      "Kubernetes",
+      "Go"
+    ],
+    "role": "Software Engineer",
+    "role_key": "backend"
+  },
+  "quality": "average",
+  "level": "junior",
+  "experience_years": 1,
+  "expected_band": "average"
+}

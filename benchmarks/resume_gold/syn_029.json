@@ -1,0 +1,22 @@
+{
+  "id": "syn_029",
+  "text": "Farhan Gupta\n\nfarhan.gupta29@example.com | +91 67565 74454\n\nSummary\nFull Stack Developer with 3 years of experience working on web applications and internal tools. Looking to deepen technical skills and contribute to larger systems.\n\nEXPERIENCE\nFull Stack Developer, DataSystems, 2023 - Present\n- Implemented authentication and payment flows used by 300000 customers\n- Led the migration from a monolith to services, improving deploy frequency\nFull Stack Developer, NexaTech, 2022 - 2023\n- Shipped a real-time notification system with Node.js and Redis\n- Built an e-commerce platform with React and Django serving 1000 users\n\nSKILLS\nCSS, SQL, PostgreSQL, HTML, GraphQL\n\nEDUCATION\nB.Tech Computer Science, SRM University, 2022",
+  "labels": {
+    "name": "Farhan Gupta",
+    "email": "farhan.gupta29@example.com",
+    "phone": "+91 67565 74454",
+    "skills": [
+      "CSS",
+      "SQL",
+      "PostgreSQL",
+      "HTML",
+      "GraphQL"
+    ],
+    "role": "Full Stack Developer",
+    "role_key": "fullstack"
+  },
+  "quality": "average",
+  "level": "junior",
+  "experience_years": 3,
+  "expected_band": "average"
+}

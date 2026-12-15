@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% set nav_active = 'learn' %}
+{% block theme %}resume{% endblock %}
+{% block title %}Skill Quizzes | Study-Buddy{% endblock %}
+{% block meta_description %}1,130 quiz questions across 26 skills — including Operating Systems, DBMS, Computer Networks, OOP and SQL for placement drives. Test yourself, track your score, and find your weak topics. Free.{% endblock %}
+{% block nav_learn %}b-active{% endblock %}
+{% block head %}<meta name="csrf-token" content="{{ csrf_token() }}">{% endblock %}
+
+{% block content %}
+<section class="quiz-hero" aria-label="Skill quizzes">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <filter id="qz-ripple-dissolve" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="noise"/>
+                <feDisplacementMap id="qz-ripple-disp" in="SourceGraphic" in2="noise" scale="140" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </defs>
+    </svg>
+    <div class="quiz-hero-text b-reveal" id="quiz-hero-text">
+        <span class="b-pill"><span class="b-pulse"></span>Feature 19 &mdash; Quizzes</span>
+        <h1>Skill <span class="b-grad">quizzes</span></h1>
+        <p class="b-lede">Pick a skill, set your difficulty mix, and test yourself. Every answer comes with an instant explanation, and your final report diagnoses weak topics.</p>
+    </div>
+</section>
+{% if not is_authed %}
+<div class="b-flash b-flash--info b-reveal" style="margin:0 0 1.4rem;"><a href="{{ url_for('auth.login') }}">Sign in</a> to take quizzes — your history and best scores are saved to your account.</div>
+{% endif %}
+
+{% set skill_names = {
+    'nlp': 'NLP', 'generative-ai': 'Generative AI', 'agentic-ai': 'Agentic AI',
+    'computer-vision': 'Computer Vision', 'mlops': 'MLOps',
+    'reinforcement-learning': 'Reinforcement Learning',
+    'html-css': 'HTML & CSS', 'git-github': 'Git & GitHub', 'dsa': 'DSA',
+    'sql': 'SQL', 'machine-learning': 'Machine Learning', 'system-design': 'System Design',
+    'data-analysis': 'Data Analysis', 'javascript': 'JavaScript', 'typescript': 'TypeScript',
+    'operating-systems': 'Operating Systems', 'dbms': 'DBMS',
+    'computer-networks': 'Computer Networks', 'oop': 'OOP'
+} %}
+{% set new_skills = ['operating-systems', 'dbms', 'computer-networks', 'oop'] %}
+<section class="b-section" id="quiz-setup" style="padding-top:0;" aria-label="Quiz setup">
+    <div class="b-card b-reveal">
+        <h2 style="margin-top:0;">Set up your quiz</h2>
+        <ol class="gap-steps" aria-label="How this works">
+            <li class="gap-step is-active"><span class="gap-step-n">1</span> Pick a skill</li>
+            <li class="gap-step"><span class="gap-step-n">2</span> Set your mix</li>
+            <li class="gap-step"><span class="gap-step-n">3</span> Answer &amp; diagnose weak topics</li>
+        </ol>
+        <div class="b-bento" style="grid-template-columns:repeat(2,1fr);">
+            <div class="b-field">
+                <label class="b-label" for="quiz-skill-search">Search skills</label>
+                <input type="search" id="quiz-skill-search" class="b-input" placeholder="Search skills… (try NLP, MLOps, SQL)" autocomplete="off">
+                <label class="b-label" for="quiz-skill" style="margin-top:1rem;">Skill</label>
+                <select class="b-select" id="quiz-skill">
+                    {% for s in skills %}
+                    <option value="{{ s.id }}">{{ skill_names.get(s.id, s.id|replace('-',' ')|title) }} ({{ s.count }} questions)</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="b-field">
+                <label class="b-label" for="quiz-n">Questions</label>
+                <select class="b-select" id="quiz-n">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                    <option value="25">25</option>
+                </select>
+            </div>
+        </div>
+        <div class="b-field">
+            <span class="b-label">Difficulty mix <span style="color:var(--b-muted);font-weight:400;">(leave all on for a balanced quiz)</span></span>
+            <div style="display:flex;gap:1.2rem;flex-wrap:wrap;">
+                {% for d in ['easy','medium','hard'] %}
+                <label style="display:flex;gap:.45rem;align-items:center;cursor:pointer;">
+                    <input type="checkbox" class="b-check quiz-diff" value="{{ d }}" checked> {{ d|title }}
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="b-field">
+            <label style="display:flex;gap:.6rem;align-items:center;cursor:pointer;">
+                <input type="checkbox" class="b-check" id="quiz-timed"> Timed mode
+            </label>
+            <div id="quiz-time-wrap" style="display:none;max-width:220px;margin-top:.6rem;">
+                <label class="b-label" for="quiz-time">Time limit (minutes)</label>
+                <select class="b-select" id="quiz-time">
+                    <option value="5">5</option><option value="10" selected>10</option>
+                    <option value="15">15</option><option value="20">20</option>
+                    <option value="30">30</option>
+                </select>
+            </div>
+        </div>
+        <button class="b-btn b-btn--primary b-magnet" id="quiz-start" {% if not is_authed %}disabled title="Sign in to take a quiz"{% endif %}>Start quiz</button>
+        <button class="b-btn b-btn--ghost b-magnet" id="quiz-drill" {% if not is_authed %}disabled title="Sign in to drill weak topics"{% endif %}>Drill weak topics</button>
+        {% if is_authed %}<a class="b-btn b-btn--ghost" href="{{ url_for('learn.quizzes_mistakes') }}">Review mistakes</a>{% endif %}
+        <span id="quiz-status" role="status" style="margin-left:1rem;color:var(--b-muted);"></span>
+    </div>
+</section>
+
+<section class="b-section" id="quiz-run" style="padding-top:0;display:none;" aria-label="Quiz runner">
+    <div class="b-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+            <div><strong id="quiz-progress-label">Question 1 of 10</strong></div>
+            <div id="quiz-timer" class="b-tag" style="display:none;">10:00</div>
+        </div>
+        <div class="b-bar" style="margin-bottom:1.4rem;"><i id="quiz-progress-bar" style="width:0%;"></i></div>
+        <div id="quiz-question"></div>
+        <div id="quiz-feedback" style="margin-top:1rem;"></div>
+        <div class="b-cta-row" style="margin-top:1.2rem;">
+            <button class="b-btn b-btn--primary" id="quiz-check">Check answer</button>
+            <button class="b-btn b-btn--ghost" id="quiz-next" disabled>Next</button>
+            <button class="b-btn b-btn--ghost" id="quiz-finish" style="display:none;">Finish &amp; see results</button>
+        </div>
+    </div>
+</section>
+
+<section class="b-section" id="quiz-done" style="padding-top:0;display:none;" aria-label="Quiz results">
+    <div class="b-card">
+        <h2 style="margin-top:0;">Your <span class="b-grad">results</span></h2>
+        <div id="quiz-summary"></div>
+        <div id="quiz-review" style="margin-top:1.4rem;"></div>
+        <div class="b-cta-row" style="margin-top:1.4rem;">
+            <a class="b-btn b-btn--primary" id="quiz-report-link" href="#">Full report</a>
+            <button class="b-btn b-btn--ghost" id="quiz-again">Take another quiz</button>
+        </div>
+    </div>
+</section>
+
+<section class="b-section" aria-label="Skills and best scores">
+    <div class="b-sec-head">
+        <h2>Skills &amp; <span class="b-grad">your best scores</span></h2>
+    </div>
+    <div class="b-bento" id="quiz-skill-grid">
+        {% for s in skills %}
+        <div class="b-card b-card--lite b-reveal quiz-skill-card" data-skill-name="{{ skill_names.get(s.id, s.id|replace('-',' ')|title) }}">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;">
+                <h3 style="margin:0;">{{ skill_names.get(s.id, s.id|replace('-',' ')|title) }}{% if s.id in new_skills %} <span class="b-tag" style="color:var(--sb-lime);border-color:rgba(200,255,46,.4);">NEW</span>{% endif %}</h3>
+                {% if best.get(s.id) %}
+                <span class="b-tag" style="color:var(--b-ok);border-color:rgba(52,211,153,.4);">Best {{ best[s.id].pct }}%</span>
+                {% else %}
+                <span class="b-tag">{{ s.count }} Qs</span>
+                {% endif %}
+            </div>
+            <div style="color:var(--b-muted);font-size:.85rem;margin-top:.5rem;">{{ s.topics|map(attribute=0)|join(' · ') }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% if is_authed %}
+    <div style="margin-top:1.4rem;"><a class="b-btn b-btn--ghost" href="{{ url_for('learn.quizzes_history') }}">View quiz history</a></div>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/learn_quizzes.js') }}"></script>
+{% endblock %}
