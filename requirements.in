@@ -15,7 +15,7 @@ oauthlib==4.0.1
 # CVE-2026-126360 (ReDoS in traceparent parsing) in opentelemetry-api
 # 1.45.1: pin 1.45.2 directly (transitive via google-api-core) so
 # pip-audit stays clean.
-opentelemetry-api==1.45.2
+opentelemetry-api==1.46.1
 pypdf==6.21.4
 python-docx==1.2.0
 gunicorn==26.2.0
