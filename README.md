@@ -12,8 +12,6 @@ Free & open-source: ATS resume scoring · JD matching · mock interviews · apti
 [![Flask](https://img.shields.io/badge/Flask-3.x-black?logo=flask)](https://flask.palletsprojects.com/)
 [![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?logo=render)](https://study-buddy-3m16.onrender.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![CI](https://github.com/Vivek492005/STUDY-BUDDY/actions/workflows/ci.yml/badge.svg)](https://github.com/Vivek492005/STUDY-BUDDY/actions/workflows/ci.yml)
-
 [Live Demo](https://study-buddy-3m16.onrender.com) · [▶ Try it — no signup](https://study-buddy-3m16.onrender.com/try) · [Features](#-features) · [Setup](#-installation--setup) · [Contributing](#-contributing)
 
 </div>
@@ -68,7 +66,6 @@ Built as a Flask monolith, it pairs **Google Gemini** (with automatic fallback t
 **macOS / Linux:**
 
 ```bash
-git clone https://github.com/Vivek492005/STUDY-BUDDY.git
 cd STUDY-BUDDY
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt   # Python 3.12 required (see render.yaml's PYTHON_VERSION pin)
@@ -79,7 +76,6 @@ python unified_app.py        # → http://localhost:5000
 **Windows (PowerShell):**
 
 ```powershell
-git clone https://github.com/Vivek492005/STUDY-BUDDY.git
 cd STUDY-BUDDY
 python -m venv .venv
 .venv\Scripts\Activate.ps1
@@ -261,7 +257,7 @@ acra/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Vivek492005/STUDY-BUDDY.git
+
 cd STUDY-BUDDY
 
 # 2. Create and activate a virtual environment
